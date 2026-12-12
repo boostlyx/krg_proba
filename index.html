@@ -1,0 +1,1930 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1638d6">
+<meta name="description" content="Проба за 1 день — попробуй профессию в Караганде. Бір күндік сынақ.">
+<title>Проба за 1 день · Бір күндік сынақ</title>
+<meta name="claude:search" content="Мобильное веб-приложение для школьников Караганды на казахском и русском: выбор интересов, подбор профессий, сравнение денег Караганда или Астана и запись на безопасную пробу у местной организации. Есть форма для работодателя с проверкой безопасности. Похоже на профориентационный сервис.">
+<script>try{var th=JSON.parse(localStorage.getItem("p1_theme"))||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",th)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--card:#fff;--deep:#121633;--soft:#e8edff;--gsoft:#e6f6ee;--ysoft:#fff1cc;--psoft:#fde8ef;--rsoft:#fdecea;--osoft:#fff1e0;--tsoft:#fff3c4;--nav:rgba(255,255,255,.96);--b:#1638d6;--bd:#0b2a9e;--y:#ffcf26;--ink:#121633;--mut:#5d6385;--bg:#f3f5fc;--line:#e2e6f5;--ok:#0d8a4f;--warn:#b86200;--r:18px}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-bottom:96px}
+body{margin:0;font:16px/1.5 Manrope,system-ui,-apple-system,Roboto,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);overflow-x:clip}
+main{max-width:560px;margin:0 auto;padding:0 16px 48px}
+a{color:var(--b)}
+h1{font-size:40px;line-height:1.05;margin:4px 0 10px;font-weight:800;letter-spacing:-.02em}
+h2{font-size:26px;line-height:1.15;margin:4px 0 8px;font-weight:800;letter-spacing:-.01em}
+h3{font-size:18px;margin:26px 0 10px;font-weight:800}
+p{margin:8px 0}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 0 10px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--ink);text-decoration:none}
+.mark{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--b);color:var(--y);font-weight:800}
+.back{font-weight:700;text-decoration:none;padding:8px 0}
+.lang{display:flex;background:var(--card);border-radius:999px;padding:3px;box-shadow:0 1px 3px rgba(18,22,51,.08)}
+.lang button{border:0;background:none;padding:7px 12px;border-radius:999px;font-weight:800;font-size:13px;color:var(--mut);cursor:pointer}
+.lang button.on{background:var(--deep);color:#fff}
+.test{font-size:12px;color:#7a5a00;background:var(--tsoft);border-radius:999px;padding:5px 12px;margin:0 0 12px;display:inline-block}
+.muted{color:var(--mut)}.small{font-size:14px}.tiny{font-size:13px}.center{text-align:center}
+/* Главный экран */
+.hero{background:var(--b);color:#fff;margin:0 -16px;padding:4px 20px 22px;border-radius:0 0 28px 28px;position:relative}
+.hero .art{display:block;width:100%;height:auto;margin:0 0 8px}
+.hero p{font-size:17px;color:#dfe5ff}
+.hero .note{font-size:13px;color:#b9c4ff;text-align:center;margin-top:12px}
+.how{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.how li{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:var(--r);padding:12px 14px;font-weight:600}
+.how b{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--y);color:var(--ink)}
+.fact{background:var(--deep);color:#fff;border-radius:var(--r);padding:16px;margin:16px 0}
+.fact .muted{color:#a9aed0}.ftitle{font-weight:800;margin-bottom:10px}
+.bar{display:grid;grid-template-columns:86px minmax(0,1fr);gap:4px 10px;align-items:center;margin:8px 0;font-size:14px}
+.bar i{height:12px;border-radius:6px;background:var(--y);display:block}.bar i.a{background:#7f95ff}
+.bar b{grid-column:2;font-size:18px}
+/* Кнопки */
+.btn{display:block;text-align:center;text-decoration:none;border:0;border-radius:14px;padding:13px 16px;margin:10px 0;background:var(--b);color:#fff;font-size:16px;font-weight:800;width:100%;cursor:pointer;min-height:48px;transition:transform .1s}
+.btn:active{transform:scale(.98)}
+.btn.big{padding:17px 16px;font-size:17px}
+.btn.yellow{background:var(--y);color:var(--ink)}
+.btn.white{background:rgba(255,255,255,.12);color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
+.btn.ghost{background:var(--card);color:var(--b);box-shadow:inset 0 0 0 2px var(--b)}
+.btn.wa{background:#1fa855}
+.btn.sm{display:inline-block;width:auto;min-height:44px;padding:10px 16px;margin:4px 6px 4px 0;font-size:15px}
+/* Шаги */
+.steps{display:flex;gap:6px;margin:6px 0 12px}.steps i{flex:1;height:6px;border-radius:3px;background:var(--line)}.steps i.on{background:var(--b)}
+.kicker{font-size:13px;font-weight:800;color:var(--b)}
+/* Интересы */
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;border:0;background:var(--card);border-radius:var(--r);padding:14px;font-weight:700;font-size:15px;line-height:1.25;cursor:pointer;box-shadow:inset 0 0 0 2px transparent,0 1px 3px rgba(18,22,51,.06);min-height:96px}
+.tile .ic{font-size:26px;line-height:1}
+.tile.on{background:var(--b);color:#fff}
+.q{background:var(--card);border-radius:var(--r);padding:14px;margin:10px 0}.qt{font-weight:800;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:0;background:var(--bg);border-radius:999px;padding:10px 14px;font-size:15px;font-weight:600;cursor:pointer;min-height:44px}
+.opt.on{background:var(--deep);color:#fff}
+.sticky{position:sticky;bottom:0;padding:8px 0 4px;background:linear-gradient(transparent,var(--bg) 30%)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{display:inline-flex;align-items:center;background:var(--card);border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer;min-height:44px;box-shadow:inset 0 0 0 2px var(--line)}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip:has(input:checked){background:var(--b);color:#fff;box-shadow:none}
+.chip:has(input:focus-visible){outline:3px solid var(--y)}
+/* Карточки */
+.card{display:block;background:var(--card);border-radius:var(--r);padding:14px 16px;margin:10px 0;box-shadow:0 1px 3px rgba(18,22,51,.06);color:inherit;text-decoration:none}
+.card.soft{background:var(--soft);box-shadow:none}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.path{display:flex;gap:14px;align-items:center}
+.num{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--y);font-weight:800;font-size:18px}
+.pbody{flex:1}.pname{display:block;font-size:18px;line-height:1.2}
+.sal{margin-top:4px;font-size:14px}.sal b{font-size:20px;color:var(--b)}
+.why{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.why span{font-size:12px;font-weight:700;background:var(--bg);border-radius:999px;padding:3px 9px;color:var(--mut)}
+.go{font-size:26px;color:var(--mut)}
+.trial{display:flex;gap:14px;align-items:flex-start}
+.date{flex:none;width:56px;text-align:center;background:var(--deep);color:#fff;border-radius:14px;padding:8px 0}
+.date b{display:block;font-size:22px;line-height:1}.date span{font-size:12px;color:#c9cdea}
+.tbody{flex:1}.org{display:block;font-size:17px;line-height:1.25;margin:2px 0}
+.meta{font-size:13px;color:var(--mut);margin-bottom:6px}
+.fmt{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;background:var(--soft);color:var(--b)}
+.f-excursion{background:var(--gsoft);color:#0d6b3e}.f-mentor{background:var(--ysoft);color:#7a5a00}.f-task{background:var(--psoft);color:#a0234f}
+.pill{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;background:var(--bg);text-decoration:none}
+.okp{background:var(--gsoft);color:var(--ok)}.warnp{background:var(--osoft);color:var(--warn)}
+.tag{font-size:12px;padding:2px 8px;border-radius:8px;font-weight:800;background:var(--line);color:var(--mut);vertical-align:middle}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.facts div{background:var(--card);border-radius:14px;padding:10px;text-align:center;font-size:13px;color:var(--mut)}
+.facts b{display:block;font-size:22px;color:var(--ink)}
+.safe{background:var(--gsoft);box-shadow:none}.safe ul{margin:8px 0 0;padding-left:20px}.safe li{margin:4px 0}
+.ok{color:var(--ok);font-weight:700}.warn{color:var(--warn)}.err{color:#c4221a;font-weight:700;min-height:1em}
+.errbox{background:var(--rsoft);color:#9e1c15;box-shadow:none}
+/* Сравнение городов */
+.seg{display:flex;background:var(--card);border-radius:999px;padding:4px;margin:8px 0}
+.seg button{flex:1;border:0;background:none;padding:10px;border-radius:999px;font-weight:800;cursor:pointer;color:var(--mut);min-height:44px}
+.seg button.on{background:var(--deep);color:#fff}
+.cities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.city{background:var(--card);border-radius:var(--r);padding:14px}
+.city.best{background:var(--b);color:#fff}
+.cname{font-weight:800}.cleft{font-size:28px;font-weight:800;line-height:1.2;margin-top:6px}
+.city .tiny{opacity:.75}.cleft.neg{color:#d23a2f}.city.best .cleft.neg{color:#ffd0cc}
+.verdict{font-weight:800;font-size:17px;background:var(--y);border-radius:14px;padding:10px 14px}
+.check{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-size:15px;cursor:pointer}
+.check input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--b)}
+table.cmp{width:100%;border-collapse:collapse;background:var(--card);border-radius:var(--r);overflow:hidden;font-size:14px;margin:10px 0}
+.cmp td,.cmp th{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right}.cmp td:first-child,.cmp th:first-child{text-align:left;color:var(--mut)}
+/* Формы */
+.lbl{display:block;font-weight:700;margin:12px 0 4px;font-size:15px}
+.lbl input,.lbl select{display:block;width:100%;margin-top:6px;padding:12px 14px;border:0;border-radius:12px;font-size:16px;background:var(--card);font-weight:500;box-shadow:inset 0 0 0 2px var(--line);min-height:48px}
+.lbl input:focus,.lbl select:focus{box-shadow:inset 0 0 0 2px var(--b);outline:0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+/* Билет */
+.ticket{background:var(--b);color:#fff;border-radius:22px;margin:8px 0 14px;text-align:center;overflow:hidden}
+.tk-top{padding:16px 16px 0;color:#c9d2ff;font-weight:700}
+.code{font-size:36px;font-weight:800;letter-spacing:3px;padding:4px 16px 16px;color:var(--y)}
+.tk-bot{border-top:2px dashed rgba(255,255,255,.35);padding:14px 16px 18px}
+.list{padding:0;margin:8px 0 0;list-style:none}.list li{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #d4dcff}.list li:last-child{border:0}.list b{white-space:nowrap}
+.rate{display:flex;gap:6px}.rate .btn{flex:1;margin:4px 0}
+.report{display:inline-block;font-size:13px;color:var(--mut);margin-top:8px}
+.st-done{color:var(--ok);font-weight:700}.st-fail{color:var(--warn)}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+/* ===== Вдохновляющий слой: анимации и акценты ===== */
+.hero{padding-bottom:26px;overflow:hidden}
+.hk{display:inline-block;font-size:13px;font-weight:800;color:var(--ink);background:var(--y);border-radius:999px;padding:4px 12px;margin:4px 0 10px}
+.hero h1{font-size:44px}
+.rot{color:var(--y);display:inline-block;white-space:nowrap;font-size:min(1em,10.5vw)}
+.rot.in{animation:rotIn .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes rotIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.sun{animation:sunUp 1.2s cubic-bezier(.2,.8,.2,1) both,glow 4s ease-in-out 1.2s infinite alternate}
+@keyframes sunUp{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+@keyframes glow{to{transform:translateY(-4px)}}
+.win rect{animation:blink 3s ease-in-out infinite}
+.win rect:nth-child(2n){animation-delay:1s}.win rect:nth-child(3n){animation-delay:2s}
+@keyframes blink{50%{opacity:.25}}
+.stars circle{animation:blink 2.4s ease-in-out infinite}.stars circle:nth-child(odd){animation-delay:1.2s}
+.wheel{transform-origin:280px 62px;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 0}
+.nums div{background:var(--card);border-radius:var(--r);padding:12px 8px;text-align:center;font-size:13px;color:var(--mut);font-weight:600}
+.nums b{display:block;font-size:30px;line-height:1.1;color:var(--b);font-weight:800}
+.mani{background:var(--deep);color:#fff;border-radius:24px;padding:22px 20px;margin:18px 0}
+.mani p{font-size:19px;line-height:1.4;font-weight:700;margin:0 0 8px}
+/* Появление экрана */
+#app>*{animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
+#app>*:nth-child(2){animation-delay:.04s}#app>*:nth-child(3){animation-delay:.08s}#app>*:nth-child(4){animation-delay:.12s}
+#app>*:nth-child(5){animation-delay:.16s}#app>*:nth-child(6){animation-delay:.2s}#app>*:nth-child(n+7){animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.tile.on{animation:pop .3s ease}
+@keyframes pop{50%{transform:scale(1.05)}}
+.tile:active,.card:active{transform:scale(.98)}
+/* Кольцо совпадения */
+.ring{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--b) calc(var(--p)*1%),var(--line) 0)}
+.ring b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--card);font-size:14px;font-weight:800}
+.bestm{display:inline-block;font-size:11px;font-weight:800;background:var(--y);border-radius:999px;padding:2px 8px;margin-bottom:4px}
+/* Праздник на билете */
+.ticket{animation:ticket .6s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes ticket{from{transform:scale(.8) rotate(-3deg);opacity:0}to{transform:none;opacity:1}}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.confetti i{position:absolute;top:-12px;width:8px;height:14px;border-radius:2px;animation:fall 1.8s ease-in forwards}
+.confetti i:nth-child(3n){width:10px;height:10px;border-radius:50%}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.2}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.confetti{display:none}}
+/* ===== Нижнее меню ===== */
+main{padding-bottom:96px}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:4;display:flex;justify-content:center;background:var(--nav);box-shadow:0 -2px 12px rgba(18,22,51,.08);padding:6px 8px calc(6px + env(safe-area-inset-bottom));animation:none!important}
+.tabs a{flex:1;max-width:140px;display:flex;flex-direction:column;align-items:center;gap:1px;text-decoration:none;color:var(--mut);font-size:12px;font-weight:700;padding:4px 0;border-radius:12px;min-height:48px}
+.tabs a span{font-size:20px;line-height:1.2}
+.tabs a.on{color:var(--b);background:var(--soft)}
+/* Районы */
+.dmap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.dist{border:0;border-radius:var(--r);padding:14px;text-align:left;font-weight:700;font-size:14px;cursor:pointer;color:var(--ink);background:var(--card);min-height:84px;line-height:1.25}
+.dist b{display:block;font-size:28px;color:var(--b)}
+.d-center{background:var(--soft)}.d-yv{background:var(--gsoft)}.d-maik{background:var(--ysoft)}.d-bok{background:var(--psoft)}
+.dist.on{background:var(--b);color:#fff}.dist.on b{color:var(--y)}
+/* Значки */
+.badges{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:10px 0 6px}
+.badge{text-align:center;font-size:11px;font-weight:700;color:var(--mut);opacity:.45;line-height:1.2}
+.badge span{display:grid;place-items:center;width:48px;height:48px;margin:0 auto 4px;border-radius:50%;background:var(--line);font-size:22px;filter:grayscale(1)}
+.badge.got{opacity:1;color:var(--ink)}.badge.got span{background:var(--y);filter:none;animation:pop .4s ease}
+/* Карточка пути */
+.pcard{background:var(--b);color:#fff;border-radius:24px;padding:18px;margin:12px 0;position:relative;overflow:hidden}
+.pcard::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:var(--y);opacity:.9}
+.pc-top{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;position:relative;z-index:1}
+.pc-top .mark{background:var(--deep)}
+.pc-name{font-size:28px;font-weight:800;line-height:1.1;margin:16px 0 14px;position:relative;z-index:1}
+.pc-grid,.pc-cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
+.pc-grid div,.pc-cmp div{background:rgba(255,255,255,.12);border-radius:14px;padding:10px}
+.pc-grid span,.pc-cmp span{display:block;font-size:12px;color:#c9d2ff}
+.pc-grid b{font-size:20px;color:var(--y)}.pc-cmp b{font-size:20px}
+.pc-where{font-size:13px;color:#dfe5ff;margin-top:10px}
+/* Разное */
+.facts.four{grid-template-columns:repeat(4,minmax(0,1fr))}.facts.four b{font-size:20px}
+.menu{display:flex;flex-direction:column;gap:2px}.menu b{font-size:17px}
+.scale{display:flex;gap:6px}.scale .chip{flex:1;justify-content:center;padding:10px 0}
+.copy{white-space:pre-wrap;background:var(--card);border-radius:14px;padding:12px;font:14px/1.45 ui-monospace,monospace;overflow-wrap:anywhere}
+.btn.sm.yellow{background:var(--y);color:var(--ink)}
+.os-new{background:var(--soft);color:var(--b)}.os-confirmed{background:var(--ysoft);color:#7a5a00}.os-came{background:var(--gsoft);color:var(--ok)}.os-invited{background:var(--y);color:var(--ink)}
+.step{display:flex;font-weight:600}.step input{margin-top:2px}
+.bar small{font-size:12px;font-weight:600;opacity:.7}
+.card.row{display:flex}
+.badge{font-size:10px;overflow-wrap:anywhere;hyphens:auto}.badge span{width:44px;height:44px;font-size:20px}
+.facts.four div{font-size:11px;padding:8px 4px;overflow-wrap:anywhere;hyphens:auto}
+/* Профиль */
+.hr{display:flex;align-items:center;gap:8px}
+.acc{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--y);color:var(--ink);font-weight:800;text-decoration:none;font-size:16px}
+.seg.three button{font-size:13px;padding:10px 4px}
+.prof .ava{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--y);color:var(--ink);font-weight:800}
+.btn.danger{background:#c4221a;color:#fff}
+.tabs a{font-size:11px}
+.qn{font-size:12px;font-weight:800;color:var(--mut);margin-bottom:2px}
+.q.done{box-shadow:inset 0 0 0 2px var(--b)}
+.qbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.qbar i{display:block;height:100%;background:var(--y);transition:width .3s}
+#app.still>*{animation:none}
+
+/* ===== Тёмная тема ===== */
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b0e2a;--card:#171b45;--deep:#232a6b;--ink:#eef0ff;--mut:#a5abd6;--line:#2c3270;--b:#3557ff;
+  --soft:#222a66;--gsoft:#123a2b;--ysoft:#3b3210;--psoft:#3d1830;--rsoft:#3d1616;--osoft:#3b2a12;--tsoft:#3b3210;--nav:rgba(18,21,56,.96);--ok:#5fd394;--warn:#ffb35c}
+[data-theme=dark] a,[data-theme=dark] .kicker,[data-theme=dark] .sal b,[data-theme=dark] .dist b,[data-theme=dark] .nums b,[data-theme=dark] .back,[data-theme=dark] .tabs a.on,[data-theme=dark] .fmt{color:#9db0ff}
+[data-theme=dark] .btn,[data-theme=dark] .btn.white{color:#fff}
+[data-theme=dark] .btn.ghost{background:transparent;color:#9db0ff;box-shadow:inset 0 0 0 2px #5a73ff}
+[data-theme=dark] .btn.yellow,[data-theme=dark] .btn.sm.yellow,[data-theme=dark] .hk,[data-theme=dark] .how b,[data-theme=dark] .num,[data-theme=dark] .bestm,[data-theme=dark] .acc,[data-theme=dark] .ava,
+[data-theme=dark] .os-invited,[data-theme=dark] .verdict,[data-theme=dark] .badge.got span,[data-theme=dark] .ring b{color:#121633}
+[data-theme=dark] .ring b{background:var(--card);color:var(--ink)}
+[data-theme=dark] .test,[data-theme=dark] .f-mentor,[data-theme=dark] .os-confirmed{color:#ffd970}
+[data-theme=dark] .f-excursion,[data-theme=dark] .safe,[data-theme=dark] .os-came{color:#8ee6b6}
+[data-theme=dark] .f-task{color:#ff9cc0}[data-theme=dark] .errbox{color:#ff9a92}
+[data-theme=dark] .safe{color:var(--ink)}
+[data-theme=dark] .lang button.on,[data-theme=dark] .seg button.on,[data-theme=dark] .opt.on{background:#eef0ff;color:#121633}
+[data-theme=dark] .tile.on,[data-theme=dark] .dist.on{color:#fff}
+[data-theme=dark] .hero{background:#1a2fb3}
+[data-theme=dark] .city.best{background:var(--b)}
+[data-theme=dark] .card,[data-theme=dark] .tile,[data-theme=dark] .lang,[data-theme=dark] .how li{box-shadow:0 1px 3px rgba(0,0,0,.4)}
+[data-theme=dark] .list li{border-color:var(--line)}
+.theme{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:17px;cursor:pointer;box-shadow:0 1px 3px rgba(18,22,51,.12)}
+body{transition:background-color .25s,color .25s}
+.logo{font-size:15px;line-height:1.15}
+/* Отзывы */
+.stars{color:#f5b400;letter-spacing:1px}
+.rl{display:inline-block;font-size:12px;font-weight:800;color:#a36d00;background:var(--ysoft);border-radius:999px;padding:3px 10px;margin-left:4px}
+[data-theme=dark] .rl{color:#ffd970}
+.rsum{display:flex;align-items:center;gap:10px;margin:4px 0 8px}.rsum b{font-size:34px;font-weight:800}.rsum .stars{font-size:20px}
+.rev p{margin:6px 0}
+.starpick{display:flex;gap:4px;flex-direction:row-reverse;justify-content:flex-end}
+.starpick label{cursor:pointer}.starpick input{position:absolute;opacity:0}
+.starpick span{font-size:40px;line-height:1;color:var(--line);transition:color .15s}
+.starpick label:hover span,.starpick label:hover~label span,.starpick label:has(input:checked) span,.starpick label:has(input:checked)~label span{color:#f5b400}
+.starpick label:has(input:focus-visible) span{outline:3px solid var(--y)}
+.lbl textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;border:0;border-radius:12px;font:inherit;font-size:16px;background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line);resize:vertical}
+.lbl textarea:focus{box-shadow:inset 0 0 0 2px var(--b);outline:0}
+</style>
+</head>
+<body>
+<main id="app"><p style="padding:20px">Загрузка… / Жүктелуде…</p></main>
+<noscript>Включите JavaScript / JavaScript қосыңыз</noscript>
+<script>
+/* Данные приложения «Проба за 1 день».
+ * ВАЖНО: работодатели и пробы ниже — ТЕСТОВЫЕ (придуманы для демонстрации).
+ * Стартовые зарплаты по профессиям — оценка команды (тестовые), их нужно заменить
+ * на ручной срез вакансий hh.kz / enbek.kz с датой.
+ * Реальные цифры (Бюро национальной статистики) помечены source.
+ */
+(function (root) {
+  var DATA = {
+    asOf: '2026-12-12',
+
+    // Реальные региональные цифры (БНС РК)
+    regional: {
+      avgSalary: { krg: 414500, ast: 559900, period: 'I кв. 2026', source: 'БНС РК, в изложении zakon.kz, 16.07.2026' },
+      rentPerM2: { krg: 5219, ast: 6079, period: '2026', source: 'БНС РК, в изложении zakon.kz, 10.09.2026' },
+      flatM2: 35, // типичная 1-комнатная, допущение
+      // Еда + транспорт + связь на одного человека в месяц — оценка команды (тестовая)
+      living: { krg: 95000, ast: 120000 }
+    },
+
+    interests: [
+      { id: 'it', icon: '💻', ru: 'Компьютеры и IT', kk: 'Компьютер және IT' },
+      { id: 'tech', icon: '⚙️', ru: 'Техника и заводы', kk: 'Техника және зауыттар' },
+      { id: 'bio', icon: '🩺', ru: 'Медицина и биология', kk: 'Медицина және биология' },
+      { id: 'people', icon: '🤝', ru: 'Помогать людям', kk: 'Адамдарға көмектесу' },
+      { id: 'creative', icon: '🎨', ru: 'Дизайн и творчество', kk: 'Дизайн және шығармашылық' },
+      { id: 'business', icon: '📈', ru: 'Бизнес и деньги', kk: 'Бизнес және қаржы' },
+      { id: 'hands', icon: '🔧', ru: 'Делать руками', kk: 'Қолмен жасау' },
+      { id: 'eco', icon: '🌱', ru: 'Природа и экология', kk: 'Табиғат және экология' },
+      { id: 'sport', icon: '⚽', ru: 'Спорт', kk: 'Спорт' },
+      { id: 'music', icon: '🎵', ru: 'Музыка и звук', kk: 'Музыка және дыбыс' },
+      { id: 'law', icon: '⚖️', ru: 'Право и справедливость', kk: 'Құқық және әділдік' },
+      { id: 'agro', icon: '🐑', ru: 'Животные и сельское хозяйство', kk: 'Жануарлар және ауыл шаруашылығы' },
+      { id: 'build', icon: '🏗️', ru: 'Стройка и архитектура', kk: 'Құрылыс және сәулет' },
+      { id: 'transport', icon: '🚆', ru: 'Транспорт и логистика', kk: 'Көлік және логистика' },
+      { id: 'media', icon: '🎬', ru: 'Медиа, видео, журналистика', kk: 'Медиа, бейне, журналистика' },
+      { id: 'science', icon: '🔬', ru: 'Наука и химия', kk: 'Ғылым және химия' },
+      { id: 'tourism', icon: '🧭', ru: 'Туризм и путешествия', kk: 'Туризм және саяхат' },
+      { id: 'food', icon: '🍰', ru: 'Еда и кулинария', kk: 'Тамақ және аспаздық' }
+    ],
+
+    // Быстрые вопросы: каждый ответ добавляет теги
+    questions: [
+      { id: 'with', ru: 'С чем тебе интереснее работать?', kk: 'Немен жұмыс істеген қызық?',
+        opts: [
+          { ru: 'С людьми', kk: 'Адамдармен', tags: ['people', 'law', 'sport', 'tourism'] },
+          { ru: 'С техникой', kk: 'Техникамен', tags: ['tech', 'hands', 'build', 'transport'] },
+          { ru: 'С идеями и цифрами', kk: 'Идеялармен және сандармен', tags: ['it', 'business', 'creative', 'science', 'media', 'music'] }
+        ] },
+      { id: 'where', ru: 'Где хочешь работать?', kk: 'Қайда жұмыс істегің келеді?',
+        opts: [
+          { ru: 'В офисе / за компьютером', kk: 'Кеңседе / компьютер алдында', tags: ['it', 'business', 'law', 'media'] },
+          { ru: 'На объекте, в цехе, на природе', kk: 'Нысанда, цехта, табиғатта', tags: ['tech', 'eco', 'hands', 'build', 'agro', 'transport'] },
+          { ru: 'Там, где много людей', kk: 'Адам көп жерде', tags: ['people', 'bio', 'sport', 'tourism', 'food'] }
+        ] },
+      { id: 'study', ru: 'Сколько готов учиться после школы?', kk: 'Мектептен кейін қанша оқуға дайынсың?',
+        opts: [
+          { ru: '2–3 года (колледж)', kk: '2–3 жыл (колледж)', study: 'college' },
+          { ru: '4+ лет (вуз)', kk: '4+ жыл (ЖОО)', study: 'uni' },
+          { ru: 'Пока не знаю', kk: 'Әлі білмеймін', study: 'any' }
+        ] },
+      { id: 'subject', ru: 'Какой предмет в школе нравится больше?', kk: 'Мектепте қай пән көбірек ұнайды?',
+        opts: [
+          { ru: 'Математика, физика', kk: 'Математика, физика', tags: ['it', 'tech', 'build', 'science'] },
+          { ru: 'Биология, химия', kk: 'Биология, химия', tags: ['bio', 'science', 'agro', 'eco'] },
+          { ru: 'Литература, языки, история', kk: 'Әдебиет, тілдер, тарих', tags: ['media', 'law', 'people', 'tourism'] },
+          { ru: 'ИЗО, музыка', kk: 'Бейнелеу, музыка', tags: ['creative', 'music'] },
+          { ru: 'Физкультура', kk: 'Дене шынықтыру', tags: ['sport'] }
+        ] },
+      { id: 'team', ru: 'Как тебе удобнее работать?', kk: 'Қалай жұмыс істеген ыңғайлы?',
+        opts: [
+          { ru: 'Одному, в тишине', kk: 'Жалғыз, тыныштықта', tags: ['it', 'science', 'creative'] },
+          { ru: 'В команде', kk: 'Командада', tags: ['people', 'sport', 'media', 'food'] },
+          { ru: 'Организовывать других', kk: 'Басқаларды ұйымдастыру', tags: ['business', 'law', 'build', 'tourism'] }
+        ] },
+      { id: 'move', ru: 'Весь день…', kk: 'Күні бойы…',
+        opts: [
+          { ru: 'двигаться и ходить', kk: 'қозғалып, жүру', tags: ['sport', 'hands', 'build', 'agro', 'tourism'] },
+          { ru: 'сидеть и думать', kk: 'отырып ойлану', tags: ['it', 'science', 'business', 'law'] },
+          { ru: 'и то, и другое', kk: 'екеуі де', tags: ['tech', 'bio', 'food', 'transport'] }
+        ] },
+      { id: 'value', ru: 'Что для тебя важнее в работе?', kk: 'Жұмыста сен үшін не маңыздырақ?',
+        opts: [
+          { ru: 'Стабильность', kk: 'Тұрақтылық', tags: ['bio', 'transport', 'tech', 'people'] },
+          { ru: 'Высокий заработок, даже с риском', kk: 'Жоғары табыс, тәуекел болса да', tags: ['business', 'it', 'build'] },
+          { ru: 'Чтобы было интересно и красиво', kk: 'Қызық әрі әдемі болуы', tags: ['creative', 'music', 'media', 'food'] }
+        ] },
+      { id: 'proud', ru: 'Чем хочешь гордиться?', kk: 'Немен мақтанғың келеді?',
+        opts: [
+          { ru: 'Помогаю людям', kk: 'Адамдарға көмектесемін', tags: ['people', 'bio', 'law'] },
+          { ru: 'Создаю вещи своими руками', kk: 'Өз қолыммен заттар жасаймын', tags: ['hands', 'build', 'creative', 'food'] },
+          { ru: 'Нахожу ответы и решения', kk: 'Жауаптар мен шешімдер табамын', tags: ['science', 'it', 'eco'] }
+        ] },
+      { id: 'hobby', ru: 'Что делаешь в свободное время?', kk: 'Бос уақытта не істейсің?',
+        opts: [
+          { ru: 'Игры, гаджеты', kk: 'Ойындар, гаджеттер', tags: ['it', 'media'] },
+          { ru: 'Спорт, прогулки', kk: 'Спорт, серуен', tags: ['sport', 'eco', 'tourism'] },
+          { ru: 'Рисую, пою, готовлю', kk: 'Сурет саламын, ән айтамын, тамақ дайындаймын', tags: ['creative', 'music', 'food'] },
+          { ru: 'Чиню и собираю', kk: 'Жөндеймін, құрастырамын', tags: ['hands', 'tech', 'transport'] },
+          { ru: 'Вожусь с животными', kk: 'Жануарлармен айналысамын', tags: ['agro', 'bio'] }
+        ] }
+    ],
+
+    // Профессии. salary: [старт, через 3–5 лет], тенге/мес до вычетов. ТЕСТОВАЯ оценка.
+    paths: [
+      { id: 'dev', tags: ['it'], study: 'uni', ru: 'Программист', kk: 'Бағдарламашы',
+        krg: [250000, 550000], ast: [350000, 800000],
+        whereRu: 'КарТУ им. Абылкаса Сагинова, IT-колледжи, онлайн-курсы', whereKk: 'Ә. Сағынов атындағы ҚарТУ, IT-колледждер, онлайн-курстар' },
+      { id: 'design', tags: ['creative', 'it'], study: 'college', ru: 'Дизайнер (графика, интерфейсы)', kk: 'Дизайнер (графика, интерфейс)',
+        krg: [180000, 400000], ast: [250000, 600000],
+        whereRu: 'Колледжи дизайна, курсы, портфолио', whereKk: 'Дизайн колледждері, курстар, портфолио' },
+      { id: 'mining', tags: ['tech'], study: 'uni', ru: 'Горный инженер', kk: 'Тау-кен инженері',
+        krg: [350000, 700000], ast: [300000, 600000],
+        whereRu: 'КарТУ (горный факультет)', whereKk: 'ҚарТУ (тау-кен факультеті)' },
+      { id: 'electric', tags: ['tech', 'hands'], study: 'college', ru: 'Электрик / электромонтёр', kk: 'Электрик / электромонтёр',
+        krg: [220000, 450000], ast: [280000, 550000],
+        whereRu: 'Политехнический и горно-технический колледжи', whereKk: 'Политехникалық және тау-кен техникалық колледждер' },
+      { id: 'doctor', tags: ['bio', 'people'], study: 'uni', ru: 'Врач', kk: 'Дәрігер',
+        krg: [250000, 600000], ast: [300000, 750000],
+        whereRu: 'Медицинский университет Караганды', whereKk: 'Қарағанды медицина университеті' },
+      { id: 'nurse', tags: ['bio', 'people'], study: 'college', ru: 'Медсестра / медбрат', kk: 'Мейірбике',
+        krg: [180000, 300000], ast: [220000, 360000],
+        whereRu: 'Медицинский колледж', whereKk: 'Медициналық колледж' },
+      { id: 'teacher', tags: ['people'], study: 'uni', ru: 'Учитель', kk: 'Мұғалім',
+        krg: [230000, 420000], ast: [260000, 480000],
+        whereRu: 'Карагандинский университет им. Букетова', whereKk: 'Е. Бөкетов атындағы Қарағанды университеті' },
+      { id: 'smm', tags: ['creative', 'business', 'people'], study: 'any', ru: 'SMM и маркетинг', kk: 'SMM және маркетинг',
+        krg: [170000, 400000], ast: [250000, 650000],
+        whereRu: 'Курсы, вуз (маркетинг), практика в местном бизнесе', whereKk: 'Курстар, ЖОО (маркетинг), жергілікті бизнесте тәжірибе' },
+      { id: 'account', tags: ['business'], study: 'college', ru: 'Бухгалтер', kk: 'Бухгалтер',
+        krg: [200000, 400000], ast: [260000, 550000],
+        whereRu: 'Экономический колледж, Карагандинский университет Казпотребсоюза', whereKk: 'Экономикалық колледж, Қазтұтынуодағы Қарағанды университеті' },
+      { id: 'mechanic', tags: ['hands', 'tech'], study: 'college', ru: 'Автомеханик', kk: 'Автомеханик',
+        krg: [200000, 450000], ast: [250000, 550000],
+        whereRu: 'Автотранспортный колледж', whereKk: 'Автокөлік колледжі' },
+      { id: 'cook', tags: ['food', 'hands', 'people'], study: 'college', ru: 'Повар', kk: 'Аспаз',
+        krg: [160000, 350000], ast: [220000, 450000],
+        whereRu: 'Колледж питания и сервиса', whereKk: 'Тамақтану және сервис колледжі' },
+      { id: 'eco', tags: ['eco', 'bio', 'science'], study: 'uni', ru: 'Эколог / лаборант', kk: 'Эколог / зертханашы',
+        krg: [200000, 400000], ast: [230000, 450000],
+        whereRu: 'КарТУ, Карагандинский университет им. Букетова', whereKk: 'ҚарТУ, Е. Бөкетов атындағы университет' },
+      { id: 'coach', tags: ['sport', 'people'], study: 'college', ru: 'Тренер / фитнес-инструктор', kk: 'Жаттықтырушы / фитнес-нұсқаушы',
+        krg: [170000, 380000], ast: [230000, 500000],
+        whereRu: 'Факультет физкультуры КарУ им. Букетова, спортивные колледжи', whereKk: 'Бөкетов атындағы ҚарУ дене шынықтыру факультеті, спорт колледждері' },
+      { id: 'sound', tags: ['music', 'creative', 'media'], study: 'college', ru: 'Звукорежиссёр / музыкант', kk: 'Дыбыс режиссері / музыкант',
+        krg: [150000, 350000], ast: [220000, 500000],
+        whereRu: 'Колледж искусств, курсы звукозаписи', whereKk: 'Өнер колледжі, дыбыс жазу курстары' },
+      { id: 'lawyer', tags: ['law', 'people'], study: 'uni', ru: 'Юрист', kk: 'Заңгер',
+        krg: [200000, 500000], ast: [280000, 700000],
+        whereRu: 'Юридический факультет КарУ им. Букетова, Карагандинская академия МВД', whereKk: 'Бөкетов атындағы ҚарУ заң факультеті, ІІМ Қарағанды академиясы' },
+      { id: 'agronom', tags: ['agro', 'eco'], study: 'college', ru: 'Агроном / фермер', kk: 'Агроном / фермер',
+        krg: [180000, 400000], ast: [200000, 420000],
+        whereRu: 'Аграрные колледжи области, агровузы', whereKk: 'Облыстағы аграрлық колледждер, аграрлық ЖОО' },
+      { id: 'vet', tags: ['agro', 'bio'], study: 'uni', ru: 'Ветеринар', kk: 'Мал дәрігері',
+        krg: [180000, 400000], ast: [230000, 500000],
+        whereRu: 'Ветеринарные факультеты агровузов, ветеринарный колледж', whereKk: 'Аграрлық ЖОО ветеринария факультеттері, ветеринарлық колледж' },
+      { id: 'builder', tags: ['build', 'tech'], study: 'uni', ru: 'Инженер-строитель / прораб', kk: 'Құрылыс инженері / прораб',
+        krg: [250000, 550000], ast: [350000, 750000],
+        whereRu: 'КарТУ (строительный факультет), строительный колледж', whereKk: 'ҚарТУ (құрылыс факультеті), құрылыс колледжі' },
+      { id: 'architect', tags: ['build', 'creative'], study: 'uni', ru: 'Архитектор', kk: 'Сәулетші',
+        krg: [220000, 500000], ast: [300000, 700000],
+        whereRu: 'КарТУ (архитектура)', whereKk: 'ҚарТУ (сәулет)' },
+      { id: 'rail', tags: ['transport', 'tech'], study: 'college', ru: 'Машинист / работник железной дороги', kk: 'Машинист / темір жол қызметкері',
+        krg: [250000, 500000], ast: [280000, 550000],
+        whereRu: 'Колледж транспорта и коммуникаций', whereKk: 'Көлік және коммуникация колледжі' },
+      { id: 'logist', tags: ['transport', 'business'], study: 'college', ru: 'Логист', kk: 'Логист',
+        krg: [200000, 420000], ast: [280000, 600000],
+        whereRu: 'Экономические колледжи, КарУ Казпотребсоюза', whereKk: 'Экономикалық колледждер, Қазтұтынуодағы ҚарУ' },
+      { id: 'journalist', tags: ['media', 'creative', 'people'], study: 'uni', ru: 'Журналист / видеомейкер', kk: 'Журналист / бейнемейкер',
+        krg: [170000, 380000], ast: [250000, 600000],
+        whereRu: 'Журфак КарУ им. Букетова, практика в местных СМИ', whereKk: 'Бөкетов атындағы ҚарУ журфагы, жергілікті БАҚ-та тәжірибе' },
+      { id: 'chemist', tags: ['science', 'tech'], study: 'uni', ru: 'Химик-технолог', kk: 'Химик-технолог',
+        krg: [230000, 480000], ast: [260000, 520000],
+        whereRu: 'Химфак КарУ им. Букетова, КарТУ', whereKk: 'Бөкетов атындағы ҚарУ химия факультеті, ҚарТУ' },
+      { id: 'guide', tags: ['tourism', 'people'], study: 'college', ru: 'Гид / менеджер по туризму', kk: 'Гид / туризм менеджері',
+        krg: [160000, 350000], ast: [220000, 480000],
+        whereRu: 'Колледжи сервиса и туризма, курсы гидов', whereKk: 'Сервис және туризм колледждері, гид курстары' },
+      { id: 'pastry', tags: ['food', 'creative', 'hands'], study: 'college', ru: 'Кондитер', kk: 'Кондитер',
+        krg: [160000, 350000], ast: [220000, 450000],
+        whereRu: 'Колледж питания и сервиса', whereKk: 'Тамақтану және сервис колледжі' }
+    ],
+
+    // Районы и микрорайоны Караганды (для фильтра проб; схема, не точная карта)
+    districts: [
+      { id: 'center', ru: 'Центр (р-н Казыбек би)', kk: 'Орталық (Қазыбек би ауд.)' },
+      { id: 'yv', ru: 'Юго-Восток', kk: 'Оңтүстік-Шығыс' },
+      { id: 'maik', ru: 'Майкудук', kk: 'Майқұдық' },
+      { id: 'bok', ru: 'Р-н Алихана Бокейхана', kk: 'Әлихан Бөкейхан ауд.' }
+    ],
+
+    // Шаги после пробы (одинаковые для всех + место учёбы берётся из профессии)
+    nextSteps: [
+      { ru: 'Запиши 3 вещи, которые понравились, и 1, которая не понравилась', kk: 'Ұнаған 3 нәрсені және ұнамаған 1 нәрсені жазып ал' },
+      { ru: 'Узнай про учёбу: {where}', kk: 'Оқу туралы біл: {where}' },
+      { ru: 'Попробуй вторую профессию, чтобы было с чем сравнить', kk: 'Салыстыру үшін екінші мамандықты байқап көр' },
+      { ru: 'Отправь родителям карточку «Мой путь» и обсудите вместе', kk: 'Ата-анаңа «Менің жолым» карточкасын жіберіп, бірге талқыла' },
+      { ru: 'Спроси организацию про летнюю практику или повторную пробу', kk: 'Ұйымнан жазғы практика немесе қайта сынақ туралы сұра' }
+    ],
+
+    // Опросник удобства SUS (10 стандартных вопросов)
+    sus: [
+      { ru: 'Я хотел(а) бы пользоваться этим сервисом часто', kk: 'Бұл сервисті жиі пайдаланғым келеді' },
+      { ru: 'Сервис показался мне слишком сложным', kk: 'Сервис маған тым күрделі болып көрінді' },
+      { ru: 'Сервисом было легко пользоваться', kk: 'Сервисті пайдалану оңай болды' },
+      { ru: 'Мне понадобится помощь, чтобы им пользоваться', kk: 'Оны пайдалану үшін маған көмек керек болады' },
+      { ru: 'Части сервиса хорошо связаны между собой', kk: 'Сервистің бөліктері бір-бірімен жақсы байланысқан' },
+      { ru: 'В сервисе слишком много нестыковок', kk: 'Сервисте сәйкессіздіктер тым көп' },
+      { ru: 'Большинство людей быстро научатся им пользоваться', kk: 'Көпшілік оны тез үйреніп алады' },
+      { ru: 'Сервис показался мне очень неудобным', kk: 'Сервис маған өте ыңғайсыз көрінді' },
+      { ru: 'Я чувствовал(а) себя уверенно, пользуясь сервисом', kk: 'Сервисті пайдаланғанда өзімді сенімді сездім' },
+      { ru: 'Пришлось многому научиться, прежде чем начать', kk: 'Бастамас бұрын көп нәрсе үйренуге тура келді' }
+    ],
+
+    // Быстрые метки для отзывов
+    reviewTags: [
+      { id: 'fun', ru: 'Было интересно', kk: 'Қызық болды' },
+      { id: 'clear', ru: 'Всё понятно объяснили', kk: 'Бәрін түсінікті түсіндірді' },
+      { id: 'safe', ru: 'Чувствовал(а) себя в безопасности', kk: 'Өзімді қауіпсіз сездім' },
+      { id: 'again', ru: 'Хочу ещё', kk: 'Тағы келгім келеді' },
+      { id: 'job', ru: 'Понял(а), подходит ли мне профессия', kk: 'Мамандық маған сай ма, түсіндім' }
+    ],
+
+    // ТЕСТОВЫЕ отзывы (придуманы для демонстрации, помечены TEST)
+    reviews: [
+      { test: true, trialId: 't1', nick: 'Dana', stars: 5, tags: ['fun', 'clear', 'again'], text: 'Поменяла цвет кнопки на настоящем сайте! Тимлид всё показал.', date: '2026-11-28' },
+      { test: true, trialId: 't1', nick: 'Arman_10', stars: 4, tags: ['fun', 'job'], text: 'Интересно, но хотелось больше самому покодить.', date: '2026-11-29' },
+      { test: true, trialId: 't2', nick: 'Miner', stars: 5, tags: ['safe', 'clear'], text: 'Думал, будет страшно, а показали всё в учебном центре. Молодой инженер получает больше, чем я думал.', date: '2026-11-22' },
+      { test: true, trialId: 't3', nick: 'Aru', stars: 5, tags: ['clear', 'job', 'again'], text: 'Врач честно рассказала про учёбу 6 лет. Я всё равно хочу!', date: '2026-11-30' },
+      { test: true, trialId: 't5', nick: 'Kofe', stars: 3, tags: ['fun'], text: 'Посты придумывать понравилось, считать себестоимость сложно.', date: '2026-11-23' },
+      { test: true, trialId: 't7', nick: 'EcoGirl', stars: 5, tags: ['fun', 'safe'], text: 'Брали пробы снега во дворе школы и смотрели под микроскопом.', date: '2026-12-01' },
+      { test: true, trialId: 't16', nick: 'Poezd', stars: 4, tags: ['fun', 'clear'], text: 'Тренажёр кабины машиниста — огонь.', date: '2026-11-25' },
+      { test: true, trialId: 't19', nick: 'Sweet', stars: 5, tags: ['fun', 'again'], text: 'Украсила торт, его потом продали в кондитерской.', date: '2026-11-27' }
+    ],
+
+    formats: {
+      excursion: { ru: 'Экскурсия', kk: 'Экскурсия' },
+      day: { ru: 'День на работе', kk: 'Жұмыста бір күн' },
+      task: { ru: 'Учебная задача', kk: 'Оқу тапсырмасы' },
+      mentor: { ru: 'Разговор с наставником', kk: 'Тәлімгермен әңгіме' }
+    },
+
+    // ТЕСТОВЫЕ работодатели и пробы (не реальные организации)
+    trials: [
+      { id: 't1', test: true, org: 'IT-студия «Тест-Код»', paths: ['dev', 'design'], format: 'day', hours: 4, group: 4, ageMin: 14,
+        district: 'center', place: 'офис, коворкинг', verified: true, supervisorRu: 'тимлид', supervisorKk: 'тимлид',
+        doRu: 'Посмотришь, как делают мобильное приложение, и сам поменяешь кнопку на сайте.', doKk: 'Мобильді қосымша қалай жасалатынын көресің, сайттағы батырманы өзің өзгертесің.',
+        slots: ['2026-12-19', '2026-12-26', '2027-01-04'] },
+      { id: 't2', test: true, org: 'Шахтоуправление «Тест-Уголь»', paths: ['mining', 'electric'], format: 'excursion', hours: 3, group: 10, ageMin: 14,
+        district: 'maik', place: 'учебный центр (не под землёй)', verified: true, supervisorRu: 'инженер по охране труда', supervisorKk: 'еңбек қорғау инженері',
+        doRu: 'Экскурсия по учебному центру и диспетчерской, разговор с молодым инженером.', doKk: 'Оқу орталығы мен диспетчерлік бойынша экскурсия, жас инженермен әңгіме.',
+        slots: ['2026-12-20', '2027-01-05'] },
+      { id: 't3', test: true, org: 'Клиника «Тест-Мед»', paths: ['doctor', 'nurse'], format: 'mentor', hours: 2, group: 3, ageMin: 14,
+        district: 'bok', place: 'конференц-зал клиники', verified: true, supervisorRu: 'врач-терапевт', supervisorKk: 'терапевт-дәрігер',
+        doRu: 'Врач расскажет, как стал врачом в Караганде, покажет симулятор и ответит на вопросы.', doKk: 'Дәрігер Қарағандыда қалай дәрігер болғанын айтып, симуляторды көрсетеді.',
+        slots: ['2026-12-19', '2026-12-27'] },
+      { id: 't4', test: true, org: 'Школа-гимназия «Тест» (летний лагерь)', paths: ['teacher'], format: 'day', hours: 4, group: 3, ageMin: 15,
+        district: 'yv', place: 'школа', verified: true, supervisorRu: 'завуч', supervisorKk: 'оқу ісінің меңгерушісі',
+        doRu: 'Поможешь провести урок-игру для младших классов вместе с учителем.', doKk: 'Мұғаліммен бірге кіші сыныптарға ойын-сабақ өткізуге көмектесесің.',
+        slots: ['2026-12-23', '2027-01-06'] },
+      { id: 't5', test: true, org: 'Кофейня «Тест-Бариста»', paths: ['smm', 'cook', 'account'], format: 'task', hours: 5, group: 2, ageMin: 14,
+        district: 'center', place: 'кофейня (публичное место)', verified: false, supervisorRu: 'владелец', supervisorKk: 'иесі',
+        doRu: 'Учебная задача: придумать 3 поста для Instagram кофейни и посчитать себестоимость напитка.', doKk: 'Оқу тапсырмасы: кофеханаға 3 пост ойлап, сусынның өзіндік құнын есептеу.',
+        slots: ['2026-12-21', '2026-12-28'] },
+      { id: 't6', test: true, org: 'Автосервис «Тест-Мотор»', paths: ['mechanic'], format: 'excursion', hours: 2, group: 5, ageMin: 14,
+        district: 'maik', place: 'автосервис', verified: true, supervisorRu: 'мастер-приёмщик', supervisorKk: 'қабылдаушы шебер',
+        doRu: 'Покажут диагностику машины на компьютере, расскажут, как прийти учеником.', doKk: 'Көлікті компьютермен диагностикалауды көрсетеді.',
+        slots: ['2026-12-20', '2026-12-27'] },
+      { id: 't7', test: true, org: 'Эко-лаборатория «Тест-Эко»', paths: ['eco'], format: 'task', hours: 6, group: 4, ageMin: 14,
+        district: 'bok', place: 'лаборатория университета', verified: true, supervisorRu: 'лаборант', supervisorKk: 'зертханашы',
+        doRu: 'Возьмёте пробу воды и снега и проверите её в лаборатории.', doKk: 'Су мен қар сынамасын алып, зертханада тексересіңдер.',
+        slots: ['2026-12-22', '2027-01-04'] },
+      { id: 't8', test: true, org: 'Бухгалтерская фирма «Тест-Баланс»', paths: ['account'], format: 'mentor', hours: 1, group: 2, ageMin: 14,
+        district: 'yv', place: 'офис / онлайн-звонок', verified: true, supervisorRu: 'главный бухгалтер', supervisorKk: 'бас бухгалтер',
+        doRu: 'Разговор с бухгалтером: сколько получают, где учиться, как выглядит рабочий день.', doKk: 'Бухгалтермен әңгіме: қанша алады, қайда оқу керек.',
+        slots: ['2026-12-19', '2026-12-26'] },
+      { id: 't9', test: true, org: 'Дизайн-бюро «Тест-Арт»', paths: ['design', 'smm'], format: 'task', hours: 8, group: 3, ageMin: 14,
+        district: 'center', place: 'студия', verified: true, supervisorRu: 'арт-директор', supervisorKk: 'арт-директор',
+        doRu: 'За 2 встречи по 4 часа сделаешь логотип для настоящего местного магазина.', doKk: 'Әрқайсысы 4 сағаттық 2 кездесуде жергілікті дүкенге логотип жасайсың.',
+        slots: ['2026-12-21', '2027-01-05'] },
+      { id: 't10', test: true, org: 'Электросети «Тест-Энерго»', paths: ['electric', 'mining'], format: 'mentor', hours: 2, group: 6, ageMin: 14,
+        district: 'bok', place: 'учебный класс', verified: true, supervisorRu: 'мастер участка', supervisorKk: 'учаске шебері',
+        doRu: 'Молодой электрик расскажет о работе, зарплате и колледже, покажет тренажёр.', doKk: 'Жас электрик жұмысы, жалақысы мен колледж туралы айтады.',
+        slots: ['2026-12-22', '2026-12-29'] },
+      { id: 't11', test: true, org: 'Спортшкола «Тест-Старт»', paths: ['coach'], format: 'day', hours: 3, group: 4, ageMin: 14,
+        district: 'yv', place: 'спортзал', verified: true, supervisorRu: 'старший тренер', supervisorKk: 'аға жаттықтырушы',
+        doRu: 'Поможешь тренеру провести разминку для младшей группы и узнаешь, как планируют тренировки.', doKk: 'Кіші топқа жаттығу өткізуге көмектесіп, жаттығулар қалай жоспарланатынын білесің.',
+        slots: ['2026-12-21', '2027-01-04'] },
+      { id: 't12', test: true, org: 'Студия звукозаписи «Тест-Саунд»', paths: ['sound'], format: 'task', hours: 4, group: 3, ageMin: 14,
+        district: 'center', place: 'студия', verified: true, supervisorRu: 'звукорежиссёр', supervisorKk: 'дыбыс режиссері',
+        doRu: 'Запишешь и сведёшь короткий джингл для местного радио.', doKk: 'Жергілікті радиоға қысқа джингл жазып, өңдейсің.',
+        slots: ['2026-12-22', '2027-01-06'] },
+      { id: 't13', test: true, org: 'Юридическая фирма «Тест-Право»', paths: ['lawyer'], format: 'mentor', hours: 2, group: 4, ageMin: 14,
+        district: 'center', place: 'офис', verified: true, supervisorRu: 'адвокат', supervisorKk: 'адвокат',
+        doRu: 'Разберёте с юристом реальный (обезличенный) случай защиты прав покупателя.', doKk: 'Заңгермен сатып алушы құқығын қорғаудың нақты (иесіз) жағдайын талдайсыңдар.',
+        slots: ['2026-12-19', '2026-12-26'] },
+      { id: 't14', test: true, org: 'Крестьянское хозяйство «Тест-Дала»', paths: ['agronom', 'vet'], format: 'excursion', hours: 4, group: 8, ageMin: 14,
+        district: 'maik', place: 'хозяйство за городом (выезд группой)', verified: true, supervisorRu: 'ветеринар', supervisorKk: 'мал дәрігері',
+        doRu: 'Увидишь, как устроена ферма, как лечат животных и считают урожай.', doKk: 'Ферманың құрылысын, жануарларды қалай емдейтінін көресің.',
+        slots: ['2026-12-27', '2027-01-05'] },
+      { id: 't15', test: true, org: 'Строительная компания «Тест-Строй»', paths: ['builder', 'architect'], format: 'excursion', hours: 2, group: 6, ageMin: 15,
+        district: 'yv', place: 'офис проекта + смотровая площадка (в касках)', verified: true, supervisorRu: 'инженер ПТО', supervisorKk: 'өндірістік-техникалық бөлім инженері',
+        doRu: 'Посмотришь чертежи дома и как он строится на площадке.', doKk: 'Үйдің сызбаларын және алаңда қалай салынатынын көресің.',
+        slots: ['2026-12-21', '2026-12-28'] },
+      { id: 't16', test: true, org: 'Локомотивное депо «Тест-Жол»', paths: ['rail', 'logist'], format: 'excursion', hours: 2, group: 8, ageMin: 14,
+        district: 'bok', place: 'учебный класс депо', verified: true, supervisorRu: 'машинист-инструктор', supervisorKk: 'нұсқаушы-машинист',
+        doRu: 'Посидишь в тренажёре кабины машиниста и узнаешь, как работает станция.', doKk: 'Машинист кабинасының тренажерында отырып, станцияның жұмысын білесің.',
+        slots: ['2026-12-20', '2027-01-04'] },
+      { id: 't17', test: true, org: 'Городской медиацентр «Тест-Медиа»', paths: ['journalist', 'smm'], format: 'task', hours: 6, group: 4, ageMin: 14,
+        district: 'center', place: 'редакция', verified: true, supervisorRu: 'редактор', supervisorKk: 'редактор',
+        doRu: 'Снимешь короткий сюжет о своём районе с оператором и редактором.', doKk: 'Оператор мен редактормен бірге ауданың туралы қысқа сюжет түсіресің.',
+        slots: ['2026-12-23', '2027-01-06'] },
+      { id: 't18', test: true, org: 'Турагентство «Тест-Сапар»', paths: ['guide'], format: 'task', hours: 4, group: 3, ageMin: 14,
+        district: 'center', place: 'офис', verified: false, supervisorRu: 'менеджер по туризму', supervisorKk: 'туризм менеджері',
+        doRu: 'Составишь однодневный маршрут по Караганде для гостей города.', doKk: 'Қала қонақтарына Қарағанды бойынша бір күндік бағыт құрастырасың.',
+        slots: ['2026-12-22', '2026-12-29'] },
+      { id: 't19', test: true, org: 'Кондитерская «Тест-Торт»', paths: ['pastry', 'cook'], format: 'day', hours: 4, group: 2, ageMin: 14,
+        district: 'bok', place: 'цех кондитерской', verified: true, supervisorRu: 'шеф-кондитер', supervisorKk: 'бас кондитер',
+        doRu: 'Вместе с кондитером украсишь торт и посчитаешь, сколько он стоит.', doKk: 'Кондитермен бірге торт безеп, оның құнын есептейсің.',
+        slots: ['2026-12-20', '2026-12-27'] },
+      { id: 't20', test: true, org: 'Химлаборатория завода «Тест-Хим»', paths: ['chemist', 'eco'], format: 'mentor', hours: 2, group: 5, ageMin: 15,
+        district: 'maik', place: 'учебный класс (не в цеху)', verified: true, supervisorRu: 'начальник лаборатории', supervisorKk: 'зертхана меңгерушісі',
+        doRu: 'Химик покажет простые опыты и расскажет, как проверяют качество продукции.', doKk: 'Химик қарапайым тәжірибелерді көрсетіп, өнім сапасын қалай тексеретінін айтады.',
+        slots: ['2026-12-23', '2027-01-05'] }
+    ]
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = DATA; else root.DATA = DATA;
+})(this);
+</script>
+<script>
+/* Тексты интерфейса на русском и казахском. Казахский перевод нужно вычитать носителю языка. */
+var I18N = {
+  ru: {
+    revN: "отзывов",
+    reviews: "Отзывы",
+    noReviews: "Отзывов пока нет. Сходи и напиши первым!",
+    anon: "Аноним",
+    revTestNote: "Отзывы с пометкой TEST — тестовые, придуманы для демонстрации.",
+    writeReview: "Написать отзыв",
+    revTagsLbl: "Что было (можно несколько)",
+    revText: "Твой отзыв (до 200 символов)",
+    revRules: "без телефонов, почты и ссылок",
+    publish: "Опубликовать",
+    revPrivacy: "Отзыв подписан только ником. Сейчас отзывы хранятся на этом телефоне; в пилоте их будет проверять модератор перед публикацией.",
+    rev_stars: "Поставь оценку от 1 до 5 звёзд",
+    rev_long: "Не больше 200 символов",
+    rev_phone: "Убери номер телефона — контакты в отзывах запрещены",
+    rev_email: "Убери почту из отзыва",
+    rev_link: "Убери ссылки и ники соцсетей",
+    wantAgainShort: "хотят ещё",
+    safeShort: "«безопасно»",
+    themeLbl: 'Светлая или тёмная тема',
+    answered: 'Отвечено',
+    profile: "Профиль",
+    accTitle: "Вход и регистрация",
+    accHint: "Можно пользоваться и без регистрации. Профиль нужен, чтобы записи и значки были только твоими, если телефоном пользуются несколько человек.",
+    login: "Войти",
+    regStudent: "Я школьник",
+    regOrg: "Организация",
+    whoAreYou: "Кто ты",
+    pinLbl: "PIN-код (4 цифры)",
+    pin2Lbl: "Повтори PIN",
+    nickLbl: "Ник (не настоящее имя)",
+    loginLbl: "Логин (латиницей или кириллицей)",
+    register: "Зарегистрироваться",
+    noProfiles: "На этом телефоне ещё нет профилей. Зарегистрируйся во вкладке «Я школьник».",
+    badPin: "Неверный PIN",
+    logout: "Выйти",
+    delProfile: "Удалить профиль",
+    delSure: "Да, удалить навсегда",
+    privTitle: "Что мы НЕ спрашиваем",
+    priv1: "Имя, фамилию, телефон, почту, школу, адрес",
+    priv2: "PIN хранится не сам, а в виде хэша SHA-256",
+    priv3: "Профиль живёт только на этом телефоне и удаляется одной кнопкой",
+    privNote: "Данные профиля хранятся только на этом телефоне. Имени, телефона и почты мы не собираем.",
+    reg_nick: "Ник: 2–20 букв или цифр, без пробелов",
+    reg_nickPrivate: "Ник не должен быть телефоном или почтой",
+    reg_nickTaken: "Такой ник уже есть на этом телефоне",
+    reg_pin: "PIN — ровно 4 цифры",
+    reg_pin2: "PIN-коды не совпадают",
+    reg_grade: "Выбери класс",
+    reg_consent: "Нужно согласие родителя",
+    reg_org: "Укажите название организации",
+    reg_bin: "БИН — 12 цифр",
+    tHome: "Главная",
+    tTrials: "Пробы",
+    tMy: "Мои",
+    more: "Ещё",
+    byDistrict: "Пробы по районам Караганды. Нажми на район, чтобы отфильтровать.",
+    allDistricts: "Все районы",
+    b_explorer: "Исследователь",
+    b_first: "Первая заявка",
+    b_trial1: "Первая проба",
+    b_trial3: "3 пробы",
+    b_again: "Позвали снова",
+    myPath: "Мой путь",
+    withParents: "с родителями",
+    shareFamily: "Отправить в семейный чат",
+    makeCard: "Сделать карточку «Мой путь»",
+    cardMsg: "Мой путь: {p}\nСтарт в Караганде: {s} ₸/мес, через 3–5 лет: {a} ₸\nОстаётся в месяц: Караганда с родителями {k} ₸, Караганда с арендой {r} ₸, Астана с арендой {m} ₸\nГде учиться: {w}\nДля родителей: {u}",
+    parentsMode: "Для родителей",
+    forParents: "Для родителей",
+    parTitle: "Ваш ребёнок хочет попробовать профессию",
+    parIntro: "«Проба за 1 день» — это короткое знакомство с профессией у местной организации: экскурсия, день на работе, учебная задача или разговор с наставником. Без трудового договора и без оплаты.",
+    parIntroShort: "Что такое проба, безопасность и цифры",
+    parSafeTitle: "Как мы защищаем ребёнка",
+    parConsent: "Без вашего согласия заявку не отправить",
+    parChild: "Пути, которые выбрал ребёнок",
+    parHelp: "Как помочь",
+    parH1: "Спросите, что понравилось в профессии, и посмотрите карточку пути вместе",
+    parH2: "Сходите на день открытых дверей колледжа или вуза в Караганде",
+    parH3: "Уехать или остаться — решение ребёнка. Цифры помогают решать спокойно",
+    parLink: "Для родителей:",
+    orgKicker: "Кабинет организации",
+    orgTitle: "Заявки школьников",
+    orgDemo: "Демо: здесь видны заявки, сделанные на этом телефоне. В пилоте — общий сервер с модерацией.",
+    os_new: "новые",
+    os_confirmed: "подтверждены",
+    os_came: "пришли",
+    os_invited: "позвали снова",
+    oa_confirm: "Подтвердить",
+    oa_came: "Пришёл(ла)",
+    oa_invite: "Пригласить ещё раз",
+    orgEmpty: "Заявок пока нет. Запишитесь на пробу как школьник, чтобы увидеть, как это выглядит.",
+    orgPrivacy: "Организация видит только код, дату, класс и ник. Имени, телефона и школы нет.",
+    fDistrict: "Район",
+    nextTitle: "Что дальше",
+    anotherTrial: "Попробовать ещё одну профессию",
+    teamKicker: "Для команды",
+    teamTitle: "Метрика и тесты",
+    teamHint: "Замер метрики и SUS для журнала тестирования. Хранится только на этом телефоне.",
+    metricName: "Доля, кто назвал 3 пути в Караганде с зарплатой",
+    before: "ДО",
+    after2: "ПОСЛЕ",
+    measurePre: "Замер ДО",
+    measurePost: "Замер ПОСЛЕ",
+    k_booked: "заявок",
+    k_done: "проб прошло",
+    k_inv: "позвали снова",
+    forReadme: "Итог для README",
+    copy: "Скопировать",
+    clearTeam: "Очистить замеры",
+    teamCopy: "Метрика (назвали 3 пути с зарплатой): ДО {a}, ПОСЛЕ {b}. Заявок: {c}, проб прошло: {d}, позвали снова: {e}. SUS: {f}. Отзывов: {g}.",
+    quizQ: "Назови 3 профессии в Караганде и сколько там платят",
+    quizHint: "Пиши как знаешь, например «электрик 220 000». Мы сохраняем только число правильных ответов, не текст.",
+    quizPh: "профессия и зарплата",
+    save: "Сохранить",
+    quizSaved: "Сохранено. Засчитано путей: {n} из 3",
+    susTitle: "Опрос удобства (SUS)",
+    susHint: "10 вопросов после теста. Оцени от 1 до 5.",
+    disagree: "совсем не согласен",
+    agree: "полностью согласен",
+    susAll: "Ответь на все 10 вопросов",
+    susThanks: "Баллов из 100. Спасибо!",
+    susNext: "Следующий участник",
+    heroKicker: 'Караганда · для школьников 14–17 лет',
+    heroQ1: 'Кем ты станешь', heroQ2: 'в Караганде?',
+    rot: ['программистом', 'врачом', 'инженером', 'дизайнером', 'учителем', 'электриком', 'маркетологом', 'экологом', 'поваром'],
+    nPaths: 'профессий', nFormats: 'формата проб', nReg: 'регистраций',
+    manifesto: 'Остаться или уехать — решать тебе. Мы просто показываем, что есть в твоём городе: настоящие люди, настоящая работа, один день, чтобы попробовать.',
+    startNow: 'Найти свою пробу',
+    bestMatch: 'Лучшее совпадение',
+    how: 'Как это работает',
+    how1: 'Выбираешь, что тебе интересно',
+    how2: 'Видишь 3 профессии в Караганде с зарплатой и сравнением с Астаной',
+    how3: 'Записываешься на безопасную пробу к местной организации',
+    factSal: 'Средняя зарплата в месяц',
+    factSrc: 'Карагандинская обл. и Астана, I кв. 2026, БНС РК — реальные данные',
+    appName: 'Проба за 1 день',
+    tagline: 'Попробуй профессию в Караганде за один день — до того, как решать, где жить и учиться.',
+    testBanner: 'Демо: организации и пробы — тестовые, не настоящие.',
+    imStudent: 'Я школьник — подобрать пробу',
+    imEmployer: 'Я работодатель — предложить пробу',
+    myTrials: 'Мои записи',
+    noReg: 'Без регистрации. Мы не спрашиваем имя, телефон и школу.',
+    step1: 'Шаг 1 из 3 · Что тебе интересно?',
+    pickUpTo: 'Выбери 1–3 пункта из 18',
+    quick: 'Быстрые вопросы — чем больше ответишь, тем точнее (можно пропустить)',
+    showPaths: 'Показать мои пути',
+    pickOne: 'Выбери хотя бы один интерес',
+    step2: 'Шаг 2 из 3 · Пути в Караганде',
+    pathsHint: 'Подобрано по твоим ответам. Нажми, чтобы сравнить с Астаной и найти пробу.',
+    whyFits: 'Подходит, потому что ты выбрал:',
+    startSalary: 'Старт в Караганде',
+    perMonth: '₸/мес',
+    study: 'Где учиться в Караганде',
+    nothing: 'Ничего не нашлось. Попробуй выбрать другие интересы.',
+    compareTitle: 'Караганда или Астана: сколько остаётся в кармане',
+    start: 'Начало карьеры', after: 'Через 3–5 лет',
+    liveParents: 'В Караганде живу с родителями (без аренды)',
+    grossSalary: 'Зарплата до вычетов', netSalary: 'На руки', rent: 'Аренда 1-комн.', living: 'Еда, транспорт, связь', left: 'Остаётся',
+    moreInAst: 'В Астане остаётся больше на', moreInKrg: 'В Караганде остаётся больше на',
+    leaveOk: 'Уехать — тоже нормальный выбор. Здесь только цифры, чтобы решать честно.',
+    calcNote: 'На руки = минус ОПВ 10%, ВОСМС 2%, ИПН 10%. Аренда = цена м² (БНС) × 35 м². Зарплаты по профессиям — тестовая оценка.',
+    trialsFor: 'Пробы по этой профессии',
+    step3: 'Шаг 3 из 3 · Запишись на пробу',
+    allTrials: 'Все пробы',
+    nextDate: 'Ближайшая дата',
+    hours: 'ч', groupOf: 'в группе', age: 'с', years: 'лет',
+    verified: 'Организация проверена', notVerified: 'Ещё не проверена',
+    whatYouDo: 'Что будешь делать', where: 'Где', supervisor: 'Кто отвечает за тебя',
+    safety: 'Безопасность',
+    safe1: 'Только днём и не больше 4 часов в день',
+    safe2: 'Всегда в группе или в публичном месте',
+    safe3: 'Без трудового договора и опасных работ',
+    safe4: 'Жалоба в 1 клик — модератор ответит за 24 часа',
+    chooseDate: 'Выбери дату', grade: 'Класс', nick: 'Ник (необязательно, не настоящее имя)',
+    consent: 'Родитель или опекун знает и согласен, что я пойду на пробу',
+    book: 'Записаться',
+    errConsent: 'Нужно согласие родителя', errSlot: 'Выбери дату', errGrade: 'Выбери класс',
+    bookedTitle: 'Заявка готова!',
+    bookedHint: 'Отправь её организации — это и есть твой первый реальный шаг. Покажи код на пробе.',
+    sendOrg: 'Отправить организации в WhatsApp',
+    sendParent: 'Отправить родителю',
+    msgOrg: 'Здравствуйте! Хочу на пробу «{f}» в {o}, {d}. Класс: {g}. Код заявки: {c}. Родители в курсе. (через «Проба за 1 день»)',
+    msgParent: 'Мама/папа, я хочу сходить на пробу «{f}» в {o}, {d}, {p}. Это днём, в группе, без договора. Код: {c}',
+    orgTestNote: 'Организация тестовая, поэтому WhatsApp откроется без номера — выбери, кому отправить.',
+    afterTitle: 'Как прошла проба?',
+    happened: 'Сходил(а)', notHappened: 'Не получилось',
+    wantMore: 'Хочу ещё раз туда / там предложили прийти снова',
+    rate: 'Насколько полезно было (1–5)?',
+    saved: 'Сохранено. Спасибо!',
+    myEmpty: 'Пока нет записей.',
+    statusSent: 'Заявка отправлена', statusDone: 'Проба состоялась', statusFail: 'Не состоялась',
+    report: 'Пожаловаться',
+    reportMsg: 'Жалоба на пробу «{o}», код {c}: ',
+    threePaths: 'Твои 3 пути в Караганде',
+    // Работодатель
+    empTitle: 'Предложить безопасную пробу',
+    empHint: 'Формат без трудового договора: экскурсия, день на работе, учебная задача или разговор с наставником. 5–20 часов всего.',
+    fOrg: 'Название организации', fBin: 'БИН (12 цифр)', fFormat: 'Формат', fPath: 'Профессия',
+    fHours: 'Часов всего', fHoursDay: 'Часов в день', fGroup: 'Сколько школьников за раз', fAge: 'С какого возраста',
+    fSupervisor: 'Кто будет рядом (должность)', fPlace: 'Где проходит', fDo: 'Что будет делать школьник',
+    fPublic: 'Это публичное место (офис с посетителями, кафе, учебный центр)',
+    fNoHazard: 'Нет работ под землёй, на высоте, с химией, ночью',
+    fDaytime: 'Время с 9:00 до 18:00',
+    fNoContract: 'Без трудового договора и оплаты (учебный формат)',
+    check: 'Проверить и показать карточку',
+    issues: {
+      org: 'Укажите название организации', bin: 'БИН должен быть из 12 цифр — по нему модератор проверит организацию',
+      supervisor: 'Укажите, кто из взрослых сотрудников будет рядом', age: 'Возраст — не младше 14 лет',
+      hoursTotal: 'Всего от 1 до 20 часов', hoursDay: 'Не больше 4 часов в день', alone: 'Школьник не должен быть один: группа от 2 человек или публичное место',
+      hazard: 'Опасные работы запрещены', daytime: 'Только дневное время', contract: 'Только учебный формат без договора'
+    },
+    passOk: 'Проверка пройдена. Так проба будет выглядеть для школьника:',
+    sendModeration: 'Отправить на модерацию',
+    moderationNote: 'Модератор позвонит по БИН-проверенному номеру, до проверки проба помечена «Ещё не проверена».',
+    back: 'Назад', home: 'Главная',
+    about: 'О данных и безопасности',
+    aboutText: 'Реальные данные: средняя зарплата по области и Астане (БНС, I кв. 2026), аренда за м² (БНС, 2026). Тестовые: организации, пробы, стартовые зарплаты по профессиям. Мы храним записи только на твоём телефоне. Не собираем ФИО, телефон, школу и геолокацию.',
+    stats: 'Статистика (только этот телефон)',
+    reset: 'Удалить все мои данные с телефона'
+  },
+  kk: {
+    revN: "пікір",
+    reviews: "Пікірлер",
+    noReviews: "Әзірге пікір жоқ. Барып, бірінші болып жаз!",
+    anon: "Аноним",
+    revTestNote: "TEST белгісі бар пікірлер — тест, демонстрация үшін ойдан шығарылған.",
+    writeReview: "Пікір жазу",
+    revTagsLbl: "Не болды (бірнешеуін таңдауға болады)",
+    revText: "Пікірің (200 таңбаға дейін)",
+    revRules: "телефонсыз, поштасыз және сілтемесіз",
+    publish: "Жариялау",
+    revPrivacy: "Пікір тек лақап атпен жазылады. Қазір пікірлер осы телефонда сақталады; пилотта жарияламас бұрын модератор тексереді.",
+    rev_stars: "1-ден 5-ке дейін жұлдыз қой",
+    rev_long: "200 таңбадан аспауы керек",
+    rev_phone: "Телефон нөмірін алып таста — пікірде байланыс жазуға болмайды",
+    rev_email: "Поштаны алып таста",
+    rev_link: "Сілтемелер мен әлеуметтік желі аттарын алып таста",
+    wantAgainShort: "тағы келгісі келеді",
+    safeShort: "«қауіпсіз»",
+    themeLbl: 'Ашық немесе қараңғы тақырып',
+    answered: 'Жауап берілді',
+    profile: "Профиль",
+    accTitle: "Кіру және тіркелу",
+    accHint: "Тіркелмей-ақ пайдалануға болады. Телефонды бірнеше адам қолданса, жазылулар мен белгілер тек сенікі болуы үшін профиль керек.",
+    login: "Кіру",
+    regStudent: "Мен оқушымын",
+    regOrg: "Ұйым",
+    whoAreYou: "Сен кімсің",
+    pinLbl: "PIN-код (4 сан)",
+    pin2Lbl: "PIN-ді қайтала",
+    nickLbl: "Лақап ат (шын атың емес)",
+    loginLbl: "Логин",
+    register: "Тіркелу",
+    noProfiles: "Бұл телефонда әлі профиль жоқ. «Мен оқушымын» қойындысында тіркел.",
+    badPin: "PIN қате",
+    logout: "Шығу",
+    delProfile: "Профильді өшіру",
+    delSure: "Иә, біржола өшіру",
+    privTitle: "Біз НЕ сұрамаймыз",
+    priv1: "Аты-жөні, телефон, пошта, мектеп, мекенжай",
+    priv2: "PIN өзі емес, SHA-256 хэші түрінде сақталады",
+    priv3: "Профиль тек осы телефонда тұрады және бір батырмамен өшіріледі",
+    privNote: "Профиль деректері тек осы телефонда сақталады. Аты-жөнін, телефонды, поштаны жинамаймыз.",
+    reg_nick: "Лақап ат: 2–20 әріп не сан, бос орынсыз",
+    reg_nickPrivate: "Лақап ат телефон не пошта болмауы керек",
+    reg_nickTaken: "Бұл лақап ат осы телефонда бар",
+    reg_pin: "PIN — дәл 4 сан",
+    reg_pin2: "PIN-кодтар сәйкес емес",
+    reg_grade: "Сыныпты таңда",
+    reg_consent: "Ата-ананың келісімі керек",
+    reg_org: "Ұйым атауын көрсетіңіз",
+    reg_bin: "БСН — 12 сан",
+    tHome: "Басты",
+    tTrials: "Сынақтар",
+    tMy: "Менікі",
+    more: "Тағы",
+    byDistrict: "Қарағанды аудандары бойынша сынақтар. Сүзу үшін ауданды бас.",
+    allDistricts: "Барлық аудандар",
+    b_explorer: "Зерттеуші",
+    b_first: "Алғашқы өтінім",
+    b_trial1: "Алғашқы сынақ",
+    b_trial3: "3 сынақ",
+    b_again: "Қайта шақырды",
+    myPath: "Менің жолым",
+    withParents: "ата-анаммен",
+    shareFamily: "Отбасы чатына жіберу",
+    makeCard: "«Менің жолым» карточкасын жасау",
+    cardMsg: "Менің жолым: {p}\nҚарағандыда бастапқы: {s} ₸/ай, 3–5 жылдан кейін: {a} ₸\nАйына қалады: Қарағанды ата-аныммен {k} ₸, Қарағанды жалдаумен {r} ₸, Астана жалдаумен {m} ₸\nҚайда оқу: {w}\nАта-аналарға: {u}",
+    parentsMode: "Ата-аналарға",
+    forParents: "Ата-аналарға",
+    parTitle: "Балаңыз мамандықты байқап көргісі келеді",
+    parIntro: "«Бір күндік сынақ» — жергілікті ұйымда мамандықпен қысқа танысу: экскурсия, жұмыста бір күн, оқу тапсырмасы немесе тәлімгермен әңгіме. Еңбек шартысыз және ақысыз.",
+    parIntroShort: "Сынақ деген не, қауіпсіздік және сандар",
+    parSafeTitle: "Баланы қалай қорғаймыз",
+    parConsent: "Сіздің келісіміңізсіз өтінім жіберілмейді",
+    parChild: "Балаңыз таңдаған жолдар",
+    parHelp: "Қалай көмектесуге болады",
+    parH1: "Мамандықта не ұнағанын сұрап, жол карточкасын бірге қараңыз",
+    parH2: "Қарағандыдағы колледж не ЖОО-ның ашық есік күніне барыңыз",
+    parH3: "Кету не қалу — баланың шешімі. Сандар байыппен шешуге көмектеседі",
+    parLink: "Ата-аналарға:",
+    orgKicker: "Ұйым кабинеті",
+    orgTitle: "Оқушылардың өтінімдері",
+    orgDemo: "Демо: мұнда осы телефонда жасалған өтінімдер көрінеді. Пилотта — модерациясы бар ортақ сервер.",
+    os_new: "жаңа",
+    os_confirmed: "расталды",
+    os_came: "келді",
+    os_invited: "қайта шақырылды",
+    oa_confirm: "Растау",
+    oa_came: "Келді",
+    oa_invite: "Қайта шақыру",
+    orgEmpty: "Әзірге өтінім жоқ. Қалай көрінетінін көру үшін оқушы ретінде сынаққа жазылыңыз.",
+    orgPrivacy: "Ұйым тек кодты, күнді, сыныпты және лақап атты көреді. Аты-жөні, телефоны, мектебі жоқ.",
+    fDistrict: "Аудан",
+    nextTitle: "Ары қарай не істеу керек",
+    anotherTrial: "Тағы бір мамандықты байқап көру",
+    teamKicker: "Команда үшін",
+    teamTitle: "Метрика және тесттер",
+    teamHint: "Тестілеу журналына арналған метрика өлшемі және SUS. Тек осы телефонда сақталады.",
+    metricName: "Қарағандыдағы 3 жолды жалақысымен атағандар үлесі",
+    before: "ДЕЙІН",
+    after2: "КЕЙІН",
+    measurePre: "ДЕЙІН өлшеу",
+    measurePost: "КЕЙІН өлшеу",
+    k_booked: "өтінім",
+    k_done: "сынақ өтті",
+    k_inv: "қайта шақырды",
+    forReadme: "README үшін қорытынды",
+    copy: "Көшіру",
+    clearTeam: "Өлшемдерді тазалау",
+    teamCopy: "Метрика (3 жолды жалақысымен атады): ДЕЙІН {a}, КЕЙІН {b}. Өтінім: {c}, өткен сынақ: {d}, қайта шақырды: {e}. SUS: {f}. Пікірлер: {g}.",
+    quizQ: "Қарағандыдағы 3 мамандықты және қанша төлейтінін ата",
+    quizHint: "Білгеніңше жаз, мысалы «электрик 220 000». Мәтінді емес, тек дұрыс жауаптар санын сақтаймыз.",
+    quizPh: "мамандық және жалақы",
+    save: "Сақтау",
+    quizSaved: "Сақталды. Есептелген жол: 3-тен {n}",
+    susTitle: "Ыңғайлылық сауалнамасы (SUS)",
+    susHint: "Тесттен кейін 10 сұрақ. 1-ден 5-ке дейін баға.",
+    disagree: "мүлдем келіспеймін",
+    agree: "толық келісемін",
+    susAll: "Барлық 10 сұраққа жауап бер",
+    susThanks: "100-ден балл. Рақмет!",
+    susNext: "Келесі қатысушы",
+    heroKicker: 'Қарағанды · 14–17 жастағы оқушыларға',
+    heroQ1: 'Қарағандыда', heroQ2: 'боласың ба?',
+    rot: ['бағдарламашы', 'дәрігер', 'инженер', 'дизайнер', 'мұғалім', 'электрик', 'маркетолог', 'эколог', 'аспаз'],
+    nPaths: 'мамандық', nFormats: 'сынақ форматы', nReg: 'тіркелу',
+    manifesto: 'Қалу ма, кету ме — шешім сенікі. Біз тек қалаңда не бар екенін көрсетеміз: нақты адамдар, нақты жұмыс, байқап көруге бір күн.',
+    startNow: 'Өз сынағыңды тап',
+    bestMatch: 'Ең үздік сәйкестік',
+    how: 'Бұл қалай жұмыс істейді',
+    how1: 'Саған не қызық екенін таңдайсың',
+    how2: 'Қарағандыдағы 3 мамандықты жалақысымен және Астанамен салыстыра көресің',
+    how3: 'Жергілікті ұйымға қауіпсіз сынаққа жазыласың',
+    factSal: 'Айлық орташа жалақы',
+    factSrc: 'Қарағанды обл. және Астана, 2026 ж. I тоқсан, ҚР ҰСБ — нақты деректер',
+    appName: 'Бір күндік сынақ',
+    tagline: 'Қарағандыда мамандықты бір күнде байқап көр — қайда тұрып, қайда оқитыныңды шешпес бұрын.',
+    testBanner: 'Демо: ұйымдар мен сынақтар — тест, шынайы емес.',
+    imStudent: 'Мен оқушымын — сынақ таңдау',
+    imEmployer: 'Мен жұмыс берушімін — сынақ ұсыну',
+    myTrials: 'Менің жазылуларым',
+    noReg: 'Тіркелусіз. Атыңды, телефоныңды, мектебіңді сұрамаймыз.',
+    step1: '1/3 қадам · Саған не қызық?',
+    pickUpTo: '18 нұсқадан 1–3 таңда',
+    quick: 'Жылдам сұрақтар — көп жауап берсең, дәлірек болады (өткізіп жіберуге болады)',
+    showPaths: 'Менің жолдарымды көрсет',
+    pickOne: 'Кемінде бір қызығушылық таңда',
+    step2: '2/3 қадам · Қарағандыдағы жолдар',
+    pathsHint: 'Жауаптарың бойынша таңдалды. Астанамен салыстыру және сынақ табу үшін бас.',
+    whyFits: 'Сәйкес келеді, себебі сен таңдадың:',
+    startSalary: 'Қарағандыда бастапқы',
+    perMonth: '₸/ай',
+    study: 'Қарағандыда қайда оқуға болады',
+    nothing: 'Ештеңе табылмады. Басқа қызығушылықтарды таңдап көр.',
+    compareTitle: 'Қарағанды ма, Астана ма: қалтада қанша қалады',
+    start: 'Мансап басы', after: '3–5 жылдан кейін',
+    liveParents: 'Қарағандыда ата-анаммен тұрамын (жалдау жоқ)',
+    grossSalary: 'Ұсталымға дейінгі жалақы', netSalary: 'Қолға', rent: '1 бөлмелі жалдау', living: 'Тамақ, көлік, байланыс', left: 'Қалады',
+    moreInAst: 'Астанада артық қалады:', moreInKrg: 'Қарағандыда артық қалады:',
+    leaveOk: 'Кету де — қалыпты таңдау. Мұнда тек адал шешім үшін сандар.',
+    calcNote: 'Қолға = МЗЖ 10%, МӘМС 2%, ЖТС 10% шегеріледі. Жалдау = м² бағасы (ҰСБ) × 35 м². Мамандық жалақылары — тест бағалау.',
+    trialsFor: 'Осы мамандық бойынша сынақтар',
+    step3: '3/3 қадам · Сынаққа жазыл',
+    allTrials: 'Барлық сынақтар',
+    nextDate: 'Жақын күн',
+    hours: 'сағ', groupOf: 'топта', age: '', years: 'жастан',
+    verified: 'Ұйым тексерілген', notVerified: 'Әлі тексерілмеген',
+    whatYouDo: 'Не істейсің', where: 'Қайда', supervisor: 'Саған кім жауап береді',
+    safety: 'Қауіпсіздік',
+    safe1: 'Тек күндіз және күніне 4 сағаттан аспайды',
+    safe2: 'Әрдайым топта немесе қоғамдық орында',
+    safe3: 'Еңбек шартысыз және қауіпті жұмыссыз',
+    safe4: 'Шағым 1 басумен — модератор 24 сағатта жауап береді',
+    chooseDate: 'Күнді таңда', grade: 'Сынып', nick: 'Лақап ат (міндетті емес, шын атың емес)',
+    consent: 'Ата-анам немесе қамқоршым біледі және сынаққа баруыма келіседі',
+    book: 'Жазылу',
+    errConsent: 'Ата-ананың келісімі керек', errSlot: 'Күнді таңда', errGrade: 'Сыныпты таңда',
+    bookedTitle: 'Өтінім дайын!',
+    bookedHint: 'Оны ұйымға жібер — бұл сенің алғашқы нақты қадамың. Сынақта кодты көрсет.',
+    sendOrg: 'Ұйымға WhatsApp арқылы жіберу',
+    sendParent: 'Ата-анаға жіберу',
+    msgOrg: 'Сәлеметсіз бе! {o} ұйымындағы «{f}» сынағына {d} барғым келеді. Сынып: {g}. Өтінім коды: {c}. Ата-анам біледі. («Бір күндік сынақ» арқылы)',
+    msgParent: 'Апа/әке, мен {o} ұйымындағы «{f}» сынағына {d} барғым келеді, {p}. Күндіз, топта, шартсыз. Код: {c}',
+    orgTestNote: 'Ұйым тест болғандықтан WhatsApp нөмірсіз ашылады — кімге жіберетініңді таңда.',
+    afterTitle: 'Сынақ қалай өтті?',
+    happened: 'Барып келдім', notHappened: 'Болмады',
+    wantMore: 'Тағы барғым келеді / қайта келуге шақырды',
+    rate: 'Қаншалықты пайдалы болды (1–5)?',
+    saved: 'Сақталды. Рақмет!',
+    myEmpty: 'Әзірге жазылу жоқ.',
+    statusSent: 'Өтінім жіберілді', statusDone: 'Сынақ өтті', statusFail: 'Өтпеді',
+    report: 'Шағымдану',
+    reportMsg: '«{o}» сынағына шағым, код {c}: ',
+    threePaths: 'Қарағандыдағы 3 жолың',
+    empTitle: 'Қауіпсіз сынақ ұсыну',
+    empHint: 'Еңбек шартысыз формат: экскурсия, жұмыста бір күн, оқу тапсырмасы немесе тәлімгермен әңгіме. Барлығы 5–20 сағат.',
+    fOrg: 'Ұйым атауы', fBin: 'БСН (12 сан)', fFormat: 'Формат', fPath: 'Мамандық',
+    fHours: 'Барлығы сағат', fHoursDay: 'Күніне сағат', fGroup: 'Бір мезгілде неше оқушы', fAge: 'Неше жастан',
+    fSupervisor: 'Қасында кім болады (лауазымы)', fPlace: 'Қай жерде өтеді', fDo: 'Оқушы не істейді',
+    fPublic: 'Бұл қоғамдық орын (келушілері бар кеңсе, кафе, оқу орталығы)',
+    fNoHazard: 'Жер астында, биіктікте, химиямен, түнде жұмыс жоқ',
+    fDaytime: 'Уақыты 9:00-ден 18:00-ге дейін',
+    fNoContract: 'Еңбек шартысыз және ақысыз (оқу форматы)',
+    check: 'Тексеріп, карточканы көрсету',
+    issues: {
+      org: 'Ұйым атауын көрсетіңіз', bin: 'БСН 12 саннан тұруы керек — модератор ол арқылы тексереді',
+      supervisor: 'Қасында қай ересек қызметкер болатынын көрсетіңіз', age: 'Жасы — 14-тен кем емес',
+      hoursTotal: 'Барлығы 1-ден 20 сағатқа дейін', hoursDay: 'Күніне 4 сағаттан аспауы керек', alone: 'Оқушы жалғыз болмауы керек: 2 адамнан топ немесе қоғамдық орын',
+      hazard: 'Қауіпті жұмыстарға тыйым салынған', daytime: 'Тек күндізгі уақыт', contract: 'Тек шартсыз оқу форматы'
+    },
+    passOk: 'Тексеруден өтті. Оқушы сынақты осылай көреді:',
+    sendModeration: 'Модерацияға жіберу',
+    moderationNote: 'Модератор БСН бойынша тексеріп, хабарласады. Тексерілгенге дейін сынақ «Әлі тексерілмеген» деп белгіленеді.',
+    back: 'Артқа', home: 'Басты бет',
+    about: 'Деректер және қауіпсіздік туралы',
+    aboutText: 'Нақты деректер: облыс пен Астанадағы орташа жалақы (ҰСБ, 2026 ж. I тоқсан), 1 м² жалдау бағасы (ҰСБ, 2026). Тест деректер: ұйымдар, сынақтар, мамандықтар бойынша бастапқы жалақы. Жазылуларды тек сенің телефоныңда сақтаймыз. Аты-жөніңді, телефоныңды, мектебіңді және геолокацияңды жинамаймыз.',
+    stats: 'Статистика (тек осы телефон)',
+    reset: 'Телефоннан барлық деректерімді өшіру'
+  }
+};
+</script>
+<script>
+/* Собственная логика продукта: подбор путей, подбор проб, сравнение денег,
+ * проверка безопасности пробы, запись без лишних персональных данных.
+ * Чистые функции: работают и в браузере, и в Node (для тестов).
+ */
+(function (root) {
+  // 1. Подбор профессий. Интерес = 3 балла за совпадение тега,
+  //    ответ на вопрос = 1 балл за тег, совпадение длительности учёбы = 1 балл.
+  function scorePaths(paths, picked, answers) {
+    picked = picked || []; answers = answers || [];
+    var extraTags = [], study = 'any';
+    answers.forEach(function (a) {
+      if (!a) return;
+      if (a.tags) extraTags = extraTags.concat(a.tags);
+      if (a.study) study = a.study;
+    });
+    return paths.map(function (p) {
+      var score = 0, why = [];
+      p.tags.forEach(function (t) {
+        if (picked.indexOf(t) !== -1) { score += 3; why.push(t); }
+        extraTags.forEach(function (e) { if (e === t) score += 1; });
+      });
+      if (study !== 'any' && (p.study === study || p.study === 'any')) score += 1;
+      return { path: p, score: score, why: why };
+    }).filter(function (r) { return r.score > 0; })
+      .sort(function (a, b) { return b.score - a.score || a.path.id.localeCompare(b.path.id); });
+  }
+
+  // 2. Чистая зарплата: ОПВ 10%, ВОСМС 2%, ИПН 10% с остатка (упрощённо, без вычетов).
+  function netSalary(gross) {
+    var opv = gross * 0.10, vosms = gross * 0.02;
+    var ipn = (gross - opv - vosms) * 0.10;
+    return Math.round(gross - opv - vosms - ipn);
+  }
+
+  // 3. Сравнение «Караганда / Астана» в деньгах.
+  // opts: { level: 0|1, liveWithParents: bool, rentKrg, rentAst }
+  function compareCities(path, regional, opts) {
+    opts = opts || {};
+    var lvl = opts.level ? 1 : 0;
+    var defRent = function (c) { return Math.round(regional.rentPerM2[c] * regional.flatM2 / 1000) * 1000; };
+    var rentKrg = opts.liveWithParents ? 0 : (opts.rentKrg != null ? opts.rentKrg : defRent('krg'));
+    var rentAst = opts.rentAst != null ? opts.rentAst : defRent('ast');
+    function city(c, rent) {
+      var net = netSalary(path[c][lvl]);
+      var left = net - rent - regional.living[c];
+      return { gross: path[c][lvl], net: net, rent: rent, living: regional.living[c], left: left };
+    }
+    var k = city('krg', rentKrg), a = city('ast', rentAst);
+    return { krg: k, ast: a, diff: a.left - k.left };
+  }
+
+  // 4. Подбор проб: сначала по совпадению с выбранными профессиями,
+  //    затем проверенные, затем ближайшая дата. Возраст ученика фильтрует.
+  function matchTrials(trials, pathIds, opts) {
+    opts = opts || {};
+    var today = opts.today || new Date().toISOString().slice(0, 10);
+    var age = opts.age || 0;
+    return trials.map(function (t) {
+      var hits = t.paths.filter(function (p) { return pathIds.indexOf(p) !== -1; }).length;
+      var next = t.slots.filter(function (s) { return s >= today; }).sort()[0] || null;
+      return { trial: t, hits: hits, next: next };
+    }).filter(function (r) {
+      return r.next && (!pathIds.length || r.hits > 0) && (!age || age >= r.trial.ageMin);
+    }).sort(function (a, b) {
+      return (b.hits - a.hits) || ((b.trial.verified ? 1 : 0) - (a.trial.verified ? 1 : 0)) || a.next.localeCompare(b.next);
+    });
+  }
+
+  // 5. Проверка безопасности пробы от работодателя.
+  //    Правила основаны на условиях кейса: формат без трудового договора,
+  //    группа или публичное место, взрослый наставник, без опасных работ.
+  function checkTrialSafety(f) {
+    var issues = [];
+    if (!f.org || f.org.trim().length < 3) issues.push('org');
+    if (!f.bin || !/^\d{12}$/.test(f.bin)) issues.push('bin');
+    if (!f.supervisor || f.supervisor.trim().length < 3) issues.push('supervisor');
+    if (!(f.ageMin >= 14)) issues.push('age');
+    if (!(f.hours >= 1 && f.hours <= 20)) issues.push('hoursTotal');
+    if (!(f.hoursPerDay >= 1 && f.hoursPerDay <= 4)) issues.push('hoursDay');
+    if (!(f.group >= 2) && !f.publicPlace) issues.push('alone');
+    if (!f.noHazard) issues.push('hazard');
+    if (!f.daytime) issues.push('daytime');
+    if (f.format === 'day' || f.format === 'task') { if (!f.noContract) issues.push('contract'); }
+    return { ok: issues.length === 0, issues: issues };
+  }
+
+  // 6. Запись на пробу. Храним только: пробу, дату, класс, необязательный ник.
+  //    Без ФИО, телефона, школы, геолокации. Без согласия родителя — нельзя.
+  function makeBooking(trial, slot, form, rnd) {
+    if (!form || !form.consent) return { error: 'consent' };
+    if (trial.slots.indexOf(slot) === -1) return { error: 'slot' };
+    var g = parseInt(form.grade, 10);
+    if (!(g >= 7 && g <= 12)) return { error: 'grade' };
+    var nick = (form.nick || '').replace(/[^\p{L}\p{N} _-]/gu, '').slice(0, 20);
+    var r = rnd || Math.random;
+    var abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', code = 'KRG-';
+    for (var i = 0; i < 5; i++) code += abc[Math.floor(r() * abc.length)];
+    return { code: code, trialId: trial.id, slot: slot, grade: g, nick: nick, status: 'sent' };
+  }
+
+
+  // Процент совпадения: набранные баллы делим на максимум, который мог набрать путь
+  // (3 за выбранный интерес, максимум 2 совпавших тега, + ответы + учёба).
+  function matchPercent(score, picked, answers) {
+    var answered = (answers || []).filter(Boolean).length;
+    var max = 3 * Math.min((picked || []).length, 2) + answered + 1;
+    return Math.max(10, Math.min(99, Math.round(score / max * 100)));
+  }
+
+
+  // 7. SUS: нечётные вопросы (ответ − 1), чётные (5 − ответ), сумма × 2,5 → 0–100.
+  function susScore(ans) {
+    if (!ans || ans.length !== 10 || ans.some(function (a) { return !(a >= 1 && a <= 5); })) return null;
+    var sum = 0;
+    ans.forEach(function (a, i) { sum += i % 2 === 0 ? a - 1 : 5 - a; });
+    return sum * 2.5;
+  }
+
+  // 8. Замер метрики: сколько путей человек назвал «профессия + зарплата».
+  //    Строка засчитывается, если в ней есть слово от 3 букв и число (зарплата).
+  function countNamedPaths(lines) {
+    return (lines || []).filter(function (l) {
+      l = String(l || '');
+      return /[\p{L}]{3,}/u.test(l) && /\d/.test(l);
+    }).length;
+  }
+
+  // Итог метрики по записям замеров: доля тех, кто назвал 3 пути, ДО и ПОСЛЕ.
+  function metricSummary(records) {
+    function share(phase) {
+      var r = records.filter(function (x) { return x.phase === phase; });
+      if (!r.length) return { n: 0, ok: 0, pct: null };
+      var ok = r.filter(function (x) { return x.named >= 3; }).length;
+      return { n: r.length, ok: ok, pct: Math.round(ok / r.length * 100) };
+    }
+    return { pre: share('pre'), post: share('post') };
+  }
+
+  // 9. Значки за реальные действия (не за клики).
+  function badges(st) {
+    var done = st.done || 0;
+    return [
+      { id: 'explorer', got: (st.viewPaths || 0) > 0 },
+      { id: 'first', got: (st.booked || 0) > 0 },
+      { id: 'trial1', got: done >= 1 },
+      { id: 'trial3', got: done >= 3 },
+      { id: 'again', got: (st.again || 0) > 0 }
+    ];
+  }
+
+
+  // 10. SHA-256 (компактная реализация), чтобы хранить не PIN, а его хэш.
+  function sha256(str) {
+    var K = [], H = [], i, j, isP = function (n) { for (var f = 2; f * f <= n; f++) if (n % f === 0) return false; return true; };
+    var frac = function (x) { return ((x - Math.floor(x)) * 4294967296) | 0; };
+    for (var c = 2, n = 0; n < 64; c++) if (isP(c)) { if (n < 8) H[n] = frac(Math.pow(c, 1 / 2)); K[n++] = frac(Math.pow(c, 1 / 3)); }
+    var bytes = unescape(encodeURIComponent(str)), l = bytes.length, words = [];
+    for (i = 0; i < l; i++) words[i >> 2] |= bytes.charCodeAt(i) << (24 - (i % 4) * 8);
+    words[l >> 2] |= 0x80 << (24 - (l % 4) * 8);
+    words[(((l + 8) >> 6) << 4) + 15] = l * 8;
+    var rot = function (x, r) { return (x >>> r) | (x << (32 - r)); };
+    for (j = 0; j < words.length; j += 16) {
+      var w = [], a = H.slice(0);
+      for (i = 0; i < 64; i++) {
+        if (i < 16) w[i] = words[j + i] | 0;
+        else {
+          var s0 = rot(w[i - 15], 7) ^ rot(w[i - 15], 18) ^ (w[i - 15] >>> 3), s1 = rot(w[i - 2], 17) ^ rot(w[i - 2], 19) ^ (w[i - 2] >>> 10);
+          w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0;
+        }
+        var t1 = (a[7] + (rot(a[4], 6) ^ rot(a[4], 11) ^ rot(a[4], 25)) + ((a[4] & a[5]) ^ (~a[4] & a[6])) + K[i] + w[i]) | 0;
+        var t2 = ((rot(a[0], 2) ^ rot(a[0], 13) ^ rot(a[0], 22)) + ((a[0] & a[1]) ^ (a[0] & a[2]) ^ (a[1] & a[2]))) | 0;
+        a = [(t1 + t2) | 0].concat(a.slice(0, 3), [(a[3] + t1) | 0], a.slice(4, 7));
+      }
+      for (i = 0; i < 8; i++) H[i] = (H[i] + a[i]) | 0;
+    }
+    return H.map(function (x) { return ('00000000' + (x >>> 0).toString(16)).slice(-8); }).join('');
+  }
+  function hashPin(pin, salt) { return sha256(salt + ':' + pin); }
+
+  // 11. Регистрация школьника: только ник, класс и PIN. Ник не должен быть телефоном, почтой или ФИО.
+  function validateProfile(f, existingNicks) {
+    var e = [], nick = String(f.nick || '').trim();
+    if (!/^[\p{L}\p{N}_-]{2,20}$/u.test(nick)) e.push('nick');
+    else if (/@/.test(nick) || /\d{6,}/.test(nick)) e.push('nickPrivate');
+    else if ((existingNicks || []).some(function (x) { return x.toLowerCase() === nick.toLowerCase(); })) e.push('nickTaken');
+    if (!/^\d{4}$/.test(f.pin || '')) e.push('pin');
+    else if (f.pin !== f.pin2) e.push('pin2');
+    if (f.type !== 'org') {
+      var g = parseInt(f.grade, 10); if (!(g >= 7 && g <= 12)) e.push('grade');
+      if (!f.consent) e.push('consent');
+    } else {
+      if (!f.org || String(f.org).trim().length < 3) e.push('org');
+      if (!/^\d{12}$/.test(f.bin || '')) e.push('bin');
+    }
+    return e;
+  }
+
+
+  // 12. Отзыв: до 200 символов, без телефонов, почты и ссылок (чтобы школьник не оставил контакты).
+  function checkReview(r) {
+    var e = [], txt = String(r.text || '');
+    if (!(r.stars >= 1 && r.stars <= 5)) e.push('stars');
+    if (txt.length > 200) e.push('long');
+    if (/\d[\d\s()+-]{5,}\d/.test(txt)) e.push('phone');
+    if (/[\w.-]+@[\w-]+\.\w+/.test(txt)) e.push('email');
+    if (/(https?:|www\.|t\.me|\b[\w-]+\.(kz|com|ru|net|org|me)\b|@\w{3,})/i.test(txt)) e.push('link');
+    return e;
+  }
+  function reviewSummary(list) {
+    if (!list.length) return { n: 0, avg: null, tags: {} };
+    var sum = 0, tags = {};
+    list.forEach(function (r) { sum += r.stars; (r.tags || []).forEach(function (t) { tags[t] = (tags[t] || 0) + 1; }); });
+    return { n: list.length, avg: Math.round(sum / list.length * 10) / 10, tags: tags };
+  }
+
+  var api = { checkReview: checkReview, reviewSummary: reviewSummary, sha256: sha256, hashPin: hashPin, validateProfile: validateProfile, susScore: susScore, countNamedPaths: countNamedPaths, metricSummary: metricSummary, badges: badges, matchPercent: matchPercent, scorePaths: scorePaths, netSalary: netSalary, compareCities: compareCities,
+    matchTrials: matchTrials, checkTrialSafety: checkTrialSafety, makeBooking: makeBooking };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Logic = api;
+})(this);
+</script>
+<script>
+/* Интерфейс: простой роутер по #адресу, без фреймворков (быстро на дешёвых Android). */
+(function () {
+  var D = window.DATA, L = window.Logic;
+  // Хранилище на телефоне. Личные ключи (интересы, записи, значки) хранятся отдельно для каждого профиля.
+  var PER = ['picked', 'answers', 'bookings', 'stats'];
+  function raw(k, d) { try { var v = localStorage.getItem('p1_' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+  function rawSet(k, v) { try { localStorage.setItem('p1_' + k, JSON.stringify(v)); } catch (e) {} }
+  var cur = raw('cur', null);
+  function pref(id) { return id ? 'u' + id + '_' : ''; }
+  function key(k) { return (PER.indexOf(k) !== -1 ? pref(cur) : '') + k; }
+  var store = {
+    get: function (k, d) { return raw(key(k), d); },
+    set: function (k, v) { rawSet(key(k), v); }
+  };
+  var S = {
+    lang: store.get('lang', (navigator.language || '').indexOf('kk') === 0 ? 'kk' : 'ru'),
+    myTrials: store.get('myTrials', []), // пробы, добавленные работодателем на этом телефоне
+    cmp: { level: 0, liveWithParents: false }
+  };
+  function loadUser() {
+    S.picked = store.get('picked', []); S.answers = store.get('answers', []); S.bookings = store.get('bookings', []);
+    var me = profile(); if (me && me.type === 'org') S.org = me.org;
+  }
+  function profiles() { return raw('profiles', []); }
+  function profile() { return profiles().filter(function (x) { return x.id === cur; })[0] || null; }
+  function setCur(id) { cur = id; rawSet('cur', id); loadUser(); }
+  loadUser();
+  // Тема: выбор пользователя, иначе как в настройках телефона
+  function theme() { return raw('theme', null) || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
+  function applyTheme() {
+    document.documentElement.setAttribute('data-theme', theme());
+    var m = document.querySelector('meta[name=theme-color]'); if (m) m.setAttribute('content', theme() === 'dark' ? '#0b0e2a' : '#1638d6');
+  }
+  applyTheme();
+  function save() { ['lang', 'picked', 'answers', 'bookings', 'myTrials'].forEach(function (k) { store.set(k, S[k]); }); }
+  function bump(k) { var s = store.get('stats', {}); s[k] = (s[k] || 0) + 1; store.set('stats', s); }
+
+  function t(k) { return I18N[S.lang][k] != null ? I18N[S.lang][k] : I18N.ru[k]; }
+  function n(o, f) { return o[f + (S.lang === 'kk' ? 'Kk' : 'Ru')] || o[S.lang] || o.ru; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function money(v) { return (v < 0 ? '−' : '') + Math.abs(Math.round(v)).toLocaleString('ru-RU').replace(/,/g, ' '); }
+  function fmtDate(s) {
+    var m = S.lang === 'kk' ? ['қаң', 'ақп', 'нау', 'сәу', 'мам', 'мау', 'шіл', 'там', 'қыр', 'қаз', 'қар', 'жел'] : ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+    var p = s.split('-'); return parseInt(p[2], 10) + ' ' + m[parseInt(p[1], 10) - 1];
+  }
+  function fill(tpl, o) { return tpl.replace(/\{(\w)\}/g, function (_, k) { return o[k] != null ? o[k] : ''; }); }
+  function allTrials() { return D.trials.concat(S.myTrials); }
+  function trialById(id) { return allTrials().filter(function (x) { return x.id === id; })[0]; }
+  function pathById(id) { return D.paths.filter(function (x) { return x.id === id; })[0]; }
+  function answerObjs() { return S.answers.map(function (i, qi) { return i == null ? null : D.questions[qi].opts[i]; }); }
+  function topPaths() {
+    var ans = answerObjs();
+    return L.scorePaths(D.paths, S.picked, ans).slice(0, 3).map(function (r) { r.pct = L.matchPercent(r.score, S.picked, ans); return r; });
+  }
+  function dName(id) { var d = D.districts.filter(function (x) { return x.id === id; })[0]; return d ? d[S.lang] : id; }
+  // Отзывы: тестовые из data.js + настоящие с этого телефона (общий список для всех профилей)
+  function reviewsFor(trialId) {
+    return raw('reviews', []).concat(D.reviews).filter(function (r) { return r.trialId === trialId; })
+      .sort(function (a, b) { return (b.date || '').localeCompare(a.date || ''); });
+  }
+  function revWord(n) {
+    if (S.lang !== 'ru') return t('revN');
+    var m10 = n % 10, m100 = n % 100;
+    return m10 === 1 && m100 !== 11 ? 'отзыв' : (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? 'отзыва' : 'отзывов');
+  }
+  function stars(n) { var h = ''; for (var i = 1; i <= 5; i++) h += i <= Math.round(n) ? '★' : '☆'; return '<span class="stars">' + h + '</span>'; }
+  function today() { return new Date().toISOString().slice(0, 10); }
+
+  var app = document.getElementById('app');
+
+  var CITY = { krg: { ru: 'Караганда', kk: 'Қарағанды' }, ast: { ru: 'Астана', kk: 'Астана' } };
+  var SKY = '<svg class="art" viewBox="0 0 360 170" aria-hidden="true">' +
+    '<g class="stars" fill="#fff"><circle cx="30" cy="22" r="1.6"/><circle cx="96" cy="14" r="1.2"/><circle cx="214" cy="26" r="1.4"/><circle cx="330" cy="18" r="1.6"/><circle cx="150" cy="44" r="1"/></g>' +
+    '<circle class="sun" cx="168" cy="64" r="24" fill="#ffcf26"/>' +
+    '<path d="M0 170 L72 84 L150 170Z" fill="#0b2a9e"/><path d="M58 170 L124 104 L190 170Z" fill="#0d33b8"/>' +
+    '<g fill="#fff"><rect x="196" y="88" width="28" height="82" rx="2"/><rect x="228" y="108" width="34" height="62" rx="2"/><rect x="302" y="96" width="44" height="74" rx="2"/></g>' +
+    '<g class="win" fill="#ffcf26"><rect x="202" y="96" width="6" height="7"/><rect x="212" y="110" width="6" height="7"/><rect x="202" y="124" width="6" height="7"/><rect x="234" y="116" width="7" height="7"/><rect x="248" y="130" width="7" height="7"/><rect x="310" y="106" width="7" height="7"/><rect x="326" y="120" width="7" height="7"/><rect x="310" y="134" width="7" height="7"/></g>' +
+    '<g stroke="#ffcf26" stroke-width="5" fill="none" stroke-linejoin="round"><path d="M264 170 L280 66 L296 170"/><path d="M270 126 L290 126 M273 98 L287 98"/></g>' +
+    '<g class="wheel"><circle cx="280" cy="62" r="11" stroke="#ffcf26" stroke-width="4" fill="#1638d6"/><path d="M280 51 V73 M269 62 H291" stroke="#ffcf26" stroke-width="3"/></g>' +
+    '</svg>';
+  var CONF = function () {
+    var c = ['#ffcf26', '#1fa855', '#ff6b6b', '#7f95ff', '#fff'], h = '';
+    for (var i = 0; i < 18; i++) h += '<i style="left:' + (5 + i * 5.2) + '%;background:' + c[i % 5] + ';animation-delay:' + (i % 6) * 0.08 + 's"></i>';
+    return '<div class="confetti" aria-hidden="true">' + h + '</div>';
+  };
+
+  function header(backTo) {
+    return '<header class="top">' +
+      (backTo != null ? '<a class="back" href="#' + backTo + '">← ' + t('back') + '</a>' : '<a class="logo" href="#"><span class="mark">1</span>' + t('appName') + '</a>') +
+      '<span class="hr"><button class="theme" id="theme" aria-label="' + t('themeLbl') + '">' + (theme() === 'dark' ? '☀' : '☾') + '</button><a class="acc" href="#account" aria-label="' + t('profile') + '">' + (profile() ? esc(profile().nick.charAt(0).toUpperCase()) : '👤') + '</a>' +
+      '<span class="lang"><button data-lang="kk" class="' + (S.lang === 'kk' ? 'on' : '') + '">ҚАЗ</button><button data-lang="ru" class="' + (S.lang === 'ru' ? 'on' : '') + '">РУС</button></span></span>' +
+      '</header><div class="test">' + t('testBanner') + '</div>';
+  }
+
+  // Заголовок шага с полоской прогресса: «Шаг 1 из 3 · Текст»
+  function stepHead(key, num) {
+    var parts = t(key).split(' · ');
+    return '<div class="steps">' + [1, 2, 3].map(function (i) { return '<i class="' + (i <= num ? 'on' : '') + '"></i>'; }).join('') + '</div>' +
+      '<div class="kicker">' + esc(parts[0]) + '</div><h2>' + esc(parts[1] || '') + '</h2>';
+  }
+
+  function badge(tr) {
+    return tr.verified ? '<span class="pill okp">✓ ' + t('verified') + '</span>' : '<span class="pill warnp">' + t('notVerified') + '</span>';
+  }
+
+  function rateLine(id) {
+    var sm = L.reviewSummary(reviewsFor(id));
+    return sm.n ? ' <span class="rl">★ ' + sm.avg + ' · ' + sm.n + ' ' + revWord(sm.n) + '</span>' : '';
+  }
+  function reviewsBlock(id) {
+    var list = reviewsFor(id), sm = L.reviewSummary(list);
+    if (!sm.n) return '<h3>' + t('reviews') + '</h3><p class="muted small">' + t('noReviews') + '</p>';
+    var tagN = {}; D.reviewTags.forEach(function (x) { tagN[x.id] = x[S.lang]; });
+    return '<h3>' + t('reviews') + '</h3><div class="rsum"><b>' + sm.avg + '</b>' + stars(sm.avg) + '<span class="muted small">' + sm.n + ' ' + revWord(sm.n) + '</span></div>' +
+      '<div class="why">' + Object.keys(sm.tags).map(function (k) { return '<span>' + esc(tagN[k] || k) + ' · ' + sm.tags[k] + '</span>'; }).join('') + '</div>' +
+      list.slice(0, 5).map(function (r) {
+        return '<div class="card rev"><div class="row"><b>' + esc(r.nick || t('anon')) + '</b>' + stars(r.stars) + '</div>' +
+          (r.text ? '<p>' + esc(r.text) + '</p>' : '') + '<div class="muted tiny">' + (r.date ? fmtDate(r.date) : '') + (r.test ? ' · TEST' : '') + '</div></div>';
+      }).join('') + (list.some(function (r) { return r.test; }) ? '<p class="muted tiny">' + t('revTestNote') + '</p>' : '');
+  }
+  function trialCard(r) {
+    var tr = r.trial || r, next = r.next;
+    return '<a class="card trial" href="#trial/' + tr.id + '">' +
+      (next ? '<div class="date"><b>' + fmtDate(next).split(' ')[0] + '</b><span>' + fmtDate(next).split(' ')[1] + '</span></div>' : '') +
+      '<div class="tbody"><div class="fmt f-' + tr.format + '">' + esc(D.formats[tr.format][S.lang]) + ' · ' + tr.hours + ' ' + t('hours') + '</div>' +
+      '<b class="org">' + esc(tr.org) + '</b>' +
+      '<div class="meta">' + esc(dName(tr.district)) + (tr.test ? ' · TEST' : '') + '</div>' + badge(tr) + rateLine(tr.id) + '</div></a>';
+  }
+
+  var views = {
+    '': function () {
+      var b = S.bookings.length, R = D.regional.avgSalary;
+      return header() +
+        '<section class="hero">' + SKY + '<div class="hk">' + t('heroKicker') + '</div>' +
+        '<h1>' + t('heroQ1') + '<br><span id="rot" class="rot">' + esc(t('rot')[0]) + '</span><br>' + t('heroQ2') + '</h1><p>' + t('tagline') + '</p>' +
+        '<a class="btn big yellow" href="#interests">' + t('imStudent') + ' →</a>' +
+        '<a class="btn big white" href="#employer">' + t('imEmployer') + '</a>' +
+        '<p class="note">' + t('noReg') + '</p></section>' +
+        (b ? '<a class="btn ghost" href="#my">' + t('myTrials') + ' · ' + b + '</a>' : '') +
+        '<div class="nums"><div><b>' + D.paths.length + '</b>' + t('nPaths') + '</div><div><b>4</b>' + t('nFormats') + '</div><div><b>0</b>' + t('nReg') + '</div></div>' +
+        '<h3>' + t('how') + '</h3><ol class="how"><li><b>1</b>' + t('how1') + '</li><li><b>2</b>' + t('how2') + '</li><li><b>3</b>' + t('how3') + '</li></ol>' +
+        '<div class="fact"><div class="ftitle">' + t('factSal') + '</div>' +
+        '<div class="bar"><span>' + CITY.krg[S.lang] + '</span><i style="width:' + Math.round(R.krg / R.ast * 100) + '%"></i><b>' + money(R.krg) + ' ₸</b></div>' +
+        '<div class="bar"><span>' + CITY.ast[S.lang] + '</span><i class="a" style="width:100%"></i><b>' + money(R.ast) + ' ₸</b></div>' +
+        '<div class="tiny muted">' + t('factSrc') + '</div></div>' +
+        '<section class="mani"><p>' + t('manifesto') + '</p><a class="btn big yellow" href="#interests">' + t('startNow') + ' →</a></section>' +
+        '<p class="center small"><a href="#parents">' + t('parentsMode') + '</a> · <a href="#org">' + t('orgTitle') + '</a> · <a href="#about">' + t('about') + '</a></p>';
+    },
+
+    interests: function () {
+      var chips = D.interests.map(function (i) {
+        return '<button class="tile ' + (S.picked.indexOf(i.id) !== -1 ? 'on' : '') + '" data-pick="' + i.id + '"><span class="ic">' + i.icon + '</span>' + esc(i[S.lang]) + '</button>';
+      }).join('');
+      // Вопрос про учёбу (индекс 2) показываем последним; индексы ответов не меняем, чтобы старые ответы не сбились
+      var order = D.questions.map(function (_, i) { return i; }).filter(function (i) { return i !== 2; }).concat([2]);
+      var answered = S.answers.filter(function (a) { return a != null; }).length;
+      var qs = order.map(function (qi, pos) {
+        var q = D.questions[qi];
+        return '<div class="q' + (S.answers[qi] != null ? ' done' : '') + '"><div class="qn">' + (pos + 1) + ' / ' + D.questions.length + '</div><div class="qt">' + esc(q[S.lang]) + '</div><div class="opts">' + q.opts.map(function (o, oi) {
+          return '<button class="opt ' + (S.answers[qi] === oi ? 'on' : '') + '" data-q="' + qi + '" data-o="' + oi + '">' + esc(o[S.lang]) + '</button>';
+        }).join('') + '</div></div>';
+      }).join('');
+      return header('') + stepHead('step1', 1) + '<p class="muted">' + t('pickUpTo') + ' · ' + S.picked.length + '/3</p>' +
+        '<div class="tiles">' + chips + '</div><h3>' + t('quick') + '</h3>' +
+        '<div class="qbar"><i style="width:' + Math.round(answered / D.questions.length * 100) + '%"></i></div><p class="muted small">' + t('answered') + ': ' + answered + ' / ' + D.questions.length + '</p>' + qs +
+        '<div class="sticky"><div id="err" class="err"></div><button class="btn big" id="go">' + t('showPaths') + ' →</button></div>';
+    },
+
+    paths: function () {
+      var top = topPaths();
+      if (!S.picked.length) { location.hash = '#interests'; return ''; }
+      var names = {}; D.interests.forEach(function (i) { names[i.id] = i[S.lang]; });
+      return header('interests') + stepHead('step2', 2) + '<p class="muted">' + t('pathsHint') + '</p>' +
+        (top.length ? top.map(function (r, idx) {
+          var p = r.path;
+          return '<a class="card path" href="#path/' + p.id + '"><span class="ring" style="--p:' + r.pct + '"><b>' + r.pct + '%</b></span><div class="pbody">' + (idx === 0 ? '<span class="bestm">' + t('bestMatch') + '</span>' : '') +
+            '<b class="pname">' + esc(p[S.lang]) + '</b>' +
+            '<div class="sal"><b>' + money(p.krg[0]) + '</b> ' + t('perMonth') + ' <span class="muted">· ' + t('startSalary') + '</span></div>' +
+            (r.why.length ? '<div class="why">' + r.why.map(function (w) { return '<span>' + esc(names[w]) + '</span>'; }).join('') + '</div>' : '') +
+            '</div><span class="go">›</span></a>';
+        }).join('') : '<p>' + t('nothing') + '</p>') +
+        '<a class="btn ghost" href="#trials">' + t('allTrials') + '</a>';
+    },
+
+    path: function (id) {
+      var p = pathById(id); if (!p) return views['']();
+      var c = L.compareCities(p, D.regional, S.cmp);
+      var rows = [['grossSalary', 'gross'], ['netSalary', 'net'], ['rent', 'rent'], ['living', 'living']].map(function (r) {
+        var neg = r[1] === 'rent' || r[1] === 'living' ? '−' : '';
+        return '<tr><td>' + t(r[0]) + '</td><td>' + neg + money(c.krg[r[1]]) + '</td><td>' + neg + money(c.ast[r[1]]) + '</td></tr>';
+      }).join('');
+      function tile(k) {
+        var x = c[k], better = (k === 'ast' ? c.diff > 0 : c.diff < 0);
+        return '<div class="city ' + (better ? 'best' : '') + '"><div class="cname">' + CITY[k][S.lang] + '</div>' +
+          '<div class="cleft ' + (x.left < 0 ? 'neg' : '') + '">' + (x.left > 0 ? '+' : '') + money(x.left) + '</div><div class="tiny">' + t('left') + ', ' + t('perMonth') + '</div></div>';
+      }
+      var verdict = c.diff > 0 ? t('moreInAst') + ' ' + money(c.diff) + ' ' + t('perMonth') : c.diff < 0 ? t('moreInKrg') + ' ' + money(-c.diff) + ' ' + t('perMonth') : '=';
+      var trials = L.matchTrials(allTrials(), [p.id], { today: today() });
+      return header('paths') + '<div class="kicker">' + t('startSalary') + ': ' + money(p.krg[0]) + ' ' + t('perMonth') + '</div><h2>' + esc(p[S.lang]) + '</h2>' +
+        '<div class="card soft"><div class="muted small">' + t('study') + '</div>' + esc(n(p, 'where')) + '</div>' +
+        '<h3>' + t('compareTitle') + '</h3>' +
+        '<div class="seg"><button data-lvl="0" class="' + (S.cmp.level ? '' : 'on') + '">' + t('start') + '</button><button data-lvl="1" class="' + (S.cmp.level ? 'on' : '') + '">' + t('after') + '</button></div>' +
+        '<label class="check"><input type="checkbox" id="lwp" ' + (S.cmp.liveWithParents ? 'checked' : '') + '> ' + t('liveParents') + '</label>' +
+        '<div class="cities">' + tile('krg') + tile('ast') + '</div>' +
+        '<p class="verdict">' + verdict + '</p>' +
+        '<a class="btn" href="#card/' + p.id + '">' + t('makeCard') + '</a>' +
+        '<table class="cmp"><tr><th></th><th>' + CITY.krg[S.lang] + '</th><th>' + CITY.ast[S.lang] + '</th></tr>' + rows + '</table>' +
+        '<p class="muted small">' + t('leaveOk') + '</p><p class="muted tiny">' + t('calcNote') + '</p>' +
+        '<h3>' + t('trialsFor') + '</h3>' + (trials.length ? trials.map(trialCard).join('') : '<p class="muted">—</p>');
+    },
+
+    trials: function () {
+      var r = L.matchTrials(allTrials(), [], { today: today() });
+      return header('') + '<h2>' + t('allTrials') + '</h2>' + r.map(trialCard).join('');
+    },
+
+    trial: function (id) {
+      var tr = trialById(id); if (!tr) return views.trials();
+      var slots = tr.slots.filter(function (s) { return s >= today(); });
+      var paths = tr.paths.map(function (pid) { var p = pathById(pid); return p ? esc(p[S.lang]) : ''; }).join(', ');
+      return header('trials') + '<div class="fmt f-' + tr.format + '">' + esc(D.formats[tr.format][S.lang]) + ' · ' + paths + '</div>' +
+        '<h2>' + esc(tr.org) + (tr.test ? ' <span class="tag">TEST</span>' : '') + '</h2>' + badge(tr) + rateLine(tr.id) +
+        '<div class="facts"><div><b>' + tr.hours + '</b>' + t('hours') + '</div><div><b>' + tr.group + '</b>' + t('groupOf') + '</div><div><b>' + tr.ageMin + '+</b>' + t('years') + '</div></div>' +
+        '<div class="card"><p><b>' + t('whatYouDo') + '</b><br>' + esc(n(tr, 'do')) + '</p>' +
+        '<p><b>' + t('where') + '</b><br>' + esc(tr.place) + ', ' + esc(dName(tr.district)) + '</p>' +
+        '<p><b>' + t('supervisor') + '</b><br>' + esc(n(tr, 'supervisor')) + '</p></div>' +
+        '<div class="card safe"><b>' + t('safety') + '</b><ul><li>' + t('safe1') + '</li><li>' + t('safe2') + '</li><li>' + t('safe3') + '</li><li>' + t('safe4') + '</li></ul></div>' +
+        reviewsBlock(tr.id) +
+        stepHead('step3', 3) +
+        '<form id="bk"><div class="lbl">' + t('chooseDate') + '</div><div class="chips">' + slots.map(function (s) {
+          return '<label class="chip"><input type="radio" name="slot" value="' + s + '">' + fmtDate(s) + '</label>';
+        }).join('') + '</div>' +
+        '<label class="lbl">' + t('grade') + '<select name="grade"><option value="">—</option>' + [7, 8, 9, 10, 11, 12].map(function (g) { return '<option' + (profile() && profile().grade === g ? ' selected' : '') + '>' + g + '</option>'; }).join('') + '</select></label>' +
+        '<label class="lbl">' + t('nick') + '<input name="nick" maxlength="20" autocomplete="off" value="' + (profile() && profile().type !== 'org' ? esc(profile().nick) : '') + '"></label>' +
+        '<label class="check"><input type="checkbox" name="consent"> ' + t('consent') + '</label>' +
+        '<div id="err" class="err"></div><button class="btn big" type="submit">' + t('book') + ' →</button></form>';
+    },
+
+    booked: function (code) {
+      var b = S.bookings.filter(function (x) { return x.code === code; })[0]; if (!b) return views.my();
+      var tr = trialById(b.trialId) || { org: '?', format: 'day', place: '' };
+      var o = { o: tr.org, f: D.formats[tr.format][S.lang], d: fmtDate(b.slot), g: b.grade, c: b.code, p: tr.place + ', ' + dName(tr.district) };
+      var wa = 'https://wa.me/' + (tr.phone || '') + '?text=' + encodeURIComponent(fill(t('msgOrg'), o));
+      var wp = 'https://wa.me/?text=' + encodeURIComponent(fill(t('msgParent'), o) + '\n' + t('parLink') + ' ' + siteUrl('parents'));
+      var top = topPaths();
+      return header('my') + CONF() + '<div class="ticket"><div class="tk-top">' + t('bookedTitle') + '</div><div class="code">' + b.code + '</div>' +
+        '<div class="tk-bot"><b>' + esc(tr.org) + '</b><br>' + fmtDate(b.slot) + ' · ' + esc(o.f) + '</div></div>' +
+        '<p>' + t('bookedHint') + '</p>' +
+        '<a class="btn big wa" target="_blank" rel="noopener" data-stat="sentOrg" href="' + wa + '">' + t('sendOrg') + '</a>' +
+        (tr.test ? '<p class="muted tiny">' + t('orgTestNote') + '</p>' : '') +
+        '<a class="btn ghost" target="_blank" rel="noopener" data-stat="sentParent" href="' + wp + '">' + t('sendParent') + '</a>' +
+        (top.length ? '<div class="card soft"><b>' + t('threePaths') + '</b><ol class="list">' + top.map(function (r) {
+          return '<li><span>' + esc(r.path[S.lang]) + '</span><b>' + money(r.path.krg[0]) + ' ₸</b></li>';
+        }).join('') + '</ol></div>' : '') +
+        '<a class="btn ghost" href="#my">' + t('myTrials') + '</a>';
+    },
+
+    my: function () {
+      var st = { sent: t('statusSent'), done: t('statusDone'), fail: t('statusFail') };
+      return header('') + '<h2>' + t('myTrials') + '</h2>' + badgesRow() + (S.bookings.length ? S.bookings.map(function (b, i) {
+        var tr = trialById(b.trialId) || { org: '?' };
+        var report = 'https://wa.me/?text=' + encodeURIComponent(fill(t('reportMsg'), { o: tr.org, c: b.code }));
+        return '<div class="card"><div class="row"><b>' + esc(tr.org) + '</b><a class="pill" href="#booked/' + b.code + '">' + b.code + '</a></div>' +
+          '<div class="muted small">' + fmtDate(b.slot) + ' · <span class="st-' + b.status + '">' + st[b.status] + '</span></div>' +
+          (b.status === 'sent' ? '<div class="lbl">' + t('afterTitle') + '</div><div class="row"><button class="btn sm" data-done="' + i + '">✓ ' + t('happened') + '</button><button class="btn sm ghost" data-fail="' + i + '">' + t('notHappened') + '</button></div>' : '') +
+          (b.status === 'done' && !b.rated ? '<a class="btn sm yellow" href="#review/' + b.code + '">★ ' + t('writeReview') + '</a>' : '') +
+          (b.rated ? '<div class="ok small">★ ' + b.rated + '/5' + (b.again ? ' · ↻' : '') + '</div>' : '') +
+          (b.status === 'done' ? '<a class="btn sm" href="#next/' + b.code + '">' + t('nextTitle') + ' →</a>' : '') +
+          '<a class="report" target="_blank" rel="noopener" href="' + report + '">' + t('report') + '</a></div>';
+      }).join('') : '<p class="muted">' + t('myEmpty') + '</p><a class="btn big" href="#interests">' + t('imStudent') + '</a>');
+    },
+
+    employer: function () {
+      var me = profile();
+      var f = function (name, label, type, extra) { return '<label class="lbl">' + label + '<input name="' + name + '" type="' + (type || 'text') + '" ' + (extra || '') + '></label>'; };
+      var c = function (name, label) { return '<label class="check"><input type="checkbox" name="' + name + '"> ' + label + '</label>'; };
+      return header('') + '<h2>' + t('empTitle') + '</h2><p class="muted">' + t('empHint') + '</p>' +
+        '<form id="emp">' + f('org', t('fOrg'), 'text', me && me.type === 'org' ? 'value="' + esc(me.org) + '"' : '') + f('bin', t('fBin'), 'text', 'inputmode="numeric" maxlength="12"' + (me && me.type === 'org' ? ' value="' + esc(me.bin) + '"' : '')) +
+        '<label class="lbl">' + t('fFormat') + '<select name="format">' + Object.keys(D.formats).map(function (k) { return '<option value="' + k + '">' + D.formats[k][S.lang] + '</option>'; }).join('') + '</select></label>' +
+        '<label class="lbl">' + t('fPath') + '<select name="path">' + D.paths.map(function (p) { return '<option value="' + p.id + '">' + esc(p[S.lang]) + '</option>'; }).join('') + '</select></label>' +
+        '<div class="grid2">' + f('hours', t('fHours'), 'number', 'min="1" max="40" value="4"') + f('hoursPerDay', t('fHoursDay'), 'number', 'min="1" max="12" value="4"') +
+        f('group', t('fGroup'), 'number', 'min="1" max="30" value="3"') + f('ageMin', t('fAge'), 'number', 'min="10" max="18" value="14"') + '</div>' +
+        '<label class="lbl">' + t('fDistrict') + '<select name="district">' + D.districts.map(function (d) { return '<option value="' + d.id + '">' + esc(d[S.lang]) + '</option>'; }).join('') + '</select></label>' +
+        f('supervisor', t('fSupervisor')) + f('place', t('fPlace')) + f('do', t('fDo')) + f('date', t('chooseDate'), 'date', 'min="' + today() + '"') +
+        c('publicPlace', t('fPublic')) + c('noHazard', t('fNoHazard')) + c('daytime', t('fDaytime')) + c('noContract', t('fNoContract')) +
+        '<button class="btn big" type="submit">' + t('check') + ' →' + '</button></form><div id="res"></div>';
+    },
+
+    about: function () {
+      var s = store.get('stats', {});
+      return header('') + '<h2>' + t('about') + '</h2><p>' + t('aboutText') + '</p>' +
+        '<h3>' + t('stats') + '</h3><table class="cmp">' + ['viewPaths', 'booked', 'sentOrg', 'done', 'again'].map(function (k) {
+          return '<tr><td>' + k + '</td><td>' + (s[k] || 0) + '</td></tr>';
+        }).join('') + '</table><button class="btn ghost" id="reset">' + t('reset') + '</button>';
+    }
+  };
+
+
+  // ===== Расширения: районы, карточка пути, родители, кабинет организации, что дальше, значки, метрика, SUS =====
+  var BADGE_ICON = { explorer: '🧭', first: '✉️', trial1: '⭐', trial3: '🏆', again: '🔁' };
+  function badgesRow() {
+    return '<div class="badges">' + L.badges(store.get('stats', {})).map(function (b) {
+      return '<div class="badge ' + (b.got ? 'got' : '') + '"><span>' + BADGE_ICON[b.id] + '</span>' + t('b_' + b.id) + '</div>';
+    }).join('') + '</div>';
+  }
+  function siteUrl(h) { return location.href.split('#')[0] + (h ? '#' + h : ''); }
+  function shareLink(text, cls, label, stat) {
+    return '<a class="btn ' + cls + '" target="_blank" rel="noopener" data-share="' + esc(text) + '"' + (stat ? ' data-stat="' + stat + '"' : '') +
+      ' href="https://wa.me/?text=' + encodeURIComponent(text) + '">' + label + '</a>';
+  }
+  // Заявки всех профилей на этом телефоне (для кабинета организации в демо)
+  function bookingsForOrg(org) {
+    var out = [];
+    [null].concat(profiles().map(function (x) { return x.id; })).forEach(function (id) {
+      var k = pref(id) + 'bookings';
+      raw(k, []).forEach(function (b, i) { var tr = trialById(b.trialId); if (tr && tr.org === org) out.push({ b: b, ref: k + '|' + i }); });
+    });
+    return out;
+  }
+
+  views.trials = function () {
+    var all = L.matchTrials(allTrials(), [], { today: today() });
+    var counts = {}; all.forEach(function (r) { counts[r.trial.district] = (counts[r.trial.district] || 0) + 1; });
+    var list = S.dist ? all.filter(function (r) { return r.trial.district === S.dist; }) : all;
+    return header('') + '<h2>' + t('allTrials') + '</h2><p class="muted">' + t('byDistrict') + '</p>' +
+      '<div class="dmap">' + D.districts.map(function (d) {
+        return '<button class="dist d-' + d.id + (S.dist === d.id ? ' on' : '') + '" data-dist="' + d.id + '"><b>' + (counts[d.id] || 0) + '</b>' + esc(d[S.lang]) + '</button>';
+      }).join('') + '</div>' +
+      (S.dist ? '<button class="btn sm ghost" data-dist="">' + t('allDistricts') + '</button>' : '') +
+      list.map(trialCard).join('');
+  };
+
+  views.card = function (id) {
+    var p = pathById(id); if (!p) return views['']();
+    var c = L.compareCities(p, D.regional, { level: 0, liveWithParents: true });
+    var c2 = L.compareCities(p, D.regional, { level: 0, liveWithParents: false });
+    var text = fill(t('cardMsg'), { p: p[S.lang], s: money(p.krg[0]), a: money(p.krg[1]), k: money(c.krg.left), r: money(c2.krg.left), m: money(c.ast.left), w: n(p, 'where'), u: siteUrl('parents') });
+    return header('path/' + id) + '<div class="kicker">' + t('myPath') + '</div><h2>' + esc(p[S.lang]) + '</h2>' +
+      '<div class="pcard"><div class="pc-top"><span class="mark">1</span>' + t('appName') + '</div>' +
+      '<div class="pc-name">' + esc(p[S.lang]) + '</div>' +
+      '<div class="pc-grid"><div><span>' + t('start') + '</span><b>' + money(p.krg[0]) + ' ₸</b></div><div><span>' + t('after') + '</span><b>' + money(p.krg[1]) + ' ₸</b></div></div>' +
+      '<div class="pc-cmp"><div><span>' + CITY.krg[S.lang] + ' · ' + t('withParents') + '</span><b>' + (c.krg.left > 0 ? '+' : '') + money(c.krg.left) + '</b></div>' +
+      '<div><span>' + CITY.ast[S.lang] + ' · ' + t('rent') + '</span><b>' + (c.ast.left > 0 ? '+' : '') + money(c.ast.left) + '</b></div></div>' +
+      '<div class="pc-where">' + t('study') + ': ' + esc(n(p, 'where')) + '</div></div>' +
+      shareLink(text, 'big wa', t('shareFamily'), 'sharedCard') +
+      '<a class="btn ghost" href="#parents">' + t('parentsMode') + '</a>' +
+      '<p class="muted tiny">' + t('calcNote') + '</p>';
+  };
+
+  views.parents = function () {
+    var R = D.regional.avgSalary, top = topPaths();
+    return header('') + '<div class="kicker">' + t('forParents') + '</div><h2>' + t('parTitle') + '</h2><p>' + t('parIntro') + '</p>' +
+      '<div class="card safe"><b>' + t('parSafeTitle') + '</b><ul><li>' + t('safe1') + '</li><li>' + t('safe2') + '</li><li>' + t('safe3') + '</li><li>' + t('parConsent') + '</li><li>' + t('safe4') + '</li></ul></div>' +
+      '<div class="fact"><div class="ftitle">' + t('factSal') + '</div>' +
+      '<div class="bar"><span>' + CITY.krg[S.lang] + '</span><i style="width:' + Math.round(R.krg / R.ast * 100) + '%"></i><b>' + money(R.krg) + ' ₸</b></div>' +
+      '<div class="bar"><span>' + CITY.ast[S.lang] + '</span><i class="a" style="width:100%"></i><b>' + money(R.ast) + ' ₸</b></div>' +
+      '<div class="tiny muted">' + t('factSrc') + '</div></div>' +
+      (top.length ? '<h3>' + t('parChild') + '</h3>' + top.map(function (r) {
+        var c = L.compareCities(r.path, D.regional, { liveWithParents: true });
+        return '<a class="card row" href="#card/' + r.path.id + '"><b>' + esc(r.path[S.lang]) + '</b><span>' + money(r.path.krg[0]) + ' ₸ · ' + t('left') + ' ' + money(c.krg.left) + '</span></a>';
+      }).join('') : '') +
+      '<h3>' + t('parHelp') + '</h3><ol class="how"><li><b>1</b>' + t('parH1') + '</li><li><b>2</b>' + t('parH2') + '</li><li><b>3</b>' + t('parH3') + '</li></ol>' +
+      '<p class="muted small">' + t('aboutText') + '</p>';
+  };
+
+  views.org = function () {
+    var orgs = []; allTrials().forEach(function (tr) { if (orgs.indexOf(tr.org) === -1) orgs.push(tr.org); });
+    var me = profile(); if (me && me.type === 'org' && orgs.indexOf(me.org) === -1) orgs.unshift(me.org);
+    var withB = orgs.filter(function (o) { return bookingsForOrg(o).length; })[0];
+    var org = S.org || withB || orgs[0], list = bookingsForOrg(org);
+    var st = { new: 0, confirmed: 0, came: 0, invited: 0 };
+    list.forEach(function (r) { st[r.b.orgStatus || 'new']++; });
+    return header('more') + '<div class="kicker">' + t('orgKicker') + '</div><h2>' + t('orgTitle') + '</h2><p class="test">' + t('orgDemo') + '</p>' +
+      '<label class="lbl">' + t('fOrg') + '<select id="orgSel">' + orgs.map(function (o) { return '<option' + (o === org ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</select></label>' +
+      '<div class="facts four">' + ['new', 'confirmed', 'came', 'invited'].map(function (k) { return '<div><b>' + st[k] + '</b>' + t('os_' + k) + '</div>'; }).join('') + '</div>' +
+      (list.length ? list.map(function (r) {
+        var b = r.b, i = r.ref, s = b.orgStatus || 'new';
+        return '<div class="card"><div class="row"><b>' + b.code + '</b><span class="pill os-' + s + '">' + t('os_' + s) + '</span></div>' +
+          '<div class="muted small">' + fmtDate(b.slot) + ' · ' + t('grade') + ' ' + b.grade + (b.nick ? ' · ' + esc(b.nick) : '') + '</div>' +
+          '<div class="row">' + (s === 'new' ? '<button class="btn sm" data-os="' + i + ':confirmed">' + t('oa_confirm') + '</button>' : '') +
+          (s === 'confirmed' ? '<button class="btn sm" data-os="' + i + ':came">' + t('oa_came') + '</button>' : '') +
+          (s === 'came' ? '<button class="btn sm yellow" data-os="' + i + ':invited">' + t('oa_invite') + '</button>' : '') + '</div></div>';
+      }).join('') : '<p class="muted">' + t('orgEmpty') + '</p>') +
+      '<p class="muted tiny">' + t('orgPrivacy') + '</p><a class="btn ghost" href="#employer">' + t('imEmployer') + '</a>';
+  };
+
+  views.next = function (code) {
+    var b = S.bookings.filter(function (x) { return x.code === code; })[0]; if (!b) return views.my();
+    var tr = trialById(b.trialId) || { paths: [] }, p = pathById(tr.paths[0]) || D.paths[0];
+    b.steps = b.steps || [];
+    var done = b.steps.filter(Boolean).length;
+    return header('my') + '<div class="kicker">' + esc(tr.org || '') + '</div><h2>' + t('nextTitle') + '</h2>' +
+      '<div class="steps">' + D.nextSteps.map(function (_, i) { return '<i class="' + (b.steps[i] ? 'on' : '') + '"></i>'; }).join('') + '</div>' +
+      '<p class="muted">' + done + ' / ' + D.nextSteps.length + '</p>' +
+      D.nextSteps.map(function (s, i) {
+        return '<label class="card check step"><input type="checkbox" data-step="' + S.bookings.indexOf(b) + ':' + i + '"' + (b.steps[i] ? ' checked' : '') + '> ' + esc(n(s, '').replace('{where}', n(p, 'where'))) + '</label>';
+      }).join('') +
+      '<a class="btn" href="#card/' + p.id + '">' + t('myPath') + ': ' + esc(p[S.lang]) + '</a>' +
+      '<a class="btn ghost" href="#trials">' + t('anotherTrial') + '</a>';
+  };
+
+  views.account = function () {
+    var me = profile(), list = profiles();
+    if (me) {
+      var st = store.get('stats', {});
+      return header('') + '<div class="kicker">' + t('profile') + '</div>' +
+        '<div class="pcard prof"><div class="pc-top"><span class="ava">' + esc(me.nick.charAt(0).toUpperCase()) + '</span>' + esc(me.nick) + '</div>' +
+        '<div class="pc-name">' + (me.type === 'org' ? esc(me.org) : t('grade') + ' ' + me.grade) + '</div>' +
+        (me.type === 'org' ? '<div class="pc-where">БИН ' + esc(me.bin) + '</div>' :
+          '<div class="pc-grid"><div><span>' + t('k_booked') + '</span><b>' + (st.booked || 0) + '</b></div><div><span>' + t('k_done') + '</span><b>' + (st.done || 0) + '</b></div></div>') + '</div>' +
+        (me.type === 'org' ? '<a class="btn big" href="#org">' + t('orgTitle') + '</a><a class="btn ghost" href="#employer">' + t('imEmployer') + '</a>' :
+          badgesRow() + '<a class="btn big" href="#my">' + t('myTrials') + '</a><a class="btn ghost" href="#interests">' + t('imStudent') + '</a>') +
+        '<p class="muted tiny">' + t('privNote') + '</p>' +
+        '<div class="row"><button class="btn sm ghost" id="logout">' + t('logout') + '</button>' +
+        (S.delAsk ? '<button class="btn sm danger" id="delYes">' + t('delSure') + '</button>' : '<button class="btn sm ghost" id="delProf">' + t('delProfile') + '</button>') + '</div>';
+    }
+    var tab = S.accTab || (list.length ? 'login' : 'reg');
+    var f = function (name, label, type, extra) { return '<label class="lbl">' + label + '<input name="' + name + '" type="' + (type || 'text') + '" ' + (extra || '') + '></label>'; };
+    var pin = f('pin', t('pinLbl'), 'password', 'inputmode="numeric" maxlength="4" autocomplete="new-password"') + f('pin2', t('pin2Lbl'), 'password', 'inputmode="numeric" maxlength="4" autocomplete="new-password"');
+    var body;
+    if (tab === 'login') {
+      body = list.length ? '<form id="login"><label class="lbl">' + t('whoAreYou') + '<select name="pid">' + list.map(function (x) {
+          return '<option value="' + esc(x.id) + '">' + esc(x.nick) + (x.type === 'org' ? ' · ' + esc(x.org) : '') + '</option>';
+        }).join('') + '</select></label>' + f('pin', t('pinLbl'), 'password', 'inputmode="numeric" maxlength="4" autocomplete="current-password"') +
+        '<div id="err" class="err"></div><button class="btn big" type="submit">' + t('login') + '</button></form>' : '<p class="muted">' + t('noProfiles') + '</p>';
+    } else if (tab === 'reg') {
+      body = '<form id="reg" data-type="student">' + f('nick', t('nickLbl'), 'text', 'maxlength="20" autocomplete="off"') +
+        '<label class="lbl">' + t('grade') + '<select name="grade"><option value="">—</option>' + [7, 8, 9, 10, 11, 12].map(function (g) { return '<option>' + g + '</option>'; }).join('') + '</select></label>' +
+        pin + '<label class="check"><input type="checkbox" name="consent"> ' + t('consent') + '</label>' +
+        '<div id="err" class="err"></div><button class="btn big" type="submit">' + t('register') + '</button></form>';
+    } else {
+      body = '<form id="reg" data-type="org">' + f('org', t('fOrg')) + f('bin', t('fBin'), 'text', 'inputmode="numeric" maxlength="12"') +
+        f('nick', t('loginLbl'), 'text', 'maxlength="20" autocomplete="off"') + pin +
+        '<div id="err" class="err"></div><button class="btn big" type="submit">' + t('register') + '</button></form>';
+    }
+    return header('') + '<div class="kicker">' + t('profile') + '</div><h2>' + t('accTitle') + '</h2><p class="muted">' + t('accHint') + '</p>' +
+      '<div class="seg three">' + [['login', 'login'], ['reg', 'regStudent'], ['org', 'regOrg']].map(function (x) {
+        return '<button data-acc="' + x[0] + '" class="' + (tab === x[0] ? 'on' : '') + '">' + t(x[1]) + '</button>';
+      }).join('') + '</div>' + body +
+      '<div class="card safe small"><b>' + t('privTitle') + '</b><ul><li>' + t('priv1') + '</li><li>' + t('priv2') + '</li><li>' + t('priv3') + '</li></ul></div>';
+  };
+
+  views.review = function (code) {
+    var b = S.bookings.filter(function (x) { return x.code === code; })[0]; if (!b) return views.my();
+    var tr = trialById(b.trialId) || { org: '?' };
+    return header('my') + '<div class="kicker">' + esc(tr.org) + '</div><h2>' + t('writeReview') + '</h2>' +
+      '<form id="revf" data-code="' + esc(code) + '"><div class="lbl">' + t('rate') + '</div><div class="starpick">' + [5, 4, 3, 2, 1].map(function (v) {
+        return '<label><input type="radio" name="stars" value="' + v + '"><span>★</span></label>';
+      }).join('') + '</div>' +
+      '<div class="lbl">' + t('revTagsLbl') + '</div><div class="chips">' + D.reviewTags.map(function (x) {
+        return '<label class="chip"><input type="checkbox" name="tag" value="' + x.id + '">' + esc(x[S.lang]) + '</label>';
+      }).join('') + '</div>' +
+      '<label class="lbl">' + t('revText') + '<textarea name="text" maxlength="200" rows="4" id="revText"></textarea></label><div class="muted tiny"><span id="revCnt">0</span>/200 · ' + t('revRules') + '</div>' +
+      '<label class="lbl">' + t('nick') + '<input name="nick" maxlength="20" value="' + esc(b.nick || (profile() && profile().type !== 'org' ? profile().nick : '')) + '"></label>' +
+      '<div id="err" class="err"></div><button class="btn big" type="submit">' + t('publish') + '</button></form>' +
+      '<p class="muted tiny">' + t('revPrivacy') + '</p>';
+  };
+
+  views.more = function () {
+    var items = [['org', 'orgTitle', 'orgKicker'], ['employer', 'imEmployer', 'empHint'], ['parents', 'parentsMode', 'parIntroShort'], ['team', 'teamTitle', 'teamHint'], ['sus', 'susTitle', 'susHint'], ['about', 'about', 'noReg']];
+    return header('') + '<h2>' + t('more') + '</h2>' + items.map(function (x) {
+      return '<a class="card menu" href="#' + x[0] + '"><b>' + t(x[1]) + '</b><span class="muted small">' + t(x[2]) + '</span></a>';
+    }).join('');
+  };
+
+  views.team = function () {
+    var s = store.get('stats', {}), m = L.metricSummary(store.get('metric', [])), sus = store.get('susRes', []);
+    var avg = sus.length ? Math.round(sus.reduce(function (a, x) { return a + x; }, 0) / sus.length * 10) / 10 : null;
+    function bar(lbl, x) {
+      return '<div class="bar"><span>' + lbl + '</span><i style="width:' + (x.pct || 0) + '%"></i><b>' + (x.pct == null ? '—' : x.pct + '%') + ' <small>(' + x.ok + '/' + x.n + ')</small></b></div>';
+    }
+    var summary = fill(t('teamCopy'), { a: m.pre.pct == null ? '—' : m.pre.pct + '% (' + m.pre.ok + '/' + m.pre.n + ')', b: m.post.pct == null ? '—' : m.post.pct + '% (' + m.post.ok + '/' + m.post.n + ')', c: s.booked || 0, d: s.done || 0, e: s.invited || 0, f: avg == null ? '—' : avg + ' (N=' + sus.length + ')', g: (function () { var r = L.reviewSummary(raw('reviews', [])); return r.n ? r.n + ', ★ ' + r.avg : '0'; })() });
+    return header('more') + '<div class="kicker">' + t('teamKicker') + '</div><h2>' + t('teamTitle') + '</h2><p class="muted">' + t('teamHint') + '</p>' +
+      '<div class="fact"><div class="ftitle">' + t('metricName') + '</div>' + bar(t('before'), m.pre) + bar(t('after2'), m.post) + '</div>' +
+      '<div class="row"><a class="btn sm" href="#quiz/pre">' + t('measurePre') + '</a><a class="btn sm" href="#quiz/post">' + t('measurePost') + '</a></div>' +
+      '<div class="facts four"><div><b>' + (s.booked || 0) + '</b>' + t('k_booked') + '</div><div><b>' + (s.done || 0) + '</b>' + t('k_done') + '</div><div><b>' + (s.invited || 0) + '</b>' + t('k_inv') + '</div><div><b>' + (avg == null ? '—' : avg) + '</b>SUS</div></div>' +
+      (function () { var rs = L.reviewSummary(raw('reviews', [])), ag = rs.tags.again || 0;
+        return '<div class="facts four"><div><b>' + rs.n + '</b>' + t('revN') + '</div><div><b>' + (rs.avg == null ? '—' : rs.avg) + '</b>★</div><div><b>' + (rs.n ? Math.round(ag / rs.n * 100) + '%' : '—') + '</b>' + t('wantAgainShort') + '</div><div><b>' + (rs.tags.safe || 0) + '</b>' + t('safeShort') + '</div></div>'; })() +
+      '<a class="btn ghost" href="#sus">' + t('susTitle') + '</a>' +
+      '<h3>' + t('forReadme') + '</h3><pre class="copy" id="copyTxt">' + esc(summary) + '</pre><button class="btn sm" id="copyBtn">' + t('copy') + '</button>' +
+      '<button class="btn sm ghost" id="clearTeam">' + t('clearTeam') + '</button>';
+  };
+
+  views.quiz = function (phase) {
+    phase = phase === 'post' ? 'post' : 'pre';
+    return header('team') + '<div class="kicker">' + t(phase === 'pre' ? 'measurePre' : 'measurePost') + '</div><h2>' + t('quizQ') + '</h2><p class="muted">' + t('quizHint') + '</p>' +
+      '<form id="quiz" data-phase="' + phase + '">' + [1, 2, 3].map(function (i) {
+        return '<label class="lbl">' + i + '.<input name="l' + i + '" autocomplete="off" placeholder="' + t('quizPh') + '"></label>';
+      }).join('') + '<button class="btn big" type="submit">' + t('save') + '</button></form><div id="res"></div>';
+  };
+
+  views.sus = function () {
+    return header('more') + '<div class="kicker">SUS</div><h2>' + t('susTitle') + '</h2><p class="muted">' + t('susHint') + '</p>' +
+      '<form id="susf">' + D.sus.map(function (q, i) {
+        return '<div class="q"><div class="qt">' + (i + 1) + '. ' + esc(q[S.lang]) + '</div><div class="scale">' + [1, 2, 3, 4, 5].map(function (v) {
+          return '<label class="chip"><input type="radio" name="q' + i + '" value="' + v + '">' + v + '</label>';
+        }).join('') + '</div></div>';
+      }).join('') + '<p class="muted tiny">1 — ' + t('disagree') + ', 5 — ' + t('agree') + '</p><div id="err" class="err"></div><button class="btn big" type="submit">' + t('save') + '</button></form>';
+  };
+
+
+  var rotT, lastRoute = null;
+  function render() {
+    var h = location.hash.replace(/^#\/?/, '').split('/');
+    // Анимация появления только при переходе на новый экран, не при каждом нажатии
+    var route = h.join('/'); app.classList.toggle('still', route === lastRoute); lastRoute = route;
+    var v = views[h[0]] || views[''];
+    var tab = { '': '', interests: '', paths: '', path: '', card: '', trials: 'trials', trial: 'trials', my: 'my', booked: 'my', next: 'my', review: 'my', account: 'account' }[h[0]];
+    if (tab == null) tab = 'more';
+    app.innerHTML = v(h[1] ? decodeURIComponent(h[1]) : undefined) +
+      '<nav class="tabs">' + [['', '⌂', 'tHome'], ['trials', '◎', 'tTrials'], ['my', '★', 'tMy'], ['account', '●', 'profile'], ['more', '☰', 'more']].map(function (x) {
+        return '<a href="#' + x[0] + '" class="' + (tab === x[0] ? 'on' : '') + '"><span>' + x[1] + '</span>' + t(x[2]) + '</a>';
+      }).join('') + '</nav>';
+    document.documentElement.lang = S.lang;
+    if (h[0] === 'paths') bump('viewPaths');
+    clearInterval(rotT);
+    var rot = document.getElementById('rot');
+    if (rot && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      var ri = 0;
+      rotT = setInterval(function () {
+        var words = t('rot'); ri = (ri + 1) % words.length;
+        rot.classList.remove('in'); void rot.offsetWidth;
+        rot.textContent = words[ri]; rot.classList.add('in');
+      }, 2200);
+    }
+    window.scrollTo(0, 0);
+  }
+
+  // Обработка кликов (один обработчик на всё приложение)
+  app.addEventListener('click', function (e) {
+    var el = e.target.closest('#theme,[data-acc],#logout,#delProf,#delYes,[data-dist],[data-os],[data-share],#copyBtn,#clearTeam,[data-lang],[data-pick],[data-q],[data-lvl],[data-done],[data-fail],[data-rate],[data-stat],#go,#reset');
+    if (!el) return;
+    var d = el.dataset;
+    if (el.id === 'theme') { rawSet('theme', theme() === 'dark' ? 'light' : 'dark'); applyTheme(); var y = window.scrollY; render(); window.scrollTo(0, y); return; }
+    if (d.acc) { S.accTab = d.acc; render(); return; }
+    if (el.id === 'logout') { setCur(null); S.delAsk = false; location.hash = '#account'; render(); return; }
+    if (el.id === 'delProf') { S.delAsk = true; render(); return; }
+    if (el.id === 'delYes') {
+      PER.forEach(function (k) { try { localStorage.removeItem('p1_' + pref(cur) + k); } catch (er) {} });
+      rawSet('profiles', profiles().filter(function (x) { return x.id !== cur; }));
+      S.delAsk = false; setCur(null); render(); return;
+    }
+    if (d.dist != null) { S.dist = d.dist; render(); return; }
+    if (d.os) {
+      var q = d.os.split(':'), rf = q[0].split('|'), arr = raw(rf[0], []);
+      arr[+rf[1]].orgStatus = q[1]; rawSet(rf[0], arr); if (q[1] === 'invited') bump('invited');
+      loadUser(); render(); return;
+    }
+    if (d.share != null && navigator.share) { e.preventDefault(); navigator.share({ text: d.share }).catch(function () {}); if (d.stat) bump(d.stat); return; }
+    if (el.id === 'copyBtn') { try { navigator.clipboard.writeText(document.getElementById('copyTxt').textContent); el.textContent = '✓'; } catch (er) {} return; }
+    if (el.id === 'clearTeam') { store.set('metric', []); store.set('susRes', []); render(); return; }
+    if (d.lang) { S.lang = d.lang; save(); render(); }
+    else if (d.pick) {
+      var i = S.picked.indexOf(d.pick);
+      if (i !== -1) S.picked.splice(i, 1); else if (S.picked.length < 3) S.picked.push(d.pick);
+      save(); var y2 = window.scrollY; render(); window.scrollTo(0, y2);
+    } else if (d.q != null) { S.answers[+d.q] = S.answers[+d.q] === +d.o ? null : +d.o; save(); var y = window.scrollY; render(); window.scrollTo(0, y); }
+    else if (d.lvl != null) { S.cmp.level = +d.lvl; render(); }
+    else if (d.done != null) { S.bookings[+d.done].status = 'done'; bump('done'); save(); render(); }
+    else if (d.fail != null) { S.bookings[+d.fail].status = 'fail'; save(); render(); }
+    else if (d.rate) { var p = d.rate.split(':'); S.bookings[+p[0]].rated = +p[1]; save(); render(); }
+    else if (d.stat) { bump(d.stat); }
+    else if (el.id === 'go') {
+      if (!S.picked.length) { document.getElementById('err').textContent = t('pickOne'); return; }
+      location.hash = '#paths';
+    } else if (el.id === 'reset') {
+      Object.keys(localStorage).forEach(function (k) { if (k.indexOf('p1_') === 0) localStorage.removeItem(k); });
+      location.hash = ''; location.reload();
+    }
+  });
+
+  app.addEventListener('input', function (e) {
+    if (e.target.id === 'revText') document.getElementById('revCnt').textContent = e.target.value.length;
+  });
+  app.addEventListener('change', function (e) {
+    if (e.target.id === 'orgSel') { S.org = e.target.value; render(); return; }
+    if (e.target.dataset && e.target.dataset.step) {
+      var sp = e.target.dataset.step.split(':'), bb = S.bookings[+sp[0]]; bb.steps = bb.steps || []; bb.steps[+sp[1]] = e.target.checked; save(); render(); return;
+    }
+    if (e.target.id === 'lwp') { S.cmp.liveWithParents = e.target.checked; render(); }
+    if (e.target.dataset && e.target.dataset.again != null) {
+      var b = S.bookings[+e.target.dataset.again]; b.again = e.target.checked; if (b.again) bump('again'); save();
+    }
+  });
+
+  app.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var fm = e.target, fd = new FormData(fm);
+    if (fm.id === 'revf') {
+      var rv = { stars: +fd.get('stars') || 0, text: (fd.get('text') || '').trim(), tags: fd.getAll('tag') };
+      var re = L.checkReview(rv);
+      if (re.length) { document.getElementById('err').innerHTML = re.map(function (k) { return t('rev_' + k); }).join('<br>'); return; }
+      var bi = -1; S.bookings.forEach(function (x, i) { if (x.code === fm.dataset.code) bi = i; });
+      var bk = S.bookings[bi];
+      var nk = (fd.get('nick') || '').replace(/[^\p{L}\p{N} _-]/gu, '').slice(0, 20);
+      var all = raw('reviews', []); all.push({ trialId: bk.trialId, code: bk.code, nick: nk, stars: rv.stars, tags: rv.tags, text: rv.text, date: today() });
+      rawSet('reviews', all);
+      bk.rated = rv.stars; if (rv.tags.indexOf('again') !== -1 && !bk.again) { bk.again = true; bump('again'); }
+      bump('reviews'); save();
+      location.hash = '#trial/' + bk.trialId; return;
+    }
+    if (fm.id === 'reg') {
+      var type = fm.dataset.type === 'org' ? 'org' : 'student';
+      var f = { type: type, nick: (fd.get('nick') || '').trim(), pin: fd.get('pin'), pin2: fd.get('pin2'), grade: fd.get('grade'), consent: !!fd.get('consent'), org: fd.get('org'), bin: (fd.get('bin') || '').trim() };
+      var errs = L.validateProfile(f, profiles().map(function (x) { return x.nick; }));
+      if (errs.length) { document.getElementById('err').innerHTML = errs.map(function (k) { return t('reg_' + k); }).join('<br>'); return; }
+      var salt = Math.random().toString(36).slice(2, 10), id = Date.now().toString(36);
+      var pr = { id: id, type: type, nick: f.nick, salt: salt, hash: L.hashPin(f.pin, salt), created: today() };
+      if (type === 'org') { pr.org = f.org.trim(); pr.bin = f.bin; } else pr.grade = parseInt(f.grade, 10);
+      rawSet('profiles', profiles().concat([pr]));
+      // Данные гостя переходят в новый профиль школьника
+      if (type === 'student') PER.forEach(function (k) { var v = raw(k, null); if (v != null) rawSet(pref(id) + k, v); });
+      setCur(id); S.accTab = null;
+      location.hash = type === 'org' ? '#org' : (S.bookings.length ? '#my' : '#interests'); render(); return;
+    }
+    if (fm.id === 'login') {
+      var pr2 = profiles().filter(function (x) { return x.id === fd.get('pid'); })[0];
+      if (!pr2 || L.hashPin(fd.get('pin') || '', pr2.salt) !== pr2.hash) { document.getElementById('err').textContent = t('badPin'); return; }
+      setCur(pr2.id); location.hash = pr2.type === 'org' ? '#org' : '#my'; render(); return;
+    }
+    if (fm.id === 'quiz') {
+      var named = L.countNamedPaths([fd.get('l1'), fd.get('l2'), fd.get('l3')]);
+      var mt = store.get('metric', []); mt.push({ phase: fm.dataset.phase, named: named, date: today() }); store.set('metric', mt);
+      fm.reset();
+      document.getElementById('res').innerHTML = '<div class="card soft"><b>' + fill(t('quizSaved'), { n: named }) + '</b></div><a class="btn" href="#team">' + t('teamTitle') + '</a>';
+      return;
+    }
+    if (fm.id === 'susf') {
+      var ans = D.sus.map(function (_, i) { return +fd.get('q' + i); }), sc = L.susScore(ans);
+      if (sc == null) { document.getElementById('err').textContent = t('susAll'); return; }
+      var sr = store.get('susRes', []); sr.push(sc); store.set('susRes', sr);
+      app.innerHTML = header('team') + '<div class="ticket"><div class="tk-top">SUS</div><div class="code">' + sc + '</div><div class="tk-bot">' + t('susThanks') + '</div></div><a class="btn" href="#sus">' + t('susNext') + '</a><a class="btn ghost" href="#team">' + t('teamTitle') + '</a>';
+      window.scrollTo(0, 0); return;
+    }
+    if (fm.id === 'bk') {
+      var id = location.hash.split('/')[1], tr = trialById(id);
+      var res = L.makeBooking(tr, fd.get('slot'), { grade: fd.get('grade'), nick: fd.get('nick'), consent: !!fd.get('consent') });
+      if (res.error) { document.getElementById('err').textContent = t({ consent: 'errConsent', slot: 'errSlot', grade: 'errGrade' }[res.error]); return; }
+      S.bookings.unshift(res); bump('booked'); save();
+      location.hash = '#booked/' + res.code;
+    }
+    if (fm.id === 'emp') {
+      var form = {
+        org: fd.get('org'), bin: (fd.get('bin') || '').trim(), format: fd.get('format'), supervisor: fd.get('supervisor'),
+        hours: +fd.get('hours'), hoursPerDay: +fd.get('hoursPerDay'), group: +fd.get('group'), ageMin: +fd.get('ageMin'),
+        publicPlace: !!fd.get('publicPlace'), noHazard: !!fd.get('noHazard'), daytime: !!fd.get('daytime'), noContract: !!fd.get('noContract')
+      };
+      var chk = L.checkTrialSafety(form), out = document.getElementById('res');
+      if (!chk.ok) {
+        out.innerHTML = '<div class="card errbox"><ul>' + chk.issues.map(function (k) { return '<li>' + t('issues')[k] + '</li>'; }).join('') + '</ul></div>';
+        out.scrollIntoView(); return;
+      }
+      var date = fd.get('date') || today();
+      var trial = { id: 'u' + Date.now(), test: false, org: form.org, paths: [fd.get('path')], format: form.format, hours: form.hours, group: form.group,
+        ageMin: form.ageMin, district: fd.get('district') || 'center', place: fd.get('place') || '—', verified: false, supervisorRu: form.supervisor, supervisorKk: form.supervisor,
+        doRu: fd.get('do') || '—', doKk: fd.get('do') || '—', slots: [date] };
+      S.myTrials.push(trial); save();
+      var msg = 'Новая проба на модерацию:\n' + JSON.stringify({ org: form.org, bin: form.bin, format: form.format, hours: form.hours, date: date }, null, 1);
+      out.innerHTML = '<p class="ok">✔ ' + t('passOk') + '</p>' + trialCard({ trial: trial, next: date }) +
+        '<a class="btn big" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(msg) + '">' + t('sendModeration') + '</a>' +
+        '<p class="muted tiny">' + t('moderationNote') + '</p>';
+      out.scrollIntoView();
+    }
+  });
+
+  window.addEventListener('hashchange', render);
+  render();
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+})();
+</script>
+</body>
+</html>
