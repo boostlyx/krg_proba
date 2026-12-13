@@ -303,6 +303,19 @@ details.more summary{font-weight:700;cursor:pointer}
 main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 html{scroll-padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 @media (max-width:360px){.quick{gap:12px}.quick li{font-size:12px;padding:8px 3px}.quick li+li::before{left:-11px}}
+/* О проекте: проверенные цифры, цитаты; пилот для работодателей */
+.afact{background:var(--card);border-radius:var(--r);padding:14px 16px;margin:10px 0;box-shadow:inset 0 0 0 2px var(--line)}
+.afact b{display:block;font-size:30px;line-height:1.1;font-weight:800;color:var(--b);letter-spacing:-.01em}
+.afact span{display:block;margin:4px 0 6px;font-weight:600}
+.afact small{display:block;font-size:12px;color:var(--mut);line-height:1.4}
+.geo{display:inline-block;font-style:normal;font-weight:800;border-radius:8px;padding:1px 7px;margin-right:4px;background:var(--soft);color:var(--b)}
+.geo.kz{background:var(--ysoft);color:#7a5a00}
+.fact p{color:#d9dcf2;font-size:15px}
+.quote{margin:10px 0;padding:12px 16px;border-left:4px solid var(--y);background:var(--card);border-radius:0 14px 14px 0;font-weight:600}
+.quote cite{display:block;margin-top:6px;font-style:normal;font-size:13px;color:var(--mut);font-weight:500}
+.pilotnote{background:var(--ysoft);border-radius:14px;padding:12px 14px;font-size:15px}
+[data-theme=dark] .afact b,[data-theme=dark] .geo{color:#9db0ff}
+[data-theme=dark] .geo.kz{color:var(--y)}
 </style>
 </head>
 <body>
@@ -321,6 +334,26 @@ html{scroll-padding-bottom:calc(100px + env(safe-area-inset-bottom))}
  */
 (function (root) {
   var DATA = {
+    // Ссылка на публичный репозиторий (например https://github.com/login/proba).
+    // Если пусто, а сайт открыт на login.github.io/proba, ссылка строится сама.
+    repoUrl: '',
+    // Номер WhatsApp команды для заявок пилота (только цифры, например 77011234567). Пусто — WhatsApp спросит, кому отправить.
+    teamWa: '',
+    // «О проекте»: только проверенные цифры, с источником, годом и географией.
+    aboutFacts: [
+      { v: '−12 983', geo: 'krg',
+        ru: 'сальдо миграции: столько людей уехало из области больше, чем приехало', kk: 'көші-қон сальдосы: облыстан келгеннен гөрі осынша адам көп кетті',
+        srcRu: 'БНС АСПиР РК (через bes.media, 08.09.2026), 2024 – I полугодие 2026', srcKk: 'ҚР СЖРА ҰСБ (bes.media арқылы, 08.09.2026), 2024 – 2026 ж. I жартыжылдық' },
+      { v: '4,0%', geo: 'krg',
+        ru: 'безработица: самая низкая среди регионов Казахстана. Работа здесь есть', kk: 'жұмыссыздық: Қазақстан өңірлері арасындағы ең төменгісі. Мұнда жұмыс бар',
+        srcRu: 'БНС АСПиР РК (через Kazinform), 2025 год', srcKk: 'ҚР СЖРА ҰСБ (Kazinform арқылы), 2025 жыл' },
+      { v: '34,2%', geo: 'kz',
+        ru: 'школьников хотели профориентацию, но не получили её', kk: 'оқушы кәсіптік бағдар алғысы келген, бірақ ала алмаған',
+        srcRu: 'опрос JUZ40, 13 246 школьников (digitalbusiness.kz, 22.10.2026). Цифра по всему Казахстану, не только Караганда', srcKk: 'JUZ40 сауалнамасы, 13 246 оқушы (digitalbusiness.kz, 22.10.2026). Бүкіл Қазақстан бойынша, тек Қарағанды емес' }
+    ],
+    // Цитаты из НАСТОЯЩИХ интервью (docs/interviews.md). Пока пусто, раздел на сайте скрыт.
+    // Формат: { ru: '«…»', kk: '«…»', who: { ru: 'школьник, 16 лет', kk: 'оқушы, 16 жас' } }
+    quotes: [],
     asOf: '2026-12-12',
 
     // Реальные региональные цифры (БНС РК)
@@ -877,7 +910,32 @@ var I18N = {
     sendModeration: 'Отправить на модерацию',
     moderationNote: 'Модератор позвонит по БИН-проверенному номеру, до проверки проба помечена «Ещё не проверена».',
     back: 'Назад', home: 'Главная',
-    about: 'О данных и безопасности',
+    about: 'О проекте',
+    aboutKicker: 'Зачем мы это делаем',
+    aboutWhy: 'Молодёжь уезжает из Караганды, хотя работа здесь есть. Школьник часто не знает, кем можно работать в своём городе и сколько это платит. «Проба за 1 день» помогает за 2 минуты найти профессию и записаться на один безопасный день у местной организации, чтобы увидеть работу вживую.',
+    factsT: 'Три цифры',
+    geo_krg: 'Карагандинская область', geo_kz: 'Казахстан, общая цифра',
+    metricT: 'Как поймём, что это работает',
+    metricText: 'Главная метрика: доля школьников, которые могут назвать 3 профессии в Караганде с примерной зарплатой (±30%). Меряем до и после. Вторая: сколько заявок на пробу подтвердили организации.',
+    metricBtn: 'Открыть замер',
+    quotesT: 'Что нам сказали на интервью',
+    docsT: 'Проверить нас',
+    readmeLink: 'README проекта', interviewsLink: 'Журнал интервью',
+    docsLocal: 'Журнал интервью и README лежат в репозитории проекта: README.md и docs/interviews.md.',
+    dataT: 'О данных и безопасности',
+    pilotTitle: 'Пилот: ищем работодателей',
+    pilotKicker: 'Пилот · Караганда',
+    pilotMore: 'Ваша организация готова показать школьнику работу на 1 день?',
+    pilotHint: 'Это пилот. Мы, команда школьников, ищем первые организации в Караганде. Заявка ни к чему не обязывает: мы свяжемся, обсудим безопасный формат и только потом покажем пробу школьникам.',
+    pOrg: 'Название организации', pShow: 'Что вы можете показать школьнику?', pShowPh: 'Например: как готовят заказ на кухне, как работает касса',
+    pDistrict: 'Район', pContact: 'Контакт для связи (телефон, почта или @telegram)', pContactPh: '+7 7__ ___ __ __',
+    pAdult: 'Это контакт взрослого сотрудника или организации. Данные школьников мы здесь не собираем.',
+    pSave: 'Сохранить и подготовить сообщение', pSaved: 'Заявка сохранена на этом телефоне. Теперь отправьте её команде:',
+    pSend: 'Отправить команде в WhatsApp', pSendNote: 'Откроется WhatsApp с готовым текстом. Выберите чат команды проекта.',
+    pMsg: 'Здравствуйте! Хотим участвовать в ПИЛОТЕ «Проба за 1 день».\nОрганизация: {o}\nРайон: {d}\nЧто покажем школьнику: {s}\nКонтакт: {c}',
+    pMine: 'Заявки с этого телефона', pDel: 'Удалить', pSendAgain: 'Отправить',
+    pFull: 'Уже готовы описать пробу полностью? Форма с проверкой безопасности →',
+    pErr: { org: 'Напишите название организации (от 3 букв)', show: 'Опишите, что покажете школьнику (от 10 символов)', contact: 'Укажите телефон (10–12 цифр), почту или @telegram', adult: 'Подтвердите, что контакт взрослого сотрудника или организации' },
     aboutText: 'Реальные данные: средняя зарплата по области и Астане (БНС, I кв. 2026), аренда за м² (БНС, 2026). Зарплаты по профессиям: вакансии hh.kz с указанной зарплатой, 13.12.2026 (где вакансий мало, помечено «ориентировочно»). Тестовые примеры: организации и пробы. Мы храним записи только на твоём телефоне. Не собираем ФИО, телефон, школу и геолокацию.',
     stats: 'Статистика (только этот телефон)',
     reset: 'Удалить все мои данные с телефона'
@@ -1111,7 +1169,32 @@ var I18N = {
     sendModeration: 'Модерацияға жіберу',
     moderationNote: 'Модератор БСН бойынша тексеріп, хабарласады. Тексерілгенге дейін сынақ «Әлі тексерілмеген» деп белгіленеді.',
     back: 'Артқа', home: 'Басты бет',
-    about: 'Деректер және қауіпсіздік туралы',
+    about: 'Жоба туралы',
+    aboutKicker: 'Мұны не үшін жасаймыз',
+    aboutWhy: 'Жастар Қарағандыдан кетіп жатыр, бірақ мұнда жұмыс бар. Оқушы өз қаласында кім болып жұмыс істеуге болатынын және оған қанша төлейтінін жиі білмейді. «Бір күндік сынақ» 2 минутта мамандық тауып, жұмысты өз көзіңмен көру үшін жергілікті ұйымда бір қауіпсіз күнге жазылуға көмектеседі.',
+    factsT: 'Үш сан',
+    geo_krg: 'Қарағанды облысы', geo_kz: 'Қазақстан, жалпы сан',
+    metricT: 'Жұмыс істейтінін қалай білеміз',
+    metricText: 'Басты метрика: Қарағандыдағы 3 мамандықты шамамен жалақысымен (±30%) атай алатын оқушылар үлесі. Дейін және кейін өлшейміз. Екіншісі: ұйымдар растаған сынақ өтінімдерінің саны.',
+    metricBtn: 'Өлшеуді ашу',
+    quotesT: 'Сұхбатта бізге не айтты',
+    docsT: 'Бізді тексеру',
+    readmeLink: 'Жобаның README', interviewsLink: 'Сұхбат журналы',
+    docsLocal: 'Сұхбат журналы мен README жоба репозиторийінде: README.md және docs/interviews.md.',
+    dataT: 'Деректер және қауіпсіздік туралы',
+    pilotTitle: 'Пилот: жұмыс берушілерді іздейміз',
+    pilotKicker: 'Пилот · Қарағанды',
+    pilotMore: 'Ұйымыңыз оқушыға жұмысты 1 күн көрсетуге дайын ба?',
+    pilotHint: 'Бұл пилот. Біз, оқушылар командасы, Қарағандыдағы алғашқы ұйымдарды іздеп жүрміз. Өтінім ешнәрсеге міндеттемейді: біз хабарласып, қауіпсіз форматты талқылаймыз, содан кейін ғана сынақты оқушыларға көрсетеміз.',
+    pOrg: 'Ұйым атауы', pShow: 'Оқушыға не көрсете аласыз?', pShowPh: 'Мысалы: асханада тапсырыс қалай дайындалады, касса қалай жұмыс істейді',
+    pDistrict: 'Аудан', pContact: 'Байланыс (телефон, пошта немесе @telegram)', pContactPh: '+7 7__ ___ __ __',
+    pAdult: 'Бұл ересек қызметкердің немесе ұйымның байланысы. Мұнда оқушылардың деректерін жинамаймыз.',
+    pSave: 'Сақтап, хабарлама дайындау', pSaved: 'Өтінім осы телефонда сақталды. Енді оны командаға жіберіңіз:',
+    pSend: 'Командаға WhatsApp арқылы жіберу', pSendNote: 'WhatsApp дайын мәтінмен ашылады. Жоба командасының чатын таңдаңыз.',
+    pMsg: 'Сәлеметсіз бе! «Бір күндік сынақ» ПИЛОТЫНА қатысқымыз келеді.\nҰйым: {o}\nАудан: {d}\nОқушыға не көрсетеміз: {s}\nБайланыс: {c}',
+    pMine: 'Осы телефоннан жіберілген өтінімдер', pDel: 'Өшіру', pSendAgain: 'Жіберу',
+    pFull: 'Сынақты толық сипаттауға дайынсыз ба? Қауіпсіздік тексерісі бар форма →',
+    pErr: { org: 'Ұйым атауын жазыңыз (кемінде 3 әріп)', show: 'Оқушыға не көрсететініңізді жазыңыз (кемінде 10 таңба)', contact: 'Телефон (10–12 сан), пошта немесе @telegram көрсетіңіз', adult: 'Байланыс ересек қызметкердікі немесе ұйымдікі екенін растаңыз' },
     aboutText: 'Нақты деректер: облыс пен Астанадағы орташа жалақы (ҰСБ, 2026 ж. I тоқсан), 1 м² жалдау бағасы (ҰСБ, 2026). Мамандықтар жалақысы: жалақысы көрсетілген hh.kz бос орындары, 13.12.2026 (бос орын аз жерде «шамамен» деп белгіленген). Тест мысалдар: ұйымдар мен сынақтар. Жазылуларды тек сенің телефоныңда сақтаймыз. Аты-жөніңді, телефоныңды, мектебіңді және геолокацияңды жинамаймыз.',
     stats: 'Статистика (тек осы телефон)',
     reset: 'Телефоннан барлық деректерімді өшіру'
@@ -1363,7 +1446,45 @@ var I18N = {
     return { n: list.length, avg: Math.round(sum / list.length * 10) / 10, tags: tags };
   }
 
-  var api = { checkReview: checkReview, reviewSummary: reviewSummary, sha256: sha256, hashPin: hashPin, validateProfile: validateProfile, susScore: susScore, countNamedPaths: countNamedPaths, metricSummary: metricSummary, badges: badges, scorePaths: scorePaths, topPaths: topPaths, netSalary: netSalary, compareCities: compareCities,
+  // 13. Пилот: заявка организации, которая готова принять школьника на день.
+  //     Контакт — только взрослого сотрудника или организации, не школьника.
+  function checkPilotLead(f) {
+    var e = [], c = String(f.contact || '').trim();
+    if (String(f.org || '').trim().length < 3) e.push('org');
+    if (String(f.show || '').trim().length < 10) e.push('show');
+    var digits = c.replace(/\D/g, '');
+    var isPhone = /^[\d\s()+-]+$/.test(c) && digits.length >= 10 && digits.length <= 12;
+    var isEmail = /^[\w.+-]+@[\w-]+(\.[\w-]+)+$/.test(c);
+    var isTg = /^@[A-Za-z0-9_]{4,32}$/.test(c);
+    if (!(isPhone || isEmail || isTg)) e.push('contact');
+    if (!f.adult) e.push('adult');
+    return e;
+  }
+  function makePilotLead(f, now) {
+    var cut = function (x, n) { return String(x || '').trim().replace(/\s+/g, ' ').slice(0, n); };
+    var d = now || new Date();
+    return { id: 'p' + d.getTime().toString(36), org: cut(f.org, 80), show: cut(f.show, 300), contact: cut(f.contact, 60),
+      district: cut(f.district, 20), date: d.toISOString().slice(0, 10), pilot: true };
+  }
+  // Готовое сообщение команде. tpl: строка с {o} {s} {c} {d}.
+  function pilotMessage(lead, tpl, districtName) {
+    var o = { o: lead.org, s: lead.show, c: lead.contact, d: districtName || lead.district || '—' };
+    return tpl.replace(/\{(\w)\}/g, function (_, k) { return o[k] != null ? o[k] : ''; });
+  }
+
+  // 14. Ссылки на README и журнал интервью: из repoUrl или из адреса GitHub Pages.
+  function repoLinks(href, repoUrl) {
+    var base = String(repoUrl || '').replace(/\/+$/, '');
+    if (!base) {
+      var m = /^https?:\/\/([A-Za-z0-9-]+)\.github\.io\/([^\/?#]*)/i.exec(String(href || ''));
+      if (!m) return null;
+      var repo = m[2] && !/\.html?$/i.test(m[2]) ? m[2] : m[1] + '.github.io';
+      base = 'https://github.com/' + m[1] + '/' + repo;
+    }
+    return { readme: base + '#readme', interviews: base + '/blob/main/docs/interviews.md' };
+  }
+
+  var api = { checkPilotLead: checkPilotLead, makePilotLead: makePilotLead, pilotMessage: pilotMessage, repoLinks: repoLinks, checkReview: checkReview, reviewSummary: reviewSummary, sha256: sha256, hashPin: hashPin, validateProfile: validateProfile, susScore: susScore, countNamedPaths: countNamedPaths, metricSummary: metricSummary, badges: badges, scorePaths: scorePaths, topPaths: topPaths, netSalary: netSalary, compareCities: compareCities,
     matchTrials: matchTrials, checkTrialSafety: checkTrialSafety, makeBooking: makeBooking };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Logic = api;
 })(this);
@@ -1509,7 +1630,7 @@ var I18N = {
           '<ol class="quick">' + [1, 2, 3].map(function (i) { return '<li><b>' + i + '</b>' + t('q' + i) + '</li>'; }).join('') + '</ol>' +
         '<a class="btn big yellow go" href="#interests">' + t('startBtn') + ' →</a>' +
         '<p class="note">' + t('noReg') + '</p>' +
-        '<a class="emp" href="#employer">' + t('imEmployer') + ' →</a></section>' +
+        '<a class="emp" href="#pilot">' + t('imEmployer') + ' →</a></section>' +
         (b ? '<a class="btn ghost" href="#my">' + t('myTrials') + ' · ' + b + '</a>' : '') +
         '<details class="more howbox"><summary>' + t('howMore') + '</summary><p class="what">' + t('whatIs') + '</p><ol class="how">' + [1, 2, 3].map(function (i) {
           return '<li><b>' + i + '</b><span><strong>' + t('how' + i) + '</strong><small>' + t('how' + i + 's') + '</small></span></li>';
@@ -1659,6 +1780,7 @@ var I18N = {
       var f = function (name, label, type, extra) { return '<label class="lbl">' + label + '<input name="' + name + '" type="' + (type || 'text') + '" ' + (extra || '') + '></label>'; };
       var c = function (name, label) { return '<label class="check"><input type="checkbox" name="' + name + '"> ' + label + '</label>'; };
       return header('') + '<h2>' + t('empTitle') + '</h2><p class="muted">' + t('empHint') + '</p>' +
+        '<a class="card menu" href="#pilot"><b>🧪 ' + t('pilotTitle') + '</b><span class="muted small">' + t('pilotMore') + '</span></a>' +
         '<form id="emp">' + f('org', t('fOrg'), 'text', me && me.type === 'org' ? 'value="' + esc(me.org) + '"' : '') + f('bin', t('fBin'), 'text', 'inputmode="numeric" maxlength="12"' + (me && me.type === 'org' ? ' value="' + esc(me.bin) + '"' : '')) +
         '<label class="lbl">' + t('fFormat') + '<select name="format">' + Object.keys(D.formats).map(function (k) { return '<option value="' + k + '">' + D.formats[k][S.lang] + '</option>'; }).join('') + '</select></label>' +
         '<label class="lbl">' + t('fPath') + '<select name="path">' + D.paths.map(function (p) { return '<option value="' + p.id + '">' + esc(p[S.lang]) + '</option>'; }).join('') + '</select></label>' +
@@ -1671,11 +1793,40 @@ var I18N = {
     },
 
     about: function () {
-      var s = store.get('stats', {});
-      return header('') + '<h2>' + t('about') + '</h2><p>' + t('aboutText') + '</p>' +
+      var s = store.get('stats', {}), links = L.repoLinks(location.href, D.repoUrl);
+      var facts = D.aboutFacts.map(function (f) {
+        return '<div class="afact"><b>' + esc(f.v) + '</b><span>' + esc(f[S.lang]) + '</span><small><i class="geo ' + f.geo + '">' + t('geo_' + f.geo) + '</i> ' + esc(f[S.lang === 'kk' ? 'srcKk' : 'srcRu']) + '</small></div>';
+      }).join('');
+      var quotes = (D.quotes || []).filter(function (q) { return q && q[S.lang]; });
+      return header('') + '<div class="kicker">' + t('aboutKicker') + '</div><h2>' + t('about') + '</h2><p>' + t('aboutWhy') + '</p>' +
+        '<h3>' + t('factsT') + '</h3>' + facts +
+        '<div class="fact"><div class="ftitle">🎯 ' + t('metricT') + '</div><p>' + t('metricText') + '</p><a class="btn sm yellow" href="#team">' + t('metricBtn') + ' →</a></div>' +
+        (quotes.length ? '<section id="quotes"><h3>' + t('quotesT') + '</h3>' + quotes.map(function (q) {
+          return '<blockquote class="quote">' + esc(q[S.lang]) + (q.who ? '<cite>' + esc(q.who[S.lang] || q.who.ru || '') + '</cite>' : '') + '</blockquote>';
+        }).join('') + '</section>' : '') +
+        '<h3>' + t('docsT') + '</h3>' + (links ? '<div class="row"><a class="btn sm ghost" target="_blank" rel="noopener" href="' + esc(links.readme) + '">' + t('readmeLink') + '</a><a class="btn sm ghost" target="_blank" rel="noopener" href="' + esc(links.interviews) + '">' + t('interviewsLink') + '</a></div>' : '<p class="muted small">' + t('docsLocal') + '</p>') +
+        '<a class="card menu" href="#pilot"><b>' + t('pilotTitle') + '</b><span class="muted small">' + t('pilotMore') + '</span></a>' +
+        '<h3>' + t('dataT') + '</h3><p class="small">' + t('aboutText') + '</p>' +
         '<h3>' + t('stats') + '</h3><table class="cmp">' + ['viewPaths', 'booked', 'sentOrg', 'done', 'again'].map(function (k) {
           return '<tr><td>' + k + '</td><td>' + (s[k] || 0) + '</td></tr>';
         }).join('') + '</table><button class="btn ghost" id="reset">' + t('reset') + '</button>';
+    },
+
+    pilot: function () {
+      var leads = raw('pilotLeads', []);
+      return header('') + '<div class="kicker">' + t('pilotKicker') + '</div><h2>' + t('pilotTitle') + '</h2>' +
+        '<p class="pilotnote">🧪 ' + t('pilotHint') + '</p>' +
+        '<form id="pilotf"><label class="lbl">' + t('pOrg') + '<input name="org" maxlength="80" autocomplete="organization"></label>' +
+        '<label class="lbl">' + t('pShow') + '<textarea name="show" rows="3" maxlength="300" placeholder="' + esc(t('pShowPh')) + '"></textarea></label>' +
+        '<label class="lbl">' + t('pDistrict') + '<select name="district">' + D.districts.map(function (d) { return '<option value="' + d.id + '">' + esc(d[S.lang]) + '</option>'; }).join('') + '</select></label>' +
+        '<label class="lbl">' + t('pContact') + '<input name="contact" maxlength="60" autocomplete="tel" placeholder="' + esc(t('pContactPh')) + '"></label>' +
+        '<label class="check"><input type="checkbox" name="adult"> ' + t('pAdult') + '</label>' +
+        '<div id="err" class="err"></div><button class="btn big" type="submit">' + t('pSave') + '</button></form><div id="res"></div>' +
+        (leads.length ? '<h3>' + t('pMine') + '</h3>' + leads.map(function (x, i) {
+          return '<div class="card"><b>' + esc(x.org) + '</b><div class="muted small">' + esc(fmtDate(x.date)) + ' · ' + esc(dName(x.district)) + '</div><p class="small">' + esc(x.show) + '</p>' +
+            '<div class="row"><a class="btn sm wa" target="_blank" rel="noopener" href="' + pilotWa(x) + '">' + t('pSendAgain') + '</a><button class="btn sm ghost" data-pdel="' + i + '">' + t('pDel') + '</button></div></div>';
+        }).join('') : '') +
+        '<p class="center small"><a href="#employer">' + t('pFull') + '</a></p>';
     }
   };
 
@@ -1687,6 +1838,7 @@ var I18N = {
       return '<div class="badge ' + (b.got ? 'got' : '') + '"><span>' + BADGE_ICON[b.id] + '</span>' + t('b_' + b.id) + '</div>';
     }).join('') + '</div>';
   }
+  function pilotWa(x) { return 'https://wa.me/' + String(D.teamWa || '').replace(/\D/g, '') + '?text=' + encodeURIComponent(L.pilotMessage(x, t('pMsg'), dName(x.district))); }
   function siteUrl(h) { return location.href.split('#')[0] + (h ? '#' + h : ''); }
   function shareLink(text, cls, label, stat) {
     return '<a class="btn ' + cls + '" target="_blank" rel="noopener" data-share="' + esc(text) + '"' + (stat ? ' data-stat="' + stat + '"' : '') +
@@ -1841,7 +1993,7 @@ var I18N = {
   };
 
   views.more = function () {
-    var items = [['org', 'orgTitle', 'orgKicker'], ['employer', 'imEmployer', 'empHint'], ['parents', 'parentsMode', 'parIntroShort'], ['team', 'teamTitle', 'teamHint'], ['sus', 'susTitle', 'susHint'], ['about', 'about', 'noReg']];
+    var items = [['pilot', 'pilotTitle', 'pilotMore'], ['org', 'orgTitle', 'orgKicker'], ['employer', 'imEmployer', 'empHint'], ['parents', 'parentsMode', 'parIntroShort'], ['team', 'teamTitle', 'teamHint'], ['sus', 'susTitle', 'susHint'], ['about', 'about', 'aboutKicker']];
     return header('') + '<h2>' + t('more') + '</h2>' + items.map(function (x) {
       return '<a class="card menu" href="#' + x[0] + '"><b>' + t(x[1]) + '</b><span class="muted small">' + t(x[2]) + '</span></a>';
     }).join('');
@@ -1912,7 +2064,7 @@ var I18N = {
 
   // Обработка кликов (один обработчик на всё приложение)
   app.addEventListener('click', function (e) {
-    var el = e.target.closest('#theme,[data-acc],#logout,#delProf,#delYes,[data-dist],[data-os],[data-share],#copyBtn,#clearTeam,[data-lang],[data-pick],[data-q],[data-lvl],[data-done],[data-fail],[data-rate],[data-stat],#go,#reset');
+    var el = e.target.closest('#theme,[data-acc],#logout,#delProf,#delYes,[data-dist],[data-os],[data-share],#copyBtn,#clearTeam,[data-lang],[data-pick],[data-q],[data-lvl],[data-done],[data-fail],[data-rate],[data-stat],#go,#reset,[data-pdel]');
     if (!el) return;
     var d = el.dataset;
     if (el.id === 'theme') { rawSet('theme', theme() === 'dark' ? 'light' : 'dark'); var de = document.documentElement; if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { de.classList.add('tsw'); clearTimeout(S.tswT); S.tswT = setTimeout(function () { de.classList.remove('tsw'); }, 1600); } applyTheme(); var y = window.scrollY; render(); window.scrollTo(0, y); return; }
@@ -1924,6 +2076,7 @@ var I18N = {
       rawSet('profiles', profiles().filter(function (x) { return x.id !== cur; }));
       S.delAsk = false; setCur(null); render(); return;
     }
+    if (d.pdel != null) { var pl = raw('pilotLeads', []); pl.splice(+d.pdel, 1); rawSet('pilotLeads', pl); render(); return; }
     if (d.dist != null) { S.dist = d.dist; render(); return; }
     if (d.os) {
       var q = d.os.split(':'), rf = q[0].split('|'), arr = raw(rf[0], []);
@@ -1970,6 +2123,16 @@ var I18N = {
   app.addEventListener('submit', function (e) {
     e.preventDefault();
     var fm = e.target, fd = new FormData(fm);
+    if (fm.id === 'pilotf') {
+      var pf = { org: fd.get('org'), show: fd.get('show'), contact: fd.get('contact'), district: fd.get('district'), adult: !!fd.get('adult') };
+      var pe = L.checkPilotLead(pf);
+      if (pe.length) { document.getElementById('err').innerHTML = pe.map(function (k) { return t('pErr')[k]; }).join('<br>'); return; }
+      var lead = L.makePilotLead(pf), pls = raw('pilotLeads', []); pls.unshift(lead); rawSet('pilotLeads', pls); bump('pilotLeads');
+      render();
+      document.getElementById('res').innerHTML = '<p class="ok">✔ ' + t('pSaved') + '</p><pre class="copy">' + esc(L.pilotMessage(lead, t('pMsg'), dName(lead.district))) + '</pre>' +
+        '<a class="btn big wa" target="_blank" rel="noopener" href="' + pilotWa(lead) + '">' + t('pSend') + '</a><p class="muted tiny">' + t('pSendNote') + '</p>';
+      document.getElementById('res').scrollIntoView(); return;
+    }
     if (fm.id === 'revf') {
       var rv = { stars: +fd.get('stars') || 0, text: (fd.get('text') || '').trim(), tags: fd.getAll('tag') };
       var re = L.checkReview(rv);
