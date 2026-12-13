@@ -316,6 +316,12 @@ html{scroll-padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 .pilotnote{background:var(--ysoft);border-radius:14px;padding:12px 14px;font-size:15px}
 [data-theme=dark] .afact b,[data-theme=dark] .geo{color:#9db0ff}
 [data-theme=dark] .geo.kz{color:var(--y)}
+
+/* Команда на странице «О проекте» */
+.teamlist{list-style:none;padding:0;margin:8px 0;display:grid;gap:8px}
+.teamlist li{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--card,#fff);border-radius:14px;padding:12px 14px;box-shadow:0 1px 6px rgba(22,56,214,.08)}
+.teamlist li span{color:#1638d6;font-weight:700;font-size:.9em;text-align:right}
+[data-theme=dark] .teamlist li span{color:#ffcf26}
 </style>
 </head>
 <body>
@@ -337,6 +343,16 @@ html{scroll-padding-bottom:calc(100px + env(safe-area-inset-bottom))}
     // Ссылка на публичный репозиторий (например https://github.com/login/proba).
     // Если пусто, а сайт открыт на login.github.io/proba, ссылка строится сама.
     repoUrl: '',
+    // Папка с журналами в репозитории: '' — файлы лежат в корне репозитория, 'docs/' — в папке docs.
+    docsDir: '',
+    // Команда: только имя, фамилия и роль (без возраста, школы и класса — минимум данных о несовершеннолетних).
+    team: [
+      { name: 'Дінасыл Амангелді', ru: 'менеджер', kk: 'менеджер' },
+      { name: 'Ахмет Нұртай', ru: 'аналитик', kk: 'аналитик' },
+      { name: 'Дінмұхаммед Фырат', ru: 'автор плана', kk: 'жоспар авторы' },
+      { name: 'Нурали Жанбырбай', ru: 'дизайнер', kk: 'дизайнер' },
+      { name: 'Төрекелді Ермек', ru: 'программист', kk: 'бағдарламашы' }
+    ],
     // Номер WhatsApp команды для заявок пилота (только цифры, например 77011234567). Пусто — WhatsApp спросит, кому отправить.
     teamWa: '',
     // «О проекте»: только проверенные цифры, с источником, годом и географией.
@@ -912,6 +928,8 @@ var I18N = {
     back: 'Назад', home: 'Главная',
     about: 'О проекте',
     aboutKicker: 'Зачем мы это делаем',
+    teamListT: 'Команда',
+    teamListNote: '5 школьников из Караганды. Youthera Hackathon 2026.',
     aboutWhy: 'Молодёжь уезжает из Караганды, хотя работа здесь есть. Школьник часто не знает, кем можно работать в своём городе и сколько это платит. «Проба за 1 день» помогает за 2 минуты найти профессию и записаться на один безопасный день у местной организации, чтобы увидеть работу вживую.',
     factsT: 'Три цифры',
     geo_krg: 'Карагандинская область', geo_kz: 'Казахстан, общая цифра',
@@ -1171,6 +1189,8 @@ var I18N = {
     back: 'Артқа', home: 'Басты бет',
     about: 'Жоба туралы',
     aboutKicker: 'Мұны не үшін жасаймыз',
+    teamListT: 'Команда',
+    teamListNote: 'Қарағандылық 5 оқушы. Youthera Hackathon 2026.',
     aboutWhy: 'Жастар Қарағандыдан кетіп жатыр, бірақ мұнда жұмыс бар. Оқушы өз қаласында кім болып жұмыс істеуге болатынын және оған қанша төлейтінін жиі білмейді. «Бір күндік сынақ» 2 минутта мамандық тауып, жұмысты өз көзіңмен көру үшін жергілікті ұйымда бір қауіпсіз күнге жазылуға көмектеседі.',
     factsT: 'Үш сан',
     geo_krg: 'Қарағанды облысы', geo_kz: 'Қазақстан, жалпы сан',
@@ -1473,7 +1493,8 @@ var I18N = {
   }
 
   // 14. Ссылки на README и журнал интервью: из repoUrl или из адреса GitHub Pages.
-  function repoLinks(href, repoUrl) {
+  function repoLinks(href, repoUrl, docsDir) {
+    var dir = docsDir == null ? 'docs/' : String(docsDir);
     var base = String(repoUrl || '').replace(/\/+$/, '');
     if (!base) {
       var m = /^https?:\/\/([A-Za-z0-9-]+)\.github\.io\/([^\/?#]*)/i.exec(String(href || ''));
@@ -1481,7 +1502,7 @@ var I18N = {
       var repo = m[2] && !/\.html?$/i.test(m[2]) ? m[2] : m[1] + '.github.io';
       base = 'https://github.com/' + m[1] + '/' + repo;
     }
-    return { readme: base + '#readme', interviews: base + '/blob/main/docs/interviews.md' };
+    return { readme: base + '#readme', interviews: base + '/blob/main/' + dir + 'interviews.md' };
   }
 
   var api = { checkPilotLead: checkPilotLead, makePilotLead: makePilotLead, pilotMessage: pilotMessage, repoLinks: repoLinks, checkReview: checkReview, reviewSummary: reviewSummary, sha256: sha256, hashPin: hashPin, validateProfile: validateProfile, susScore: susScore, countNamedPaths: countNamedPaths, metricSummary: metricSummary, badges: badges, scorePaths: scorePaths, topPaths: topPaths, netSalary: netSalary, compareCities: compareCities,
@@ -1793,7 +1814,7 @@ var I18N = {
     },
 
     about: function () {
-      var s = store.get('stats', {}), links = L.repoLinks(location.href, D.repoUrl);
+      var s = store.get('stats', {}), links = L.repoLinks(location.href, D.repoUrl, D.docsDir);
       var facts = D.aboutFacts.map(function (f) {
         return '<div class="afact"><b>' + esc(f.v) + '</b><span>' + esc(f[S.lang]) + '</span><small><i class="geo ' + f.geo + '">' + t('geo_' + f.geo) + '</i> ' + esc(f[S.lang === 'kk' ? 'srcKk' : 'srcRu']) + '</small></div>';
       }).join('');
@@ -1809,7 +1830,10 @@ var I18N = {
         '<h3>' + t('dataT') + '</h3><p class="small">' + t('aboutText') + '</p>' +
         '<h3>' + t('stats') + '</h3><table class="cmp">' + ['viewPaths', 'booked', 'sentOrg', 'done', 'again'].map(function (k) {
           return '<tr><td>' + k + '</td><td>' + (s[k] || 0) + '</td></tr>';
-        }).join('') + '</table><button class="btn ghost" id="reset">' + t('reset') + '</button>';
+        }).join('') + '</table><button class="btn ghost" id="reset">' + t('reset') + '</button>' +
+        ((D.team || []).length ? '<section id="teamlist"><h3>' + t('teamListT') + '</h3><ul class="teamlist">' + D.team.map(function (m) {
+          return '<li><b>' + esc(m.name) + '</b><span>' + esc(m[S.lang] || m.ru) + '</span></li>';
+        }).join('') + '</ul><p class="muted small">' + t('teamListNote') + '</p></section>' : '');
     },
 
     pilot: function () {
