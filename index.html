@@ -876,7 +876,7 @@ var I18N = {
     regStudent: "Я школьник",
     regOrg: "Организация",
     whoAreYou: "Кто ты",
-    pinLbl: "Пароль (минимум 6 символов)", pinLoginLbl: "Пароль", pinOld: "Создавали профиль раньше с PIN из 4 цифр? Введите этот PIN.", showPw: "Показать", hidePw: "Скрыть",
+    pinLbl: "Пароль (минимум 6 символов)", pinLoginLbl: "Пароль", pinOld: "Этот профиль создан до паролей: введите прежний код из 4 цифр.", showPw: "Показать", hidePw: "Скрыть",
     pin2Lbl: "Повтори пароль",
     nickLbl: "Ник (не настоящее имя)",
     loginLbl: "Логин (латиницей или кириллицей)",
@@ -1140,7 +1140,7 @@ var I18N = {
     regStudent: "Мен оқушымын",
     regOrg: "Ұйым",
     whoAreYou: "Сен кімсің",
-    pinLbl: "Құпиясөз (кемінде 6 таңба)", pinLoginLbl: "Құпиясөз", pinOld: "Профильді бұрын 4 санды PIN-мен жасадыңыз ба? Сол PIN-ді енгізіңіз.", showPw: "Көрсету", hidePw: "Жасыру",
+    pinLbl: "Құпиясөз (кемінде 6 таңба)", pinLoginLbl: "Құпиясөз", pinOld: "Бұл профиль құпиясөздерге дейін жасалған: бұрынғы 4 санды кодты енгізіңіз.", showPw: "Көрсету", hidePw: "Жасыру",
     pin2Lbl: "Құпиясөзді қайтала",
     nickLbl: "Лақап ат (шын атың емес)",
     loginLbl: "Логин",
@@ -2176,6 +2176,8 @@ var I18N = {
       '<a class="btn ghost" href="#trials">' + t('anotherTrial') + '</a>';
   };
 
+  // Старый профиль (создан до паролей, с 4-значным PIN): у него нет пометки pw
+  function oldPin(pr) { return !!pr && !pr.pw; }
   views.account = function () {
     var me = profile(), list = profiles();
     if (me) {
@@ -2201,9 +2203,9 @@ var I18N = {
     var pin = pw('pin', t('pinLbl'), 'new-password') + pw('pin2', t('pin2Lbl'), 'new-password');
     var body;
     if (tab === 'login') {
-      body = list.length ? '<form id="login"><label class="lbl">' + t('whoAreYou') + '<select name="pid">' + list.map(function (x) {
+      body = list.length ? '<form id="login"><label class="lbl">' + t('whoAreYou') + '<select name="pid" id="pidSel">' + list.map(function (x) {
           return '<option value="' + esc(x.id) + '">' + esc(x.nick) + (x.type === 'org' ? ' · ' + esc(x.org) : '') + '</option>';
-        }).join('') + '</select></label>' + pw('pin', t('pinLoginLbl'), 'current-password') + '<p class="muted tiny">' + t('pinOld') + '</p>' +
+        }).join('') + '</select></label>' + pw('pin', t('pinLoginLbl'), 'current-password') + '<p class="muted tiny" id="pinOld"' + (oldPin(list[0]) ? '' : ' hidden') + '>' + t('pinOld') + '</p>' +
         '<div id="err" class="err"></div><button class="btn big" type="submit">' + t('login') + '</button></form>' : '<p class="muted">' + t('noProfiles') + '</p>';
     } else if (tab === 'reg') {
       body = '<form id="reg" data-type="student">' + f('nick', t('nickLbl'), 'text', 'maxlength="20" autocomplete="off"') +
@@ -2357,6 +2359,7 @@ var I18N = {
     if (e.target.id === 'revText') document.getElementById('revCnt').textContent = e.target.value.length;
   });
   app.addEventListener('change', function (e) {
+    if (e.target.id === 'pidSel') { var po = document.getElementById('pinOld'), pp = profiles().filter(function (x) { return x.id === e.target.value; })[0]; if (po) po.hidden = !oldPin(pp); return; }
     if (e.target.id === 'orgSel') { S.org = e.target.value; render(); return; }
     if (e.target.dataset && e.target.dataset.step) {
       var sp = e.target.dataset.step.split(':'), bb = S.bookings[+sp[0]]; bb.steps = bb.steps || []; bb.steps[+sp[1]] = e.target.checked; save(); render(); return;
@@ -2400,7 +2403,7 @@ var I18N = {
       if (errs.length) { document.getElementById('err').innerHTML = errs.map(function (k) { return t('reg_' + k); }).join('<br>'); return; }
       var salt = Math.random().toString(36).slice(2, 10), id = Date.now().toString(36);
       try { var rnd = new Uint8Array(12); crypto.getRandomValues(rnd); salt = Array.prototype.map.call(rnd, function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); } catch (er) {}
-      var pr = { id: id, type: type, nick: f.nick, salt: salt, hash: L.hashPin(f.pin, salt), created: today() };
+      var pr = { id: id, type: type, nick: f.nick, salt: salt, hash: L.hashPin(f.pin, salt), pw: 1, created: today() };
       if (type === 'org') { pr.org = f.org.trim(); pr.bin = f.bin; } else pr.grade = parseInt(f.grade, 10);
       rawSet('profiles', profiles().concat([pr]));
       // Данные гостя переходят в новый профиль школьника
