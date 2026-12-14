@@ -351,6 +351,16 @@ html{scroll-padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 .sticky{bottom:calc(62px + env(safe-area-inset-bottom));z-index:3;padding:10px 0 8px;background:linear-gradient(transparent,var(--bg) 22%)}
 /* Настоящий партнёр заметен среди тестовых */
 .card.trial.partner{box-shadow:inset 0 0 0 2px var(--y),0 2px 10px rgba(255,207,38,.25)}
+/* Кнопка профиля 14.12: гость — линейная иконка как у кнопки темы, вошёл — жёлтая с буквой */
+.acc{background:var(--card);color:var(--b);box-shadow:0 1px 3px rgba(18,22,51,.12)}
+.acc svg{display:block}
+.acc.me{background:var(--y);color:var(--ink);box-shadow:none}
+[data-theme=dark] .acc{color:#9db0ff;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+[data-theme=dark] .acc.me{color:#121633}
+.ico{display:block}
+.tabs a span{display:grid;place-items:center;height:24px;font-size:0}
+.tabs a span .ico{width:22px;height:22px}
+.tabs a.on span .ico{stroke-width:2.3}
 </style>
 </head>
 <body>
@@ -1643,6 +1653,18 @@ var I18N = {
   var app = document.getElementById('app');
 
   var CITY = { krg: { ru: 'Караганда', kk: 'Қарағанды' }, ast: { ru: 'Астана', kk: 'Астана' } };
+  // Единый набор линейных иконок (вместо эмодзи и символов): 24×24, обводка 2, цвет из currentColor
+  function ico(d) { return '<svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; }
+  var ICON = {
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 20.5c1.4-3.6 4.4-5.5 8-5.5s6.6 1.9 8 5.5"/>',
+    home: '<path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9v11h13V9"/><path d="M10 20v-5.5h4V20"/>',
+    search: '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>',
+    star: '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
+    menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>',
+    moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'
+  };
+  var USER_ICON = ico(ICON.user);
   var SKY = '<svg class="art" viewBox="0 0 360 170" aria-hidden="true">' +
     '<g class="stars" fill="#fff"><circle cx="30" cy="22" r="1.6"/><circle cx="96" cy="14" r="1.2"/><circle cx="214" cy="26" r="1.4"/><circle cx="330" cy="18" r="1.6"/><circle cx="150" cy="44" r="1"/></g>' +
     '<circle class="sun" cx="168" cy="64" r="24" fill="#ffcf26"/>' +
@@ -1663,7 +1685,7 @@ var I18N = {
   function header(backTo) {
     return '<header class="top">' +
       (backTo != null ? '<a class="back" href="#' + backTo + '">← ' + t('back') + '</a>' : '<a class="logo" href="#"><span class="mark">1</span>' + t('appName') + '</a>') +
-      '<span class="hr"><button class="theme" id="theme" aria-label="' + t('themeLbl') + '">' + (theme() === 'dark' ? '☀' : '☾') + '</button><a class="acc" href="#account" aria-label="' + t('profile') + '">' + (profile() ? esc(profile().nick.charAt(0).toUpperCase()) : '👤') + '</a>' +
+      '<span class="hr"><button class="theme" id="theme" aria-label="' + t('themeLbl') + '">' + ico(theme() === 'dark' ? ICON.sun : ICON.moon) + '</button><a class="acc' + (profile() ? ' me' : '') + '" href="#account" aria-label="' + t('profile') + '">' + (profile() ? esc(profile().nick.charAt(0).toUpperCase()) : USER_ICON) + '</a>' +
       '<span class="lang"><button data-lang="kk" class="' + (S.lang === 'kk' ? 'on' : '') + '">ҚАЗ</button><button data-lang="ru" class="' + (S.lang === 'ru' ? 'on' : '') + '">РУС</button></span></span>' +
       '</header><div class="test"><b>' + t('demoLbl') + '</b><span>' + t('testBanner') + '</span></div>';
   }
@@ -2133,8 +2155,8 @@ var I18N = {
     var tab = { '': '', interests: '', paths: '', path: '', card: '', trials: 'trials', trial: 'trials', my: 'my', booked: 'my', next: 'my', review: 'my', account: 'account' }[h[0]];
     if (tab == null) tab = 'more';
     app.innerHTML = v(h[1] ? decodeURIComponent(h[1]) : undefined) +
-      '<nav class="tabs">' + [['', '⌂', 'tHome'], ['trials', '◎', 'tTrials'], ['my', '★', 'tMy'], ['account', '●', 'profile'], ['more', '☰', 'more']].map(function (x) {
-        return '<a href="#' + x[0] + '" class="' + (tab === x[0] ? 'on' : '') + '"><span>' + x[1] + '</span>' + t(x[2]) + '</a>';
+      '<nav class="tabs">' + [['', ICON.home, 'tHome'], ['trials', ICON.search, 'tTrials'], ['my', ICON.star, 'tMy'], ['account', ICON.user, 'profile'], ['more', ICON.menu, 'more']].map(function (x) {
+        return '<a href="#' + x[0] + '" class="' + (tab === x[0] ? 'on' : '') + '"><span>' + ico(x[1]) + '</span>' + t(x[2]) + '</a>';
       }).join('') + '</nav>';
     document.documentElement.lang = S.lang;
     if (h[0] === 'paths') bump('viewPaths');
