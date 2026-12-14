@@ -604,7 +604,8 @@ html{scroll-padding-bottom:calc(100px + env(safe-area-inset-bottom))}
       day: { ru: 'День на работе', kk: 'Жұмыста бір күн' },
       task: { ru: 'Учебная задача', kk: 'Оқу тапсырмасы' },
       mentor: { ru: 'Разговор с наставником', kk: 'Тәлімгермен әңгіме' },
-      tbd: { ru: 'Формат согласуем', kk: 'Форматы келісіледі' }
+      tbd: { ru: 'Формат согласуем', kk: 'Форматы келісіледі' },
+      observe: { ru: 'Наблюдение за работой', kk: 'Жұмысты бақылау' }
     },
 
     // ТЕСТОВЫЕ работодатели и пробы (не реальные организации)
@@ -690,14 +691,16 @@ html{scroll-padding-bottom:calc(100px + env(safe-area-inset-bottom))}
         doRu: 'Химик покажет простые опыты и расскажет, как проверяют качество продукции.', doKk: 'Химик қарапайым тәжірибелерді көрсетіп, өнім сапасын қалай тексеретінін айтады.',
         slots: ['2026-12-23', '2027-01-05'] },
       // НАСТОЯЩИЙ партнёр: письменное согласие принять школьника на пробный день (Telegram, 14.12.2026).
-      // Формат, дата и наставник ещё не согласованы — проба пока не проведена. Имена сотрудников не публикуем.
-      { id: 'p1', partner: true, partnerSince: '2026-12-14', tbd: true, org: 'Многопрофильный медицинский центр «Адонис»',
-        paths: ['doctor', 'nurse'], format: 'tbd', hours: null, group: null, ageMin: 14,
-        district: '', place: 'Караганда, адрес сообщим при подтверждении даты', verified: false,
-        supervisorRu: 'сотрудник центра (согласуем)', supervisorKk: 'орталық қызметкері (келісеміз)',
-        doRu: 'Центр согласился принять школьника на пробный день. Формат и дату команда согласует с центром — оставь заявку, и мы сообщим дату.',
-        doKk: 'Орталық оқушыны сынақ күніне қабылдауға келісті. Формат пен күнді команда орталықпен келіседі — өтінім қалдыр, күнін хабарлаймыз.',
-        slots: [] }
+      // Условия со слов центра (14.12.2026): суббота 14:00–17:00, наблюдение за работой, до 3 школьников, принимает врач.
+      // Проба пока не проведена. Имена сотрудников и телефон не публикуем.
+      { id: 'p1', partner: true, partnerSince: '2026-12-14', org: 'Многопрофильный медицинский центр «Адонис»',
+        paths: ['doctor', 'nurse'], format: 'observe', hours: 3, group: 3, ageMin: 14,
+        district: 'center', place: 'ул. Ерубаева, 52/2', verified: false,
+        whenRu: 'по субботам, 14:00–17:00', whenKk: 'сенбі күндері, 14:00–17:00',
+        supervisorRu: 'врач центра', supervisorKk: 'орталық дәрігері',
+        doRu: 'Будешь наблюдать за работой врача и медицинского центра изнутри и сможешь задать вопросы о профессии.',
+        doKk: 'Дәрігердің және медициналық орталықтың жұмысын ішінен бақылап, мамандық туралы сұрақ қоя аласың.',
+        weekly: 6, slots: [] }
     ]
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = DATA; else root.DATA = DATA;
@@ -847,8 +850,8 @@ var I18N = {
     appName: 'Проба за 1 день',
     tagline: 'Попробуй профессию в Караганде за один день — до того, как решать, где жить и учиться.',
     testBanner: 'Демо: пробы с пометкой TEST — тестовые. Настоящий партнёр: медцентр «Адонис».',
-    partnerBadge: 'Партнёр: согласие принять школьника', partnerMeta: 'Настоящий партнёр · дату согласуем', dateTbd: 'Дату согласуем',
-    partnerNote: 'Номер центра не публикуем: отправь заявку команде, мы передадим её центру и сообщим дату.',
+    partnerBadge: 'Партнёр: согласие принять школьника', partnerMeta: 'настоящий партнёр', when: 'Когда', dateTbd: 'Дату согласуем',
+    partnerNote: 'Номер центра не публикуем: отправь заявку команде, мы передадим её центру и подтвердим запись.',
     imStudent: 'Начать — подобрать профессию',
     imEmployer: 'Я работодатель — предложить пробу',
     myTrials: 'Мои записи',
@@ -1111,8 +1114,8 @@ var I18N = {
     appName: 'Бір күндік сынақ',
     tagline: 'Қарағандыда мамандықты бір күнде байқап көр — қайда тұрып, қайда оқитыныңды шешпес бұрын.',
     testBanner: 'Демо: TEST белгісі бар сынақтар — тест. Шынайы серіктес: «Адонис» медорталығы.',
-    partnerBadge: 'Серіктес: оқушыны қабылдауға келісті', partnerMeta: 'Шынайы серіктес · күнін келісеміз', dateTbd: 'Күнін келісеміз',
-    partnerNote: 'Орталықтың нөмірін жарияламаймыз: өтінімді командаға жібер, біз орталыққа жеткізіп, күнін хабарлаймыз.',
+    partnerBadge: 'Серіктес: оқушыны қабылдауға келісті', partnerMeta: 'шынайы серіктес', when: 'Қашан', dateTbd: 'Күнін келісеміз',
+    partnerNote: 'Орталықтың нөмірін жарияламаймыз: өтінімді командаға жібер, біз орталыққа жеткізіп, жазылуды растаймыз.',
     imStudent: 'Бастау — мамандық таңдау',
     imEmployer: 'Мен жұмыс берушімін — сынақ ұсыну',
     myTrials: 'Менің жазылуларым',
@@ -1327,13 +1330,24 @@ var I18N = {
 
   // 4. Подбор проб: сначала по совпадению с выбранными профессиями,
   //    затем настоящие партнёры, затем проверенные, затем ближайшая дата. Возраст ученика фильтрует.
+  // Даты пробы: фиксированные slots + ближайшие n дней недели для регулярных проб (weekly: 0–6, 6 = суббота)
+  function slotsOf(t, today, n) {
+    var out = t.slots.filter(function (s) { return s >= today; });
+    if (t.weekly != null) {
+      var d = new Date(today + 'T00:00:00Z');
+      d.setUTCDate(d.getUTCDate() + ((t.weekly - d.getUTCDay() + 7) % 7));
+      for (var i = 0; i < (n || 4); i++) { out.push(d.toISOString().slice(0, 10)); d.setUTCDate(d.getUTCDate() + 7); }
+    }
+    return out.sort();
+  }
+
   function matchTrials(trials, pathIds, opts) {
     opts = opts || {};
     var today = opts.today || new Date().toISOString().slice(0, 10);
     var age = opts.age || 0;
     return trials.map(function (t) {
       var hits = t.paths.filter(function (p) { return pathIds.indexOf(p) !== -1; }).length;
-      var next = t.slots.filter(function (s) { return s >= today; }).sort()[0] || null;
+      var next = slotsOf(t, today)[0] || null;
       return { trial: t, hits: hits, next: next };
     }).filter(function (r) {
       return (r.next || r.trial.tbd) && (!pathIds.length || r.hits > 0) && (!age || age >= r.trial.ageMin);
@@ -1366,7 +1380,8 @@ var I18N = {
   function makeBooking(trial, slot, form, rnd) {
     if (!form || !form.consent) return { error: 'consent' };
     // У партнёра без согласованной даты можно оставить заявку «дату согласуем» (slot = 'tbd')
-    if (trial.slots.indexOf(slot) === -1 && !(trial.tbd && slot === 'tbd')) return { error: 'slot' };
+    var weeklyOk = trial.weekly != null && /^\d{4}-\d{2}-\d{2}$/.test(slot || '') && new Date(slot + 'T00:00:00Z').getUTCDay() === trial.weekly;
+    if (trial.slots.indexOf(slot) === -1 && !weeklyOk && !(trial.tbd && slot === 'tbd')) return { error: 'slot' };
     var g = parseInt(form.grade, 10);
     if (!(g >= 7 && g <= 12)) return { error: 'grade' };
     var nick = (form.nick || '').replace(/[^\p{L}\p{N} _-]/gu, '').slice(0, 20);
@@ -1522,7 +1537,7 @@ var I18N = {
   }
 
   var api = { checkPilotLead: checkPilotLead, makePilotLead: makePilotLead, pilotMessage: pilotMessage, repoLinks: repoLinks, checkReview: checkReview, reviewSummary: reviewSummary, sha256: sha256, hashPin: hashPin, validateProfile: validateProfile, susScore: susScore, countNamedPaths: countNamedPaths, metricSummary: metricSummary, badges: badges, scorePaths: scorePaths, topPaths: topPaths, netSalary: netSalary, compareCities: compareCities,
-    matchTrials: matchTrials, checkTrialSafety: checkTrialSafety, makeBooking: makeBooking };
+    matchTrials: matchTrials, slotsOf: slotsOf, checkTrialSafety: checkTrialSafety, makeBooking: makeBooking };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Logic = api;
 })(this);
 </script>
@@ -1657,7 +1672,7 @@ var I18N = {
       (next ? '<div class="date"><b>' + fmtDate(next).split(' ')[0] + '</b><span>' + fmtDate(next).split(' ')[1] + '</span></div>' : '') +
       '<div class="tbody"><div class="fmt f-' + tr.format + '">' + esc(D.formats[tr.format][S.lang]) + (tr.hours ? ' · ' + tr.hours + ' ' + t('hours') : '') + '</div>' +
       '<b class="org">' + esc(tr.org) + '</b>' +
-      '<div class="meta">' + esc(tr.partner ? t('partnerMeta') : dName(tr.district)) + (tr.test ? ' · TEST' : '') + '</div>' + badge(tr) + rateLine(tr.id) + '</div></a>';
+      '<div class="meta">' + esc(dName(tr.district)) + (tr.partner ? ' · ' + esc(t('partnerMeta')) : '') + (tr.test ? ' · TEST' : '') + '</div>' + badge(tr) + rateLine(tr.id) + '</div></a>';
   }
 
   var views = {
@@ -1760,7 +1775,7 @@ var I18N = {
 
     trial: function (id) {
       var tr = trialById(id); if (!tr) return views.trials();
-      var slots = tr.slots.filter(function (s) { return s >= today(); });
+      var slots = L.slotsOf(tr, today());
       if (tr.tbd && !slots.length) slots = ['tbd'];
       var paths = tr.paths.map(function (pid) { var p = pathById(pid); return p ? esc(p[S.lang]) : ''; }).join(', ');
       return header('trials') + '<div class="fmt f-' + tr.format + '">' + esc(D.formats[tr.format][S.lang]) + ' · ' + paths + '</div>' +
@@ -1768,6 +1783,7 @@ var I18N = {
         '<div class="facts"><div><b>' + (tr.hours || '?') + '</b>' + t('hours') + '</div><div><b>' + (tr.group || '?') + '</b>' + t('groupOf') + '</div><div><b>' + tr.ageMin + '+</b>' + t('years') + '</div></div>' +
         '<div class="card"><p><b>' + t('whatYouDo') + '</b><br>' + esc(n(tr, 'do')) + '</p>' +
         '<p><b>' + t('where') + '</b><br>' + esc(tr.place) + (tr.district ? ', ' + esc(dName(tr.district)) : '') + '</p>' +
+        (tr.whenRu ? '<p><b>' + t('when') + '</b><br>' + esc(n(tr, 'when')) + '</p>' : '') +
         '<p><b>' + t('supervisor') + '</b><br>' + esc(n(tr, 'supervisor')) + '</p></div>' +
         '<div class="card safe"><b>' + t('safety') + '</b><ul><li>' + t('safe1') + '</li><li>' + t('safe2') + '</li><li>' + t('safe3') + '</li><li>' + t('safe4') + '</li></ul></div>' +
         reviewsBlock(tr.id) +
