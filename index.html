@@ -603,7 +603,8 @@ html{scroll-padding-bottom:calc(100px + env(safe-area-inset-bottom))}
       excursion: { ru: 'Экскурсия', kk: 'Экскурсия' },
       day: { ru: 'День на работе', kk: 'Жұмыста бір күн' },
       task: { ru: 'Учебная задача', kk: 'Оқу тапсырмасы' },
-      mentor: { ru: 'Разговор с наставником', kk: 'Тәлімгермен әңгіме' }
+      mentor: { ru: 'Разговор с наставником', kk: 'Тәлімгермен әңгіме' },
+      tbd: { ru: 'Формат согласуем', kk: 'Форматы келісіледі' }
     },
 
     // ТЕСТОВЫЕ работодатели и пробы (не реальные организации)
@@ -687,7 +688,16 @@ html{scroll-padding-bottom:calc(100px + env(safe-area-inset-bottom))}
       { id: 't20', test: true, org: 'Химлаборатория завода «Тест-Хим»', paths: ['chemist', 'eco'], format: 'mentor', hours: 2, group: 5, ageMin: 15,
         district: 'maik', place: 'учебный класс (не в цеху)', verified: true, supervisorRu: 'начальник лаборатории', supervisorKk: 'зертхана меңгерушісі',
         doRu: 'Химик покажет простые опыты и расскажет, как проверяют качество продукции.', doKk: 'Химик қарапайым тәжірибелерді көрсетіп, өнім сапасын қалай тексеретінін айтады.',
-        slots: ['2026-12-23', '2027-01-05'] }
+        slots: ['2026-12-23', '2027-01-05'] },
+      // НАСТОЯЩИЙ партнёр: письменное согласие принять школьника на пробный день (Telegram, 14.12.2026).
+      // Формат, дата и наставник ещё не согласованы — проба пока не проведена. Имена сотрудников не публикуем.
+      { id: 'p1', partner: true, partnerSince: '2026-12-14', tbd: true, org: 'Многопрофильный медицинский центр «Адонис»',
+        paths: ['doctor', 'nurse'], format: 'tbd', hours: null, group: null, ageMin: 14,
+        district: '', place: 'Караганда, адрес сообщим при подтверждении даты', verified: false,
+        supervisorRu: 'сотрудник центра (согласуем)', supervisorKk: 'орталық қызметкері (келісеміз)',
+        doRu: 'Центр согласился принять школьника на пробный день. Формат и дату команда согласует с центром — оставь заявку, и мы сообщим дату.',
+        doKk: 'Орталық оқушыны сынақ күніне қабылдауға келісті. Формат пен күнді команда орталықпен келіседі — өтінім қалдыр, күнін хабарлаймыз.',
+        slots: [] }
     ]
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = DATA; else root.DATA = DATA;
@@ -836,7 +846,9 @@ var I18N = {
     factSrc: 'Карагандинская обл. и Астана, I кв. 2026, БНС РК — реальные данные',
     appName: 'Проба за 1 день',
     tagline: 'Попробуй профессию в Караганде за один день — до того, как решать, где жить и учиться.',
-    testBanner: 'Демо: организации и пробы — тестовые, не настоящие.',
+    testBanner: 'Демо: пробы с пометкой TEST — тестовые. Настоящий партнёр: медцентр «Адонис».',
+    partnerBadge: 'Партнёр: согласие принять школьника', partnerMeta: 'Настоящий партнёр · дату согласуем', dateTbd: 'Дату согласуем',
+    partnerNote: 'Номер центра не публикуем: отправь заявку команде, мы передадим её центру и сообщим дату.',
     imStudent: 'Начать — подобрать профессию',
     imEmployer: 'Я работодатель — предложить пробу',
     myTrials: 'Мои записи',
@@ -1098,7 +1110,9 @@ var I18N = {
     factSrc: 'Қарағанды обл. және Астана, 2026 ж. I тоқсан, ҚР ҰСБ — нақты деректер',
     appName: 'Бір күндік сынақ',
     tagline: 'Қарағандыда мамандықты бір күнде байқап көр — қайда тұрып, қайда оқитыныңды шешпес бұрын.',
-    testBanner: 'Демо: ұйымдар мен сынақтар — тест, шынайы емес.',
+    testBanner: 'Демо: TEST белгісі бар сынақтар — тест. Шынайы серіктес: «Адонис» медорталығы.',
+    partnerBadge: 'Серіктес: оқушыны қабылдауға келісті', partnerMeta: 'Шынайы серіктес · күнін келісеміз', dateTbd: 'Күнін келісеміз',
+    partnerNote: 'Орталықтың нөмірін жарияламаймыз: өтінімді командаға жібер, біз орталыққа жеткізіп, күнін хабарлаймыз.',
     imStudent: 'Бастау — мамандық таңдау',
     imEmployer: 'Мен жұмыс берушімін — сынақ ұсыну',
     myTrials: 'Менің жазылуларым',
@@ -1312,7 +1326,7 @@ var I18N = {
   }
 
   // 4. Подбор проб: сначала по совпадению с выбранными профессиями,
-  //    затем проверенные, затем ближайшая дата. Возраст ученика фильтрует.
+  //    затем настоящие партнёры, затем проверенные, затем ближайшая дата. Возраст ученика фильтрует.
   function matchTrials(trials, pathIds, opts) {
     opts = opts || {};
     var today = opts.today || new Date().toISOString().slice(0, 10);
@@ -1322,9 +1336,10 @@ var I18N = {
       var next = t.slots.filter(function (s) { return s >= today; }).sort()[0] || null;
       return { trial: t, hits: hits, next: next };
     }).filter(function (r) {
-      return r.next && (!pathIds.length || r.hits > 0) && (!age || age >= r.trial.ageMin);
+      return (r.next || r.trial.tbd) && (!pathIds.length || r.hits > 0) && (!age || age >= r.trial.ageMin);
     }).sort(function (a, b) {
-      return (b.hits - a.hits) || ((b.trial.verified ? 1 : 0) - (a.trial.verified ? 1 : 0)) || a.next.localeCompare(b.next);
+      return (b.hits - a.hits) || ((b.trial.partner ? 1 : 0) - (a.trial.partner ? 1 : 0)) ||
+        ((b.trial.verified ? 1 : 0) - (a.trial.verified ? 1 : 0)) || (a.next || '9').localeCompare(b.next || '9');
     });
   }
 
@@ -1350,7 +1365,8 @@ var I18N = {
   //    Без ФИО, телефона, школы, геолокации. Без согласия родителя — нельзя.
   function makeBooking(trial, slot, form, rnd) {
     if (!form || !form.consent) return { error: 'consent' };
-    if (trial.slots.indexOf(slot) === -1) return { error: 'slot' };
+    // У партнёра без согласованной даты можно оставить заявку «дату согласуем» (slot = 'tbd')
+    if (trial.slots.indexOf(slot) === -1 && !(trial.tbd && slot === 'tbd')) return { error: 'slot' };
     var g = parseInt(form.grade, 10);
     if (!(g >= 7 && g <= 12)) return { error: 'grade' };
     var nick = (form.nick || '').replace(/[^\p{L}\p{N} _-]/gu, '').slice(0, 20);
@@ -1554,6 +1570,7 @@ var I18N = {
   function money(v) { return (v < 0 ? '−' : '') + Math.abs(Math.round(v)).toLocaleString('ru-RU').replace(/,/g, ' '); }
   function fmtDate(s) {
     var m = S.lang === 'kk' ? ['қаң', 'ақп', 'нау', 'сәу', 'мам', 'мау', 'шіл', 'там', 'қыр', 'қаз', 'қар', 'жел'] : ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+    if (s === 'tbd') return t('dateTbd');
     var p = s.split('-'); return parseInt(p[2], 10) + ' ' + m[parseInt(p[1], 10) - 1];
   }
   function fill(tpl, o) { return tpl.replace(/\{(\w)\}/g, function (_, k) { return o[k] != null ? o[k] : ''; }); }
@@ -1615,6 +1632,7 @@ var I18N = {
   }
 
   function badge(tr) {
+    if (tr.partner) return '<span class="pill okp">🤝 ' + t('partnerBadge') + '</span>';
     return tr.verified ? '<span class="pill okp">✓ ' + t('verified') + '</span>' : '<span class="pill warnp">' + t('notVerified') + '</span>';
   }
 
@@ -1637,9 +1655,9 @@ var I18N = {
     var tr = r.trial || r, next = r.next;
     return '<a class="card trial" href="#trial/' + tr.id + '">' +
       (next ? '<div class="date"><b>' + fmtDate(next).split(' ')[0] + '</b><span>' + fmtDate(next).split(' ')[1] + '</span></div>' : '') +
-      '<div class="tbody"><div class="fmt f-' + tr.format + '">' + esc(D.formats[tr.format][S.lang]) + ' · ' + tr.hours + ' ' + t('hours') + '</div>' +
+      '<div class="tbody"><div class="fmt f-' + tr.format + '">' + esc(D.formats[tr.format][S.lang]) + (tr.hours ? ' · ' + tr.hours + ' ' + t('hours') : '') + '</div>' +
       '<b class="org">' + esc(tr.org) + '</b>' +
-      '<div class="meta">' + esc(dName(tr.district)) + (tr.test ? ' · TEST' : '') + '</div>' + badge(tr) + rateLine(tr.id) + '</div></a>';
+      '<div class="meta">' + esc(tr.partner ? t('partnerMeta') : dName(tr.district)) + (tr.test ? ' · TEST' : '') + '</div>' + badge(tr) + rateLine(tr.id) + '</div></a>';
   }
 
   var views = {
@@ -1743,12 +1761,13 @@ var I18N = {
     trial: function (id) {
       var tr = trialById(id); if (!tr) return views.trials();
       var slots = tr.slots.filter(function (s) { return s >= today(); });
+      if (tr.tbd && !slots.length) slots = ['tbd'];
       var paths = tr.paths.map(function (pid) { var p = pathById(pid); return p ? esc(p[S.lang]) : ''; }).join(', ');
       return header('trials') + '<div class="fmt f-' + tr.format + '">' + esc(D.formats[tr.format][S.lang]) + ' · ' + paths + '</div>' +
         '<h2>' + esc(tr.org) + (tr.test ? ' <span class="tag">TEST</span>' : '') + '</h2>' + badge(tr) + rateLine(tr.id) +
-        '<div class="facts"><div><b>' + tr.hours + '</b>' + t('hours') + '</div><div><b>' + tr.group + '</b>' + t('groupOf') + '</div><div><b>' + tr.ageMin + '+</b>' + t('years') + '</div></div>' +
+        '<div class="facts"><div><b>' + (tr.hours || '?') + '</b>' + t('hours') + '</div><div><b>' + (tr.group || '?') + '</b>' + t('groupOf') + '</div><div><b>' + tr.ageMin + '+</b>' + t('years') + '</div></div>' +
         '<div class="card"><p><b>' + t('whatYouDo') + '</b><br>' + esc(n(tr, 'do')) + '</p>' +
-        '<p><b>' + t('where') + '</b><br>' + esc(tr.place) + ', ' + esc(dName(tr.district)) + '</p>' +
+        '<p><b>' + t('where') + '</b><br>' + esc(tr.place) + (tr.district ? ', ' + esc(dName(tr.district)) : '') + '</p>' +
         '<p><b>' + t('supervisor') + '</b><br>' + esc(n(tr, 'supervisor')) + '</p></div>' +
         '<div class="card safe"><b>' + t('safety') + '</b><ul><li>' + t('safe1') + '</li><li>' + t('safe2') + '</li><li>' + t('safe3') + '</li><li>' + t('safe4') + '</li></ul></div>' +
         reviewsBlock(tr.id) +
@@ -1765,7 +1784,7 @@ var I18N = {
     booked: function (code) {
       var b = S.bookings.filter(function (x) { return x.code === code; })[0]; if (!b) return views.my();
       var tr = trialById(b.trialId) || { org: '?', format: 'day', place: '' };
-      var o = { o: tr.org, f: D.formats[tr.format][S.lang], d: fmtDate(b.slot), g: b.grade, c: b.code, p: tr.place + ', ' + dName(tr.district) };
+      var o = { o: tr.org, f: D.formats[tr.format][S.lang], d: fmtDate(b.slot), g: b.grade, c: b.code, p: tr.place + (tr.district ? ', ' + dName(tr.district) : '') };
       var wa = 'https://wa.me/' + (tr.phone || '') + '?text=' + encodeURIComponent(fill(t('msgOrg'), o));
       var wp = 'https://wa.me/?text=' + encodeURIComponent(fill(t('msgParent'), o) + '\n' + t('parLink') + ' ' + siteUrl('parents'));
       var top = topPaths();
@@ -1774,6 +1793,7 @@ var I18N = {
         '<p>' + t('bookedHint') + '</p>' +
         '<a class="btn big wa" target="_blank" rel="noopener" data-stat="sentOrg" href="' + wa + '">' + t('sendOrg') + '</a>' +
         (tr.test ? '<p class="muted tiny">' + t('orgTestNote') + '</p>' : '') +
+        (tr.partner ? '<p class="muted tiny">' + t('partnerNote') + '</p>' : '') +
         '<a class="btn ghost" target="_blank" rel="noopener" data-stat="sentParent" href="' + wp + '">' + t('sendParent') + '</a>' +
         (top.length ? '<div class="card soft"><b>' + t('threePaths') + '</b><ol class="list">' + top.map(function (r) {
           return '<li><span>' + esc(r.path[S.lang]) + '</span><b>' + money(r.path.krg[0]) + ' ₸</b></li>';
