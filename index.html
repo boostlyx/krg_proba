@@ -139,8 +139,8 @@ table.cmp{width:100%;border-collapse:collapse;background:var(--card);border-radi
 @keyframes glow{to{transform:translateY(-4px)}}
 .moon{display:none}
 [data-theme=dark] .sun{display:none}
-[data-theme=dark] .moon{display:inline;transform-box:fill-box;transform-origin:center;animation:moonUp 1.2s cubic-bezier(.2,.8,.2,1) both,moonFloat 5s ease-in-out 1.2s infinite alternate}
-.tsw[data-theme=dark] .sun{display:inline;animation:sunDown .7s ease-in both}
+[data-theme=dark] .moon{display:inline;transform-box:fill-box;transform-origin:center;animation:moonUp 1.2s cubic-bezier(.2,.8,.2,1) both,moonFloat 5s cubic-bezier(.45,.05,.35,1) 1.2s infinite alternate}
+.tsw[data-theme=dark] .sun{display:inline;animation:sunDown .7s cubic-bezier(.55,0,.75,.2) both}
 .tsw[data-theme=dark] .moon{animation-delay:.45s,1.65s}
 .moon .halo{opacity:.12;transform-box:fill-box;transform-origin:center;animation:halo 3.5s ease-in-out infinite alternate}
 @keyframes sunDown{to{transform:translateY(70px);opacity:0}}
@@ -361,6 +361,106 @@ html{scroll-padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 .tabs a span{display:grid;place-items:center;height:24px;font-size:0}
 .tabs a span .ico{width:22px;height:22px}
 .tabs a.on span .ico{stroke-width:2.3}
+
+/* ===== Дизайн 14.12 (вечер): строже и спокойнее =====
+   Отступы кратны 4 (4/8/12/16/24). Жёлтый — только главная кнопка и выделения.
+   Тени заменены тонкими линиями, декоративные анимации убраны, оставлены солнце/луна и мягкие переходы. */
+:root{--ease:cubic-bezier(.2,.7,.2,1);--line2:#d9deef}
+[data-theme=dark]{--line2:#2c3270}
+:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+[data-theme=dark] :focus-visible,.hero :focus-visible{outline-color:#fff}
+body{transition:background-color .25s var(--ease),color .25s var(--ease)}
+.btn{transition:transform .12s var(--ease),background-color .2s var(--ease)}
+/* Типографика */
+h1{font-weight:800;letter-spacing:-.025em}
+h2{font-size:24px;font-weight:800;letter-spacing:-.015em;margin:4px 0 8px}
+h3{font-size:17px;font-weight:700;margin:24px 0 8px}
+.btn{font-weight:700}.btn.big{font-size:17px;padding:16px}
+.lang button,.seg button,.kicker,.fmt,.pill,.tag,.why span,.cname,.qt,.ftitle,.chip,.tile{font-weight:700}
+.kicker{font-size:13px;letter-spacing:.01em}
+/* Главная */
+.hero{padding:4px 16px 24px;margin-bottom:16px;border-radius:0 0 16px 16px}
+.hk{display:block;background:none;padding:0;margin:4px 0 8px;font-size:13px;font-weight:700;color:#c9d2ff;letter-spacing:.01em}
+[data-theme=dark] .hk{color:#c9d2ff}
+.hero h1{font-size:clamp(30px,8.6vw,38px);line-height:1.08;margin:0 0 8px}
+.hero>p{font-size:16px;line-height:1.45;color:#dfe5ff}
+.quick{gap:12px;margin:16px 0}
+.quick li{background:rgba(255,255,255,.1);border-radius:8px;padding:8px 4px;font-weight:600}
+.quick li b,[data-theme=dark] .quick li b{background:#fff;color:var(--b);border-radius:6px;width:24px;height:24px;font-size:13px}
+.quick li+li::before{color:rgba(255,255,255,.55);font-weight:700}
+.emp{margin:16px 0 0;padding:12px;font-weight:600}
+.btn.go{font-size:18px}
+/* Цифры и манифест — спокойными блоками */
+.nums{gap:8px;margin:16px 0 0}
+.nums div{border-radius:var(--r);padding:12px 8px;box-shadow:inset 0 0 0 1px var(--line)}
+.nums b{font-size:26px}
+.mani{background:var(--card);color:var(--ink);border-radius:var(--r);padding:16px;margin:16px 0;box-shadow:inset 0 0 0 1px var(--line)}
+.mani p{font-size:16px;line-height:1.5;font-weight:600;margin:0 0 4px}
+.fact{padding:16px;margin:16px 0}
+/* Карточки: тонкая линия вместо тени */
+.card,.tile,.how li,.q,.city,.dist,.teamlist li,details.more,.facts div,.afact{box-shadow:inset 0 0 0 1px var(--line)}
+[data-theme=dark] .card,[data-theme=dark] .tile,[data-theme=dark] .how li,[data-theme=dark] .lang{box-shadow:inset 0 0 0 1px var(--line)}
+.card{padding:16px;margin:8px 0}
+.card.soft,.safe,.errbox{box-shadow:none}
+.tile{padding:16px 12px;gap:8px;min-height:96px}
+.tile .ic{display:block;color:var(--b);height:24px}.tile .ic .ico{width:24px;height:24px;stroke-width:1.8}
+.tile.on{box-shadow:none}.tile.on .ic{color:#fff}
+[data-theme=dark] .tile .ic{color:#9db0ff}[data-theme=dark] .tile.on .ic{color:#fff}
+.tiles,.cities,.dmap{gap:8px}
+.q{padding:16px;margin:8px 0}
+.q.done{box-shadow:inset 0 0 0 2px var(--b)}
+.tile.on,.badge.got span,.ticket{animation:none}
+/* Шапка и меню */
+.theme,.acc,.lang{box-shadow:inset 0 0 0 1px var(--line)}
+[data-theme=dark] .acc{box-shadow:inset 0 0 0 1px var(--line)}
+.acc.me,[data-theme=dark] .acc.me{background:var(--b);color:#fff;box-shadow:none}
+.tabs{box-shadow:none;border-top:1px solid var(--line)}
+.back{display:inline-flex;align-items:center;gap:4px}.back .ico{width:18px;height:18px}
+/* Метки с галочкой */
+.pill,.why span.hit,.ok{display:inline-flex;align-items:center;gap:4px}
+.pill .ico,.why span .ico{width:13px;height:13px;stroke-width:2.6;flex:none}
+.ok .ico{width:18px;height:18px;flex:none}
+/* Жёлтый — только для главного: остальное синим */
+.how b,[data-theme=dark] .how b,.num,[data-theme=dark] .num{background:var(--soft);color:var(--b)}
+[data-theme=dark] .how b,[data-theme=dark] .num{color:#9db0ff}
+.bestm,[data-theme=dark] .bestm{background:var(--soft);color:var(--b);font-weight:700;border-radius:6px;padding:2px 8px}
+[data-theme=dark] .bestm{color:#9db0ff}
+.verdict,[data-theme=dark] .verdict{background:var(--soft);color:var(--ink);font-weight:700;border-radius:8px;padding:12px 16px}
+.hint{border-left-color:var(--b);border-radius:4px 8px 8px 4px;padding:8px 12px;margin:8px 0 16px;box-shadow:inset 0 0 0 1px var(--line)}
+[data-theme=dark] .hint{border-left-color:#5a73ff}
+.quote{border-left-color:var(--b)}
+.badge span{border-radius:10px}
+.badge span .ico{width:22px;height:22px}
+.badge.got span,[data-theme=dark] .badge.got span{background:var(--soft);color:var(--b);filter:none}
+[data-theme=dark] .badge.got span{color:#9db0ff}
+.pcard::after{display:none}
+.pc-grid b{color:#fff}
+.pc-top .mark{background:rgba(255,255,255,.16);color:#fff}
+.prof .ava,[data-theme=dark] .ava{background:#fff;color:var(--b)}
+[data-theme=dark] .teamlist li span{color:#9db0ff}
+.teamlist li{box-shadow:inset 0 0 0 1px var(--line)}
+.pilotnote{background:var(--soft);border-radius:8px;padding:12px 16px}
+/* «Адонис»: рамка без свечения */
+.card.trial.partner{box-shadow:inset 0 0 0 2px var(--y)}
+/* Декоративные анимации выключены (окна, звёзды, колесо, конфетти, подпрыгивания) */
+.win rect,.stars circle,.wheel,.rot,.moon .halo{animation:none}
+.confetti{display:none}
+/* Появление экрана: короткое и без «лесенки» */
+#app>*,#app>*:nth-child(n){animation:rise .28s var(--ease) both;animation-delay:0s}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#app.still>*{animation:none}
+.tile:active,.card:active{transform:none}
+.tile,.card,.chip,.opt{transition:background-color .15s var(--ease),color .15s var(--ease)}
+/* Пароль с кнопкой «Показать» */
+.pw{position:relative;display:block}
+.pw input{padding-right:96px}
+.pwshow{position:absolute;right:4px;bottom:4px;min-height:40px;padding:0 12px;border:0;border-radius:6px;background:var(--soft);color:var(--b);font-weight:700;font-size:14px;cursor:pointer}
+[data-theme=dark] .pwshow{color:#9db0ff}
+.lbl .pw input{margin-top:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Районы — одним спокойным цветом */
+.d-center,.d-yv,.d-maik,.d-bok{background:var(--card)}
+.dist.on{background:var(--b);box-shadow:none}
 </style>
 </head>
 <body>
@@ -776,26 +876,26 @@ var I18N = {
     regStudent: "Я школьник",
     regOrg: "Организация",
     whoAreYou: "Кто ты",
-    pinLbl: "PIN-код (4 цифры)",
-    pin2Lbl: "Повтори PIN",
+    pinLbl: "Пароль (минимум 6 символов)", pinLoginLbl: "Пароль", pinOld: "Создавали профиль раньше с PIN из 4 цифр? Введите этот PIN.", showPw: "Показать", hidePw: "Скрыть",
+    pin2Lbl: "Повтори пароль",
     nickLbl: "Ник (не настоящее имя)",
     loginLbl: "Логин (латиницей или кириллицей)",
     register: "Зарегистрироваться",
     noProfiles: "На этом телефоне ещё нет профилей. Зарегистрируйся во вкладке «Я школьник».",
-    badPin: "Неверный PIN",
+    badPin: "Неверный пароль",
     logout: "Выйти",
     delProfile: "Удалить профиль",
     delSure: "Да, удалить навсегда",
     privTitle: "Что мы НЕ спрашиваем",
     priv1: "Имя, фамилию, телефон, почту, школу, адрес",
-    priv2: "PIN хранится не сам, а в виде хэша SHA-256",
+    priv2: "Пароль хранится не сам, а в виде хэша SHA-256 с солью. Без сервера это защита только от чужих глаз на этом телефоне",
     priv3: "Профиль живёт только на этом телефоне и удаляется одной кнопкой",
     privNote: "Данные профиля хранятся только на этом телефоне. Имени, телефона и почты мы не собираем.",
     reg_nick: "Ник: 2–20 букв или цифр, без пробелов",
     reg_nickPrivate: "Ник не должен быть телефоном или почтой",
     reg_nickTaken: "Такой ник уже есть на этом телефоне",
-    reg_pin: "PIN — ровно 4 цифры",
-    reg_pin2: "PIN-коды не совпадают",
+    reg_pin: "Пароль: минимум 6 символов",
+    reg_pin2: "Пароли не совпадают",
     reg_grade: "Выбери класс",
     reg_consent: "Нужно согласие родителя",
     reg_org: "Укажите название организации",
@@ -875,9 +975,9 @@ var I18N = {
     heroQ1: 'Кем ты станешь', heroQ2: 'в Караганде?',
     rot: ['программистом', 'врачом', 'инженером', 'дизайнером', 'учителем', 'электриком', 'маркетологом', 'экологом', 'поваром'],
     nPaths: 'профессий', nFormats: 'формата проб', nReg: 'регистраций',
-    manifesto: 'Остаться или уехать — решать тебе. Мы просто показываем, что есть в твоём городе: настоящие люди, настоящая работа, один день, чтобы попробовать.',
-    startNow: 'Найти свою пробу',
-    bestMatch: 'Лучшее совпадение',
+    manifesto: 'Остаться или уехать — решать тебе. Мы показываем, какая работа есть в Караганде и сколько за неё платят, и помогаем договориться о пробе с местной организацией.',
+    startNow: 'Подобрать пробу',
+    bestMatch: 'Ближе всего к интересам',
     how: 'Как это работает — 3 шага',
     q1: 'Выбери интересы', q2: 'Посмотри профессии', q3: 'Запишись на пробу',
     startBtn: 'Начать', howMore: 'Что такое проба и как всё устроено',
@@ -1040,26 +1140,26 @@ var I18N = {
     regStudent: "Мен оқушымын",
     regOrg: "Ұйым",
     whoAreYou: "Сен кімсің",
-    pinLbl: "PIN-код (4 сан)",
-    pin2Lbl: "PIN-ді қайтала",
+    pinLbl: "Құпиясөз (кемінде 6 таңба)", pinLoginLbl: "Құпиясөз", pinOld: "Профильді бұрын 4 санды PIN-мен жасадыңыз ба? Сол PIN-ді енгізіңіз.", showPw: "Көрсету", hidePw: "Жасыру",
+    pin2Lbl: "Құпиясөзді қайтала",
     nickLbl: "Лақап ат (шын атың емес)",
     loginLbl: "Логин",
     register: "Тіркелу",
     noProfiles: "Бұл телефонда әлі профиль жоқ. «Мен оқушымын» қойындысында тіркел.",
-    badPin: "PIN қате",
+    badPin: "Құпиясөз қате",
     logout: "Шығу",
     delProfile: "Профильді өшіру",
     delSure: "Иә, біржола өшіру",
     privTitle: "Біз НЕ сұрамаймыз",
     priv1: "Аты-жөні, телефон, пошта, мектеп, мекенжай",
-    priv2: "PIN өзі емес, SHA-256 хэші түрінде сақталады",
+    priv2: "Құпиясөз өзі емес, тұзы бар SHA-256 хэші түрінде сақталады. Серверсіз бұл тек осы телефондағы бөтен көзден қорғау",
     priv3: "Профиль тек осы телефонда тұрады және бір батырмамен өшіріледі",
     privNote: "Профиль деректері тек осы телефонда сақталады. Аты-жөнін, телефонды, поштаны жинамаймыз.",
     reg_nick: "Лақап ат: 2–20 әріп не сан, бос орынсыз",
     reg_nickPrivate: "Лақап ат телефон не пошта болмауы керек",
     reg_nickTaken: "Бұл лақап ат осы телефонда бар",
-    reg_pin: "PIN — дәл 4 сан",
-    reg_pin2: "PIN-кодтар сәйкес емес",
+    reg_pin: "Құпиясөз: кемінде 6 таңба",
+    reg_pin2: "Құпиясөздер сәйкес емес",
     reg_grade: "Сыныпты таңда",
     reg_consent: "Ата-ананың келісімі керек",
     reg_org: "Ұйым атауын көрсетіңіз",
@@ -1136,12 +1236,12 @@ var I18N = {
     susThanks: "100-ден балл. Рақмет!",
     susNext: "Келесі қатысушы",
     heroKicker: 'Қарағанды · 14–17 жастағы оқушыларға',
-    heroQ1: 'Қарағандыда', heroQ2: 'боласың ба?',
+    heroQ1: 'Қарағандыда', heroQ2: 'кім боласың?',
     rot: ['бағдарламашы', 'дәрігер', 'инженер', 'дизайнер', 'мұғалім', 'электрик', 'маркетолог', 'эколог', 'аспаз'],
     nPaths: 'мамандық', nFormats: 'сынақ форматы', nReg: 'тіркелу',
-    manifesto: 'Қалу ма, кету ме — шешім сенікі. Біз тек қалаңда не бар екенін көрсетеміз: нақты адамдар, нақты жұмыс, байқап көруге бір күн.',
-    startNow: 'Өз сынағыңды тап',
-    bestMatch: 'Ең үздік сәйкестік',
+    manifesto: 'Қалу ма, кету ме — шешім сенікі. Біз Қарағандыда қандай жұмыс бар екенін, оған қанша төлейтінін көрсетеміз және жергілікті ұйымда сынаққа жазылуға көмектесеміз.',
+    startNow: 'Сынақ таңдау',
+    bestMatch: 'Қызығушылығыңа ең жақын',
     how: 'Бұл қалай жұмыс істейді — 3 қадам',
     q1: 'Ұнайтынын таңда', q2: 'Мамандықты көр', q3: 'Сынаққа жазыл',
     startBtn: 'Бастау', howMore: 'Сынақ деген не және бәрі қалай жұмыс істейді',
@@ -1472,7 +1572,7 @@ var I18N = {
   }
 
 
-  // 10. SHA-256 (компактная реализация), чтобы хранить не PIN, а его хэш.
+  // 10. SHA-256 (компактная реализация), чтобы хранить не пароль, а его хэш с солью.
   function sha256(str) {
     var K = [], H = [], i, j, isP = function (n) { for (var f = 2; f * f <= n; f++) if (n % f === 0) return false; return true; };
     var frac = function (x) { return ((x - Math.floor(x)) * 4294967296) | 0; };
@@ -1498,15 +1598,18 @@ var I18N = {
     }
     return H.map(function (x) { return ('00000000' + (x >>> 0).toString(16)).slice(-8); }).join('');
   }
+  // Хэш пароля с солью. Старые профили с 4-значным PIN считались так же, поэтому их PIN подходит как пароль.
   function hashPin(pin, salt) { return sha256(salt + ':' + pin); }
+  // Пароль: от 6 до 64 символов, не одни пробелы
+  function passwordOk(p) { p = String(p == null ? '' : p); return p.length >= 6 && p.length <= 64 && /\S/.test(p); }
 
-  // 11. Регистрация школьника: только ник, класс и PIN. Ник не должен быть телефоном, почтой или ФИО.
+  // 11. Регистрация школьника: только ник, класс и пароль. Ник не должен быть телефоном, почтой или ФИО.
   function validateProfile(f, existingNicks) {
     var e = [], nick = String(f.nick || '').trim();
     if (!/^[\p{L}\p{N}_-]{2,20}$/u.test(nick)) e.push('nick');
     else if (/@/.test(nick) || /\d{6,}/.test(nick)) e.push('nickPrivate');
     else if ((existingNicks || []).some(function (x) { return x.toLowerCase() === nick.toLowerCase(); })) e.push('nickTaken');
-    if (!/^\d{4}$/.test(f.pin || '')) e.push('pin');
+    if (!passwordOk(f.pin)) e.push('pin');
     else if (f.pin !== f.pin2) e.push('pin2');
     if (f.type !== 'org') {
       var g = parseInt(f.grade, 10); if (!(g >= 7 && g <= 12)) e.push('grade');
@@ -1575,7 +1678,7 @@ var I18N = {
     return { readme: base + '#readme', interviews: base + '/blob/main/' + dir + 'interviews.md' };
   }
 
-  var api = { checkPilotLead: checkPilotLead, makePilotLead: makePilotLead, pilotMessage: pilotMessage, repoLinks: repoLinks, checkReview: checkReview, reviewSummary: reviewSummary, sha256: sha256, hashPin: hashPin, validateProfile: validateProfile, susScore: susScore, countNamedPaths: countNamedPaths, metricSummary: metricSummary, badges: badges, scorePaths: scorePaths, topPaths: topPaths, netSalary: netSalary, compareCities: compareCities,
+  var api = { checkPilotLead: checkPilotLead, makePilotLead: makePilotLead, pilotMessage: pilotMessage, repoLinks: repoLinks, checkReview: checkReview, reviewSummary: reviewSummary, sha256: sha256, hashPin: hashPin, passwordOk: passwordOk, validateProfile: validateProfile, susScore: susScore, countNamedPaths: countNamedPaths, metricSummary: metricSummary, badges: badges, scorePaths: scorePaths, topPaths: topPaths, netSalary: netSalary, compareCities: compareCities,
     matchTrials: matchTrials, slotsOf: slotsOf, checkTrialSafety: checkTrialSafety, makeBooking: makeBooking };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Logic = api;
 })(this);
@@ -1662,7 +1765,34 @@ var I18N = {
     star: '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
     menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
     sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>',
-    moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'
+    moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
+    back: '<path d="M15 5l-7 7 7 7"/>',
+    check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    mail: '<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/>',
+    award: '<circle cx="12" cy="9" r="5.5"/><path d="M8.6 13.4 7.5 21l4.5-2.5 4.5 2.5-1.1-7.6"/>',
+    repeat: '<path d="M17 2.5l3 3-3 3"/><path d="M4 11.5v-1a5 5 0 0 1 5-5h11"/><path d="M7 21.5l-3-3 3-3"/><path d="M20 12.5v1a5 5 0 0 1-5 5H4"/>',
+    compass: '<circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>'
+  };
+  // Иконки интересов (тот же линейный стиль, вместо эмодзи из data.js)
+  var INT_ICON = {
+    it: '<rect x="3" y="4.5" width="18" height="12" rx="1.5"/><path d="M8.5 20h7M12 16.5V20"/>',
+    tech: '<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3 7 7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/>',
+    bio: '<path d="M9.5 3.5h5v6h6v5h-6v6h-5v-6h-6v-5h6z"/>',
+    people: '<circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.9-3 3.2-4.7 6-4.7s5.1 1.7 6 4.7"/><circle cx="16.5" cy="9" r="2.5"/><path d="M16.8 14.3c2.2.1 3.8 1.5 4.4 3.9"/>',
+    creative: '<path d="M4 20l1.2-4.6L15.5 5.1a2.1 2.1 0 0 1 3 3L8.2 18.4z"/><path d="M13.5 7l3 3"/>',
+    business: '<path d="M3.5 20.5h17"/><path d="M5 16l5-5 3.5 3.5L20 8"/><path d="M15 8h5v5"/>',
+    hands: '<path d="M14.5 4.5a4.5 4.5 0 0 0-4.3 5.8L3.8 16.7a2 2 0 0 0 2.9 2.9l6.4-6.4a4.5 4.5 0 0 0 5.8-4.3l-2.7 2.7-2.6-.7-.7-2.6z"/>',
+    eco: '<path d="M5.5 19.5c-1-8 4-14 14-15 .5 9.5-5 15-14 15z"/><path d="M5.5 19.5C8 15 11 12 15 9.5"/>',
+    sport: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5l4 2.9-1.5 4.7h-5L8 10.4z"/>',
+    music: '<path d="M9 18V5.5l11-2V16"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+    law: '<path d="M12 3.5v17M7.5 20.5h9M5 7h14"/><path d="M5 7l-2.5 6a2.5 2.5 0 0 0 5 0zM19 7l-2.5 6a2.5 2.5 0 0 0 5 0z"/>',
+    agro: '<path d="M12 21v-9"/><path d="M12 12c0-4 2.5-6.5 7-6.5 0 4.5-2.5 6.5-7 6.5zM12 15.5c0-3.5-2-5.5-6-5.5 0 3.7 2 5.5 6 5.5z"/>',
+    build: '<rect x="5" y="3.5" width="14" height="17" rx="1"/><path d="M9 7.5h2M13 7.5h2M9 11.5h2M13 11.5h2M10 20.5v-4h4v4"/>',
+    transport: '<rect x="5" y="3.5" width="14" height="13" rx="3"/><path d="M5 10.5h14M9 20.5l-1.5-4M15 20.5l1.5-4"/>',
+    media: '<rect x="3" y="6.5" width="13" height="11" rx="2"/><path d="M16 10.5l5-3v9l-5-3"/>',
+    science: '<path d="M9.5 3.5h5M10.5 3.5v6L5 18.6a1.3 1.3 0 0 0 1.1 1.9h11.8a1.3 1.3 0 0 0 1.1-1.9L13.5 9.5v-6M7.5 15h9"/>',
+    tourism: '<circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+    food: '<path d="M4 9.5h13v4.5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 3.5v3M12 3.5v3"/>'
   };
   var USER_ICON = ico(ICON.user);
   var SKY = '<svg class="art" viewBox="0 0 360 170" aria-hidden="true">' +
@@ -1684,7 +1814,7 @@ var I18N = {
 
   function header(backTo) {
     return '<header class="top">' +
-      (backTo != null ? '<a class="back" href="#' + backTo + '">← ' + t('back') + '</a>' : '<a class="logo" href="#"><span class="mark">1</span>' + t('appName') + '</a>') +
+      (backTo != null ? '<a class="back" href="#' + backTo + '">' + ico(ICON.back) + t('back') + '</a>' : '<a class="logo" href="#"><span class="mark">1</span>' + t('appName') + '</a>') +
       '<span class="hr"><button class="theme" id="theme" aria-label="' + t('themeLbl') + '">' + ico(theme() === 'dark' ? ICON.sun : ICON.moon) + '</button><a class="acc' + (profile() ? ' me' : '') + '" href="#account" aria-label="' + t('profile') + '">' + (profile() ? esc(profile().nick.charAt(0).toUpperCase()) : USER_ICON) + '</a>' +
       '<span class="lang"><button data-lang="kk" class="' + (S.lang === 'kk' ? 'on' : '') + '">ҚАЗ</button><button data-lang="ru" class="' + (S.lang === 'ru' ? 'on' : '') + '">РУС</button></span></span>' +
       '</header><div class="test"><b>' + t('demoLbl') + '</b><span>' + t('testBanner') + '</span></div>';
@@ -1698,8 +1828,8 @@ var I18N = {
   }
 
   function badge(tr) {
-    if (tr.partner) return '<span class="pill okp">🤝 ' + t('partnerBadge') + '</span>';
-    return tr.verified ? '<span class="pill okp">✓ ' + t('verified') + '</span>' : '<span class="pill warnp">' + t('notVerified') + '</span>';
+    if (tr.partner) return '<span class="pill okp">' + ico(ICON.check) + t('partnerBadge') + '</span>';
+    return tr.verified ? '<span class="pill okp">' + ico(ICON.check) + t('verified') + '</span>' : '<span class="pill warnp">' + t('notVerified') + '</span>';
   }
 
   function rateLine(id) {
@@ -1731,27 +1861,27 @@ var I18N = {
       var b = S.bookings.length, R = D.regional.avgSalary;
       return header() +
         '<section class="hero">' + SKY + '<div class="hk">' + t('heroKicker') + '</div>' +
-        '<h1>' + t('heroQ1') + '<br><span id="rot" class="rot">' + esc(t('rot')[0]) + '</span><br>' + t('heroQ2') + '</h1><p>' + t('tagline') + '</p>' +
+        '<h1>' + t('heroQ1') + ' ' + t('heroQ2') + '</h1><p>' + t('tagline') + '</p>' +
           '<ol class="quick">' + [1, 2, 3].map(function (i) { return '<li><b>' + i + '</b>' + t('q' + i) + '</li>'; }).join('') + '</ol>' +
-        '<a class="btn big yellow go" href="#interests">' + t('startBtn') + ' →</a>' +
+        '<a class="btn big yellow go" href="#interests">' + t('startBtn') + '</a>' +
         '<p class="note">' + t('noReg') + '</p>' +
-        '<a class="emp" href="#pilot">' + t('imEmployer') + ' →</a></section>' +
+        '<a class="emp" href="#pilot">' + t('imEmployer') + '</a></section>' +
         (b ? '<a class="btn ghost" href="#my">' + t('myTrials') + ' · ' + b + '</a>' : '') +
         '<details class="more howbox"><summary>' + t('howMore') + '</summary><p class="what">' + t('whatIs') + '</p><ol class="how">' + [1, 2, 3].map(function (i) {
           return '<li><b>' + i + '</b><span><strong>' + t('how' + i) + '</strong><small>' + t('how' + i + 's') + '</small></span></li>';
-        }).join('') + '</ol><p class="howend">🎯 ' + t('howEnd') + '</p></details>' +
+        }).join('') + '</ol><p class="howend">' + t('howEnd') + '</p></details>' +
         '<div class="nums"><div><b>' + D.paths.length + '</b>' + t('nPaths') + '</div><div><b>4</b>' + t('nFormats') + '</div><div><b>0</b>' + t('nReg') + '</div></div>' +
         '<div class="fact"><div class="ftitle">' + t('factSal') + '</div>' +
         '<div class="bar"><span>' + CITY.krg[S.lang] + '</span><i style="width:' + Math.round(R.krg / R.ast * 100) + '%"></i><b>' + money(R.krg) + ' ₸</b></div>' +
         '<div class="bar"><span>' + CITY.ast[S.lang] + '</span><i class="a" style="width:100%"></i><b>' + money(R.ast) + ' ₸</b></div>' +
         '<div class="tiny muted">' + t('factSrc') + '</div></div>' +
-        '<section class="mani"><p>' + t('manifesto') + '</p><a class="btn big yellow" href="#interests">' + t('startNow') + ' →</a></section>' +
+        '<section class="mani"><p>' + t('manifesto') + '</p><a class="btn" href="#interests">' + t('startNow') + '</a></section>' +
         '<p class="center small"><a href="#parents">' + t('parentsMode') + '</a> · <a href="#org">' + t('orgTitle') + '</a> · <a href="#about">' + t('about') + '</a></p>';
     },
 
     interests: function () {
       var chips = D.interests.map(function (i) {
-        return '<button class="tile ' + (S.picked.indexOf(i.id) !== -1 ? 'on' : '') + '" data-pick="' + i.id + '"><span class="ic">' + i.icon + '</span>' + esc(i[S.lang]) + '</button>';
+        return '<button class="tile ' + (S.picked.indexOf(i.id) !== -1 ? 'on' : '') + '" data-pick="' + i.id + '"><span class="ic">' + (INT_ICON[i.id] ? ico(INT_ICON[i.id]) : i.icon) + '</span>' + esc(i[S.lang]) + '</button>';
       }).join('');
       // Вопрос про учёбу (индекс 2) показываем последним; индексы ответов не меняем, чтобы старые ответы не сбились
       var order = D.questions.map(function (_, i) { return i; }).filter(function (i) { return i !== 2; }).concat([2]);
@@ -1763,9 +1893,9 @@ var I18N = {
         }).join('') + '</div></div>';
       }).join('');
       return header('') + stepHead('step1', 1) + '<p class="muted">' + t('pickUpTo') + ' · ' + S.picked.length + '/3</p>' +
-        '<div class="tiles">' + chips + '</div><p class="hint">💡 ' + t('qSkip') + '</p><h3>' + t('quick') + '</h3>' +
+        '<div class="tiles">' + chips + '</div><p class="hint">' + t('qSkip') + '</p><h3>' + t('quick') + '</h3>' +
         '<div class="qbar"><i style="width:' + Math.round(answered / D.questions.length * 100) + '%"></i></div><p class="muted small">' + t('answered') + ': ' + answered + ' / ' + D.questions.length + '</p>' + qs +
-        '<div class="sticky"><div id="err" class="err"></div><button class="btn big" id="go">' + t('showPaths') + ' →</button></div>';
+        '<div class="sticky"><div id="err" class="err"></div><button class="btn big" id="go">' + t('showPaths') + '</button></div>';
     },
 
     paths: function () {
@@ -1779,7 +1909,7 @@ var I18N = {
             '<b class="pname">' + esc(p[S.lang]) + '</b>' +
             '<div class="sal"><b>' + (p.hh && p.hh.est ? '≈' : '') + money(p.krg[0]) + '</b> ' + t('perMonth') + ' <span class="muted">· ' + t('startSalary') + (p.hh && p.hh.est ? ' · ' + t('salApprox') : '') + '</span></div>' +
             '<div class="whyl">' + fill(t('whyFit'), { a: r.hits, b: S.picked.length }) + '</div>' +
-            '<div class="why">' + r.why.map(function (w) { return '<span class="hit">✓ ' + esc(names[w]) + '</span>'; }).join('') + '</div>' +
+            '<div class="why">' + r.why.map(function (w) { return '<span class="hit">' + ico(ICON.check) + esc(names[w]) + '</span>'; }).join('') + '</div>' +
             '</div><span class="go">›</span></a>';
         }).join('') : '<p>' + t('nothing') + '</p>') +
         (res.more.length ? '<details class="more"><summary>' + fill(t('morePaths'), { n: res.more.length }) + '</summary>' + res.more.map(function (r) {
@@ -1838,14 +1968,14 @@ var I18N = {
         '<p><b>' + t('supervisor') + '</b><br>' + esc(n(tr, 'supervisor')) + '</p></div>' +
         '<div class="card safe"><b>' + t('safety') + '</b><ul><li>' + t('safe1') + '</li><li>' + t('safe2') + '</li><li>' + t('safe3') + '</li><li>' + t('safe4') + '</li></ul></div>' +
         reviewsBlock(tr.id) +
-        stepHead('step3', 3) + '<p class="hint">💡 ' + t('step3Hint') + '</p>' +
+        stepHead('step3', 3) + '<p class="hint">' + t('step3Hint') + '</p>' +
         '<form id="bk"><div class="lbl">' + t('chooseDate') + '</div><div class="chips">' + slots.map(function (s) {
           return '<label class="chip"><input type="radio" name="slot" value="' + s + '">' + fmtDate(s) + '</label>';
         }).join('') + '</div>' +
         '<label class="lbl">' + t('grade') + '<select name="grade"><option value="">—</option>' + [7, 8, 9, 10, 11, 12].map(function (g) { return '<option' + (profile() && profile().grade === g ? ' selected' : '') + '>' + g + '</option>'; }).join('') + '</select></label>' +
         '<label class="lbl">' + t('nick') + '<input name="nick" maxlength="20" autocomplete="off" value="' + (profile() && profile().type !== 'org' ? esc(profile().nick) : '') + '"></label>' +
         '<label class="check"><input type="checkbox" name="consent"> ' + t('consent') + '</label>' +
-        '<div id="err" class="err"></div><button class="btn big" type="submit">' + t('book') + ' →</button></form>';
+        '<div id="err" class="err"></div><button class="btn big" type="submit">' + t('book') + '</button></form>';
     },
 
     booked: function (code) {
@@ -1855,7 +1985,7 @@ var I18N = {
       var wa = 'https://wa.me/' + (tr.phone || '') + '?text=' + encodeURIComponent(fill(t('msgOrg'), o));
       var wp = 'https://wa.me/?text=' + encodeURIComponent(fill(t('msgParent'), o) + '\n' + t('parLink') + ' ' + siteUrl('parents'));
       var top = topPaths();
-      return header('my') + CONF() + '<div class="ticket"><div class="tk-top">' + t('bookedTitle') + '</div><div class="code">' + b.code + '</div>' +
+      return header('my') + '<div class="ticket"><div class="tk-top">' + t('bookedTitle') + '</div><div class="code">' + b.code + '</div>' +
         '<div class="tk-bot"><b>' + esc(tr.org) + '</b><br>' + fmtDate(b.slot) + ' · ' + esc(o.f) + '</div></div>' +
         '<p>' + t('bookedHint') + '</p>' +
         '<a class="btn big wa" target="_blank" rel="noopener" data-stat="sentOrg" href="' + wa + '">' + t('sendOrg') + '</a>' +
@@ -1870,15 +2000,15 @@ var I18N = {
 
     my: function () {
       var st = { sent: t('statusSent'), done: t('statusDone'), fail: t('statusFail') };
-      return header('') + '<h2>' + t('myTrials') + '</h2>' + (S.bookings.length ? '<p class="hint">💡 ' + t('myHint') + '</p>' : '') + badgesRow() + (S.bookings.length ? S.bookings.map(function (b, i) {
+      return header('') + '<h2>' + t('myTrials') + '</h2>' + (S.bookings.length ? '<p class="hint">' + t('myHint') + '</p>' : '') + badgesRow() + (S.bookings.length ? S.bookings.map(function (b, i) {
         var tr = trialById(b.trialId) || { org: '?' };
         var report = 'https://wa.me/?text=' + encodeURIComponent(fill(t('reportMsg'), { o: tr.org, c: b.code }));
         return '<div class="card"><div class="row"><b>' + esc(tr.org) + '</b><a class="pill" href="#booked/' + b.code + '">' + b.code + '</a></div>' +
           '<div class="muted small">' + fmtDate(b.slot) + ' · <span class="st-' + b.status + '">' + st[b.status] + '</span></div>' +
-          (b.status === 'sent' ? '<div class="lbl">' + t('afterTitle') + '</div><div class="row"><button class="btn sm" data-done="' + i + '">✓ ' + t('happened') + '</button><button class="btn sm ghost" data-fail="' + i + '">' + t('notHappened') + '</button></div>' : '') +
+          (b.status === 'sent' ? '<div class="lbl">' + t('afterTitle') + '</div><div class="row"><button class="btn sm" data-done="' + i + '">' + t('happened') + '</button><button class="btn sm ghost" data-fail="' + i + '">' + t('notHappened') + '</button></div>' : '') +
           (b.status === 'done' && !b.rated ? '<a class="btn sm yellow" href="#review/' + b.code + '">★ ' + t('writeReview') + '</a>' : '') +
           (b.rated ? '<div class="ok small">★ ' + b.rated + '/5' + (b.again ? ' · ↻' : '') + '</div>' : '') +
-          (b.status === 'done' ? '<a class="btn sm" href="#next/' + b.code + '">' + t('nextTitle') + ' →</a>' : '') +
+          (b.status === 'done' ? '<a class="btn sm" href="#next/' + b.code + '">' + t('nextTitle') + '</a>' : '') +
           '<a class="report" target="_blank" rel="noopener" href="' + report + '">' + t('report') + '</a></div>';
       }).join('') : '<p class="muted">' + t('myEmpty') + '</p><a class="btn big" href="#interests">' + t('imStudent') + '</a>');
     },
@@ -1888,7 +2018,7 @@ var I18N = {
       var f = function (name, label, type, extra) { return '<label class="lbl">' + label + '<input name="' + name + '" type="' + (type || 'text') + '" ' + (extra || '') + '></label>'; };
       var c = function (name, label) { return '<label class="check"><input type="checkbox" name="' + name + '"> ' + label + '</label>'; };
       return header('') + '<h2>' + t('empTitle') + '</h2><p class="muted">' + t('empHint') + '</p>' +
-        '<a class="card menu" href="#pilot"><b>🧪 ' + t('pilotTitle') + '</b><span class="muted small">' + t('pilotMore') + '</span></a>' +
+        '<a class="card menu" href="#pilot"><b>' + t('pilotTitle') + '</b><span class="muted small">' + t('pilotMore') + '</span></a>' +
         '<form id="emp">' + f('org', t('fOrg'), 'text', me && me.type === 'org' ? 'value="' + esc(me.org) + '"' : '') + f('bin', t('fBin'), 'text', 'inputmode="numeric" maxlength="12"' + (me && me.type === 'org' ? ' value="' + esc(me.bin) + '"' : '')) +
         '<label class="lbl">' + t('fFormat') + '<select name="format">' + Object.keys(D.formats).map(function (k) { return '<option value="' + k + '">' + D.formats[k][S.lang] + '</option>'; }).join('') + '</select></label>' +
         '<label class="lbl">' + t('fPath') + '<select name="path">' + D.paths.map(function (p) { return '<option value="' + p.id + '">' + esc(p[S.lang]) + '</option>'; }).join('') + '</select></label>' +
@@ -1897,7 +2027,7 @@ var I18N = {
         '<label class="lbl">' + t('fDistrict') + '<select name="district">' + D.districts.map(function (d) { return '<option value="' + d.id + '">' + esc(d[S.lang]) + '</option>'; }).join('') + '</select></label>' +
         f('supervisor', t('fSupervisor')) + f('place', t('fPlace')) + f('do', t('fDo')) + f('date', t('chooseDate'), 'date', 'min="' + today() + '"') +
         c('publicPlace', t('fPublic')) + c('noHazard', t('fNoHazard')) + c('daytime', t('fDaytime')) + c('noContract', t('fNoContract')) +
-        '<button class="btn big" type="submit">' + t('check') + ' →' + '</button></form><div id="res"></div>';
+        '<button class="btn big" type="submit">' + t('check') + '</button></form><div id="res"></div>';
     },
 
     about: function () {
@@ -1908,7 +2038,7 @@ var I18N = {
       var quotes = (D.quotes || []).filter(function (q) { return q && q[S.lang]; });
       return header('') + '<div class="kicker">' + t('aboutKicker') + '</div><h2>' + t('about') + '</h2><p>' + t('aboutWhy') + '</p>' +
         '<h3>' + t('factsT') + '</h3>' + facts +
-        '<div class="fact"><div class="ftitle">🎯 ' + t('metricT') + '</div><p>' + t('metricText') + '</p><a class="btn sm yellow" href="#team">' + t('metricBtn') + ' →</a></div>' +
+        '<div class="fact"><div class="ftitle">' + t('metricT') + '</div><p>' + t('metricText') + '</p><a class="btn sm white" href="#team">' + t('metricBtn') + '</a></div>' +
         (quotes.length ? '<section id="quotes"><h3>' + t('quotesT') + '</h3>' + quotes.map(function (q) {
           return '<blockquote class="quote">' + esc(q[S.lang]) + (q.who ? '<cite>' + esc(q.who[S.lang] || q.who.ru || '') + '</cite>' : '') + '</blockquote>';
         }).join('') + '</section>' : '') +
@@ -1926,7 +2056,7 @@ var I18N = {
     pilot: function () {
       var leads = raw('pilotLeads', []);
       return header('') + '<div class="kicker">' + t('pilotKicker') + '</div><h2>' + t('pilotTitle') + '</h2>' +
-        '<p class="pilotnote">🧪 ' + t('pilotHint') + '</p>' +
+        '<p class="pilotnote">' + t('pilotHint') + '</p>' +
         '<form id="pilotf"><label class="lbl">' + t('pOrg') + '<input name="org" maxlength="80" autocomplete="organization"></label>' +
         '<label class="lbl">' + t('pShow') + '<textarea name="show" rows="3" maxlength="300" placeholder="' + esc(t('pShowPh')) + '"></textarea></label>' +
         '<label class="lbl">' + t('pDistrict') + '<select name="district">' + D.districts.map(function (d) { return '<option value="' + d.id + '">' + esc(d[S.lang]) + '</option>'; }).join('') + '</select></label>' +
@@ -1943,7 +2073,7 @@ var I18N = {
 
 
   // ===== Расширения: районы, карточка пути, родители, кабинет организации, что дальше, значки, метрика, SUS =====
-  var BADGE_ICON = { explorer: '🧭', first: '✉️', trial1: '⭐', trial3: '🏆', again: '🔁' };
+  var BADGE_ICON = { explorer: ico(ICON.compass), first: ico(ICON.mail), trial1: ico(ICON.star), trial3: ico(ICON.award), again: ico(ICON.repeat) };
   function badgesRow() {
     return '<div class="badges">' + L.badges(store.get('stats', {})).map(function (b) {
       return '<div class="badge ' + (b.got ? 'got' : '') + '"><span>' + BADGE_ICON[b.id] + '</span>' + t('b_' + b.id) + '</div>';
@@ -2063,12 +2193,17 @@ var I18N = {
     }
     var tab = S.accTab || (list.length ? 'login' : 'reg');
     var f = function (name, label, type, extra) { return '<label class="lbl">' + label + '<input name="' + name + '" type="' + (type || 'text') + '" ' + (extra || '') + '></label>'; };
-    var pin = f('pin', t('pinLbl'), 'password', 'inputmode="numeric" maxlength="4" autocomplete="new-password"') + f('pin2', t('pin2Lbl'), 'password', 'inputmode="numeric" maxlength="4" autocomplete="new-password"');
+    // Поле пароля с кнопкой «Показать»
+    var pw = function (name, label, ac, extra) {
+      return '<label class="lbl">' + label + '<span class="pw"><input name="' + name + '" type="password" maxlength="64" autocomplete="' + ac + '"' + (extra || '') + '>' +
+        '<button type="button" class="pwshow" data-show="' + name + '" aria-pressed="false">' + t('showPw') + '</button></span></label>';
+    };
+    var pin = pw('pin', t('pinLbl'), 'new-password') + pw('pin2', t('pin2Lbl'), 'new-password');
     var body;
     if (tab === 'login') {
       body = list.length ? '<form id="login"><label class="lbl">' + t('whoAreYou') + '<select name="pid">' + list.map(function (x) {
           return '<option value="' + esc(x.id) + '">' + esc(x.nick) + (x.type === 'org' ? ' · ' + esc(x.org) : '') + '</option>';
-        }).join('') + '</select></label>' + f('pin', t('pinLbl'), 'password', 'inputmode="numeric" maxlength="4" autocomplete="current-password"') +
+        }).join('') + '</select></label>' + pw('pin', t('pinLoginLbl'), 'current-password') + '<p class="muted tiny">' + t('pinOld') + '</p>' +
         '<div id="err" class="err"></div><button class="btn big" type="submit">' + t('login') + '</button></form>' : '<p class="muted">' + t('noProfiles') + '</p>';
     } else if (tab === 'reg') {
       body = '<form id="reg" data-type="student">' + f('nick', t('nickLbl'), 'text', 'maxlength="20" autocomplete="off"') +
@@ -2175,11 +2310,12 @@ var I18N = {
 
   // Обработка кликов (один обработчик на всё приложение)
   app.addEventListener('click', function (e) {
-    var el = e.target.closest('#theme,[data-acc],#logout,#delProf,#delYes,[data-dist],[data-os],[data-share],#copyBtn,#clearTeam,[data-lang],[data-pick],[data-q],[data-lvl],[data-done],[data-fail],[data-rate],[data-stat],#go,#reset,[data-pdel]');
+    var el = e.target.closest('[data-show],#theme,[data-acc],#logout,#delProf,#delYes,[data-dist],[data-os],[data-share],#copyBtn,#clearTeam,[data-lang],[data-pick],[data-q],[data-lvl],[data-done],[data-fail],[data-rate],[data-stat],#go,#reset,[data-pdel]');
     if (!el) return;
     var d = el.dataset;
     if (el.id === 'theme') { rawSet('theme', theme() === 'dark' ? 'light' : 'dark'); var de = document.documentElement; if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { de.classList.add('tsw'); clearTimeout(S.tswT); S.tswT = setTimeout(function () { de.classList.remove('tsw'); }, 1600); } applyTheme(); var y = window.scrollY; render(); window.scrollTo(0, y); return; }
     if (d.acc) { S.accTab = d.acc; render(); return; }
+    if (d.show) { var inp = el.parentNode.querySelector('input'), vis = inp.type === 'password'; inp.type = vis ? 'text' : 'password'; el.textContent = t(vis ? 'hidePw' : 'showPw'); el.setAttribute('aria-pressed', vis ? 'true' : 'false'); return; }
     if (el.id === 'logout') { setCur(null); S.delAsk = false; location.hash = '#account'; render(); return; }
     if (el.id === 'delProf') { S.delAsk = true; render(); return; }
     if (el.id === 'delYes') {
@@ -2240,7 +2376,7 @@ var I18N = {
       if (pe.length) { document.getElementById('err').innerHTML = pe.map(function (k) { return t('pErr')[k]; }).join('<br>'); return; }
       var lead = L.makePilotLead(pf), pls = raw('pilotLeads', []); pls.unshift(lead); rawSet('pilotLeads', pls); bump('pilotLeads');
       render();
-      document.getElementById('res').innerHTML = '<p class="ok">✔ ' + t('pSaved') + '</p><pre class="copy">' + esc(L.pilotMessage(lead, t('pMsg'), dName(lead.district))) + '</pre>' +
+      document.getElementById('res').innerHTML = '<p class="ok">' + ico(ICON.check) + t('pSaved') + '</p><pre class="copy">' + esc(L.pilotMessage(lead, t('pMsg'), dName(lead.district))) + '</pre>' +
         '<a class="btn big wa" target="_blank" rel="noopener" href="' + pilotWa(lead) + '">' + t('pSend') + '</a><p class="muted tiny">' + t('pSendNote') + '</p>';
       document.getElementById('res').scrollIntoView(); return;
     }
@@ -2263,6 +2399,7 @@ var I18N = {
       var errs = L.validateProfile(f, profiles().map(function (x) { return x.nick; }));
       if (errs.length) { document.getElementById('err').innerHTML = errs.map(function (k) { return t('reg_' + k); }).join('<br>'); return; }
       var salt = Math.random().toString(36).slice(2, 10), id = Date.now().toString(36);
+      try { var rnd = new Uint8Array(12); crypto.getRandomValues(rnd); salt = Array.prototype.map.call(rnd, function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); } catch (er) {}
       var pr = { id: id, type: type, nick: f.nick, salt: salt, hash: L.hashPin(f.pin, salt), created: today() };
       if (type === 'org') { pr.org = f.org.trim(); pr.bin = f.bin; } else pr.grade = parseInt(f.grade, 10);
       rawSet('profiles', profiles().concat([pr]));
@@ -2314,7 +2451,7 @@ var I18N = {
         doRu: fd.get('do') || '—', doKk: fd.get('do') || '—', slots: [date] };
       S.myTrials.push(trial); save();
       var msg = 'Новая проба на модерацию:\n' + JSON.stringify({ org: form.org, bin: form.bin, format: form.format, hours: form.hours, date: date }, null, 1);
-      out.innerHTML = '<p class="ok">✔ ' + t('passOk') + '</p>' + trialCard({ trial: trial, next: date }) +
+      out.innerHTML = '<p class="ok">' + ico(ICON.check) + t('passOk') + '</p>' + trialCard({ trial: trial, next: date }) +
         '<a class="btn big" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(msg) + '">' + t('sendModeration') + '</a>' +
         '<p class="muted tiny">' + t('moderationNote') + '</p>';
       out.scrollIntoView();
