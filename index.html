@@ -57,6 +57,7 @@ button,input,select{font:inherit;color:inherit}
 .sendrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .sendrow .btn{margin:0}
 .card.send .copy{margin:10px 0 0;font-family:inherit;font-size:14px;background:var(--bg);border:1px solid var(--line)}
+.card.send .to{margin:10px 0 0;font-size:14px}
 .btn.sm{display:inline-block;width:auto;min-height:44px;padding:10px 16px;margin:4px 6px 4px 0;font-size:15px}
 /* Шаги */
 .steps{display:flex;gap:6px;margin:6px 0 12px}.steps i{flex:1;height:6px;border-radius:3px;background:var(--line)}.steps i.on{background:var(--b)}
@@ -843,7 +844,7 @@ h1,h2{letter-spacing:-.02em}
         slots: ['2026-12-23', '2027-01-05'] },
       // НАСТОЯЩИЙ партнёр: письменное согласие принять школьника на пробный день (Telegram, 14.12.2026).
       // Условия со слов центра (14.12.2026): суббота 14:00–17:00, наблюдение за работой, до 3 школьников, принимает врач.
-      // Проба пока не проведена. Имена сотрудников и телефон не публикуем.
+      // Проба пока не проведена. Имена сотрудников не публикуем.
       { id: 'p1', partner: true, partnerSince: '2026-12-14', org: 'Многопрофильный медицинский центр «Адонис»',
         paths: ['doctor', 'nurse'], format: 'observe', hours: 3, group: 3, ageMin: 14,
         district: 'center', place: 'ул. Ерубаева, 52/2', verified: false,
@@ -851,8 +852,9 @@ h1,h2{letter-spacing:-.02em}
         supervisorRu: 'врач центра', supervisorKk: 'орталық дәрігері',
         doRu: 'Будешь наблюдать за работой врача и медицинского центра изнутри и сможешь задать вопросы о профессии.',
         doKk: 'Дәрігердің және медициналық орталықтың жұмысын ішінен бақылап, мамандық туралы сұрақ қоя аласың.',
-        // contact: номер организации (→ WhatsApp) или @ник (→ Telegram). Пусто = не публикуем, открывается выбор «кому отправить».
-        contact: '', weekly: 6, slots: [] }
+        // contact: номер (→ WhatsApp) и/или @ник (→ Telegram); можно списком. Пусто = не публикуем, открывается выбор «кому отправить».
+        // Контакт АДМИНИСТРАТОРА центра (14.12.2026). Чтобы убрать с сайта: contact: '' и строку contactRole.
+        contact: ['+77780091926', '@toreketyy'], contactRole: 'admin', weekly: 6, slots: [] }
     ]
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = DATA; else root.DATA = DATA;
@@ -1063,7 +1065,9 @@ var I18N = {
     sendOrgTitle: 'Отправь заявку организации', copyReq: 'Скопировать текст', copiedReq: 'Скопировано',
     reqPrivacy: 'В тексте нет имени, телефона и школы: только профессия, организация, дата и код. Заявка уходит через твой мессенджер, сайт её не хранит на сервере.',
     orgNoContact: 'Контакта организации на сайте нет, поэтому мессенджер предложит выбрать, кому отправить.',
-    tgPaste: 'Telegram откроет чат организации: вставь скопированный текст.',
+    tgPaste: 'Telegram откроет чат с организацией. Если текст не появился в поле сообщения, вставь его: мы уже скопировали.',
+    sendTo: 'Кому', role_admin: 'администратор центра',
+    partnerNoteDirect: 'Заявка уходит администратору центра. Он подтвердит запись и время в ответ.',
     msgParent: 'Мама/папа, я хочу сходить на пробу «{f}» в {o}, {d}, {p}. Это днём, в группе, без договора. Код: {c}',
     orgTestNote: 'Организация тестовая (демо): отправь заявку себе или команде, чтобы посмотреть, как это работает.',
     afterTitle: 'Как прошла проба?',
@@ -1331,7 +1335,9 @@ var I18N = {
     sendOrgTitle: 'Өтінімді ұйымға жібер', copyReq: 'Мәтінді көшіру', copiedReq: 'Көшірілді',
     reqPrivacy: 'Мәтінде атың, телефоның және мектебің жоқ: тек мамандық, ұйым, күн және код. Өтінім сенің мессенджерің арқылы кетеді, сайт оны серверде сақтамайды.',
     orgNoContact: 'Ұйымның байланысы сайтта жоқ, сондықтан мессенджер кімге жіберуді таңдауды ұсынады.',
-    tgPaste: 'Telegram ұйымның чатын ашады: көшірілген мәтінді қой.',
+    tgPaste: 'Telegram ұйыммен чатты ашады. Мәтін хабар жолында шықпаса, оны қой: біз көшіріп қойдық.',
+    sendTo: 'Кімге', role_admin: 'орталық әкімшісі',
+    partnerNoteDirect: 'Өтінім орталық әкімшісіне жіберіледі. Ол жазылу мен уақытты жауап хабарда растайды.',
     msgParent: 'Апа/әке, мен {o} ұйымындағы «{f}» сынағына {d} барғым келеді, {p}. Күндіз, топта, шартсыз. Код: {c}',
     orgTestNote: 'Ұйым тест (демо): қалай жұмыс істейтінін көру үшін өтінімді өзіңе немесе командаға жібер.',
     afterTitle: 'Сынақ қалай өтті?',
@@ -1709,8 +1715,9 @@ var I18N = {
     return String(tpl).replace(/\{(\w)\}/g, function (_, k) { return o[k] != null ? o[k] : ''; });
   }
   // Контакт организации из data.js: номер (→ WhatsApp) или @ник / t.me/ник (→ Telegram).
-  // Пусто или непонятно → {wa:'', tg:''}, тогда мессенджер откроет выбор «кому отправить».
+  // Можно списком: ['+7…', '@ник'] → оба. Пусто или непонятно → {wa:'', tg:''}, тогда мессенджер откроет выбор «кому отправить».
   function parseContact(c) {
+    if (Array.isArray(c)) return c.reduce(function (r, x) { var p = parseContact(x); return { wa: r.wa || p.wa, tg: r.tg || p.tg }; }, { wa: '', tg: '' });
     var s = String(c || '').trim(), r = { wa: '', tg: '' };
     var m = /^(?:@|https?:\/\/t\.me\/|t\.me\/)([A-Za-z][A-Za-z0-9_]{4,31})$/.exec(s);
     if (m) { r.tg = m[1]; return r; }
@@ -1721,7 +1728,7 @@ var I18N = {
     var c = parseContact(contact), e = encodeURIComponent(text);
     return {
       wa: 'https://wa.me/' + c.wa + '?text=' + e,
-      tg: c.tg ? 'https://t.me/' + c.tg : 'https://t.me/share/url?url=' + encodeURIComponent(url || '') + '&text=' + e,
+      tg: c.tg ? 'https://t.me/' + c.tg + '?text=' + e : 'https://t.me/share/url?url=' + encodeURIComponent(url || '') + '&text=' + e,
       tgDirect: !!c.tg, hasContact: !!(c.wa || c.tg)
     };
   }
@@ -2040,12 +2047,13 @@ var I18N = {
         '<div class="tk-bot"><b>' + esc(tr.org) + '</b><br>' + fmtDate(b.slot) + ' · ' + esc(o.f) + '</div></div>' +
         '<p>' + t('bookedHint') + '</p>' +
         '<div class="card send"><b>' + t('sendOrgTitle') + '</b><pre class="copy" id="reqTxt">' + esc(req) + '</pre>' +
-        '<div class="sendrow"><a class="btn tg" target="_blank" rel="noopener" data-stat="sentOrg" href="' + esc(lk.tg) + '">Telegram</a>' +
+        (lk.hasContact && tr.contactRole ? '<p class="to">' + t('sendTo') + ': <b>' + t('role_' + tr.contactRole) + '</b></p>' : '') +
+        '<div class="sendrow"><a class="btn tg" target="_blank" rel="noopener" data-stat="sentOrg"' + (lk.tgDirect ? ' data-precopy="reqTxt"' : '') + ' href="' + esc(lk.tg) + '">Telegram</a>' +
         '<a class="btn wa" target="_blank" rel="noopener" data-stat="sentOrg" href="' + esc(lk.wa) + '">WhatsApp</a></div>' +
         '<button class="btn ghost" type="button" data-copy="reqTxt" data-stat="copiedOrg">' + t('copyReq') + '</button>' +
         '<p class="muted tiny">' + t('reqPrivacy') + (lk.hasContact ? '' : ' ' + t('orgNoContact')) + (lk.tgDirect ? ' ' + t('tgPaste') : '') + '</p></div>' +
         (tr.test ? '<p class="muted tiny">' + t('orgTestNote') + '</p>' : '') +
-        (tr.partner ? '<p class="muted tiny">' + t('partnerNote') + '</p>' : '') +
+        (tr.partner ? '<p class="muted tiny">' + t(lk.hasContact ? 'partnerNoteDirect' : 'partnerNote') + '</p>' : '') +
         '<a class="btn ghost" target="_blank" rel="noopener" data-stat="sentParent" href="' + wp + '">' + t('sendParent') + '</a>' +
         (top.length ? '<div class="card soft"><b>' + t('threePaths') + '</b><ol class="list">' + top.map(function (r) {
           return '<li><span>' + esc(r.path[S.lang]) + '</span><b>' + money(r.path.krg[0]) + ' ₸</b></li>';
@@ -2395,6 +2403,7 @@ var I18N = {
       loadUser(); render(); return;
     }
     if (d.share != null && navigator.share) { e.preventDefault(); navigator.share({ text: d.share }).catch(function () {}); if (d.stat) bump(d.stat); return; }
+    if (d.precopy) { try { navigator.clipboard.writeText(document.getElementById(d.precopy).textContent).catch(function () {}); } catch (er) {} }
     if (d.copy) { copyText(document.getElementById(d.copy).textContent, el); if (d.stat) bump(d.stat); return; }
     if (el.id === 'copyBtn') { try { navigator.clipboard.writeText(document.getElementById('copyTxt').textContent); el.textContent = '✓'; } catch (er) {} return; }
     if (el.id === 'clearTeam') { store.set('metric', []); store.set('susRes', []); render(); return; }
