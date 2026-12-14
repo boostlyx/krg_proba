@@ -469,6 +469,8 @@ h1,h2{letter-spacing:-.02em}
 .done-mini q{quotes:'«' '»';display:block;margin-top:4px;color:var(--mut);font-style:normal}
 .done-res p{margin:6px 0}
 .done-res .quote{margin:8px 0}
+.done-res .done-next{display:flex;align-items:flex-start;gap:6px;margin-top:10px;padding-top:8px;border-top:1px solid var(--line);font-weight:600;font-size:14px;line-height:1.4}
+.done-res .done-next svg{width:16px;height:16px;flex:none;margin-top:2px;color:var(--ok)}
 /* 14.12: подписи региона, «совпадение по интересам», предварительная дата, статусы заявки */
 .bar.reg{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}
 .bar.reg span{grid-column:1;grid-row:1}.bar.reg b{grid-column:2;grid-row:1;font-size:16px}.bar.reg i{grid-column:1/-1;grid-row:2}

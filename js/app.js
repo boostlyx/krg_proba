@@ -189,7 +189,8 @@
       '<blockquote class="quote">' + esc(n(tr.done, 'quote')) + '</blockquote>' +
       '<p class="muted tiny">' + t('doneNote') + (t('doneTr') ? ' ' + t('doneTr') : '') + '</p>' +
       (tr.done.orgRu ? '<div class="lbl">' + t('doneOrg') + '</div><blockquote class="quote">' + esc(n(tr.done, 'org')) + '</blockquote>' +
-        '<p class="muted tiny">' + t('doneOrgNote') + (t('doneTr') ? ' ' + t('doneTr') : '') + '</p>' : '') + '</div>';
+        '<p class="muted tiny">' + t('doneOrgNote') + (t('doneTr') ? ' ' + t('doneTr') : '') + '</p>' : '') +
+      (tr.done.nextRu ? '<p class="done-next">' + ico(ICON.check) + esc(n(tr.done, 'next')) + '</p>' : '') + '</div>';
   }
   function trialCard(r) {
     var tr = r.trial || r, next = r.next;
