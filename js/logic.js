@@ -147,7 +147,36 @@
     var r = rnd || Math.random;
     var abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', code = 'KRG-';
     for (var i = 0; i < 5; i++) code += abc[Math.floor(r() * abc.length)];
-    return { code: code, trialId: trial.id, slot: slot, grade: g, nick: nick, status: 'sent' };
+    return { code: code, trialId: trial.id, slot: slot, grade: g, nick: nick, status: 'ready' };
+  }
+
+  // 6б. Статусы заявки: ready (подготовлена) → sent (отправлена пользователем)
+  //     → confirmed (подтверждена организацией) → done (проба пройдена); fail — не состоялась.
+  //     Сервера нет, ответ организации сайт не видит: «подтверждена» ставит сам пользователь
+  //     кнопкой «Организация подтвердила», поэтому на экране это «со слов пользователя».
+  //     Автоматически confirmed не ставится никогда.
+  var STATUS_STEPS = ['ready', 'sent', 'confirmed', 'done'];
+  var STATUS_FROM = { sent: ['ready'], confirmed: ['sent'], done: ['sent', 'confirmed'], fail: ['ready', 'sent', 'confirmed'] };
+  function setBookingStatus(b, to, byUser) {
+    if (!b || !STATUS_FROM[to]) return { error: 'status' };
+    if (STATUS_FROM[to].indexOf(b.status) === -1) return { error: 'order' };
+    if (to === 'confirmed' && byUser !== true) return { error: 'manual' };
+    var r = {}; Object.keys(b).forEach(function (k) { r[k] = b[k]; });
+    r.status = to;
+    if (to === 'sent') r.sent = true;
+    if (to === 'confirmed') r.confirmedBy = 'user';
+    return r;
+  }
+  // Шаги для «Моих записей»: какие этапы пройдены. Подтверждение — только если его отметил пользователь.
+  function bookingSteps(b) {
+    var st = b.status; // у старых записей сразу 'sent' — показываем как отправленную
+    var on = {
+      ready: true,
+      sent: !!b.sent || st === 'sent' || st === 'confirmed',
+      confirmed: b.confirmedBy === 'user',
+      done: st === 'done'
+    };
+    return STATUS_STEPS.map(function (id) { return { id: id, on: on[id], current: id === st }; });
   }
 
 
@@ -327,6 +356,7 @@
   }
 
   var api = { orgRequestText: orgRequestText, parseContact: parseContact, requestLinks: requestLinks, checkPilotLead: checkPilotLead, makePilotLead: makePilotLead, pilotMessage: pilotMessage, repoLinks: repoLinks, checkReview: checkReview, reviewSummary: reviewSummary, sha256: sha256, hashPin: hashPin, passwordOk: passwordOk, validateProfile: validateProfile, susScore: susScore, countNamedPaths: countNamedPaths, metricSummary: metricSummary, badges: badges, scorePaths: scorePaths, topPaths: topPaths, netSalary: netSalary, compareCities: compareCities,
-    matchTrials: matchTrials, slotsOf: slotsOf, checkTrialSafety: checkTrialSafety, makeBooking: makeBooking };
+    matchTrials: matchTrials, slotsOf: slotsOf, checkTrialSafety: checkTrialSafety, makeBooking: makeBooking,
+    setBookingStatus: setBookingStatus, bookingSteps: bookingSteps, STATUS_STEPS: STATUS_STEPS };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Logic = api;
 })(this);

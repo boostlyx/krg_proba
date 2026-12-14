@@ -310,3 +310,38 @@ test('«Адонис»: заявка уходит администратору �
   assert.strictEqual(p1.contactRole, 'admin');
   ['ru', 'kk'].forEach((lg) => ['sendTo', 'role_admin', 'partnerNoteDirect'].forEach((k) => assert.ok(I[lg][k], lg + ':' + k)));
 });
+
+const I18 = (() => { const vm = require('node:vm'); const ctx = {}; vm.runInNewContext(require('node:fs').readFileSync(__dirname + '/../js/i18n.js', 'utf8') + ';this.I=I18N', ctx); return ctx.I; })();
+
+test('статусы заявки: подготовлена → отправлена → подтверждена (только вручную) → пройдена', () => {
+  const b = L.makeBooking(D.trials[0], D.trials[0].slots[0], { grade: 9, consent: true }, () => 0);
+  assert.strictEqual(b.status, 'ready');
+  assert.deepStrictEqual(L.bookingSteps(b).map(s => s.on), [true, false, false, false]);
+  // нельзя перепрыгнуть: подтверждение и «пройдена» до отправки
+  assert.strictEqual(L.setBookingStatus(b, 'confirmed', true).error, 'order');
+  assert.strictEqual(L.setBookingStatus(b, 'done').error, 'order');
+  const s = L.setBookingStatus(b, 'sent');
+  assert.strictEqual(s.status, 'sent');
+  assert.strictEqual(b.status, 'ready'); // исходный объект не меняется
+  // подтверждение организации не ставится автоматически
+  assert.strictEqual(L.setBookingStatus(s, 'confirmed').error, 'manual');
+  const c = L.setBookingStatus(s, 'confirmed', true);
+  assert.strictEqual(c.confirmedBy, 'user');
+  assert.deepStrictEqual(L.bookingSteps(c).map(x => x.on), [true, true, true, false]);
+  const d = L.setBookingStatus(c, 'done');
+  assert.deepStrictEqual(L.bookingSteps(d).map(x => x.on), [true, true, true, true]);
+  // проба пройдена без отметки подтверждения: шаг «подтверждена» не загорается сам
+  const d2 = L.setBookingStatus(s, 'done');
+  assert.deepStrictEqual(L.bookingSteps(d2).map(x => x.on), [true, true, false, true]);
+  // старая запись со статусом 'sent' считается отправленной
+  assert.deepStrictEqual(L.bookingSteps({ status: 'sent' }).map(x => x.on), [true, true, false, false]);
+  ['ru', 'kk'].forEach((lg) => ['stReady', 'stSent', 'stConfirmed', 'stDone', 'byUser', 'iSent', 'orgConfirmed', 'confirmHint', 'slotPrelim', 'matchLbl', 'matchNote', 'noReviews', 'platformReviews'].forEach((k) => assert.ok(I18[lg][k], lg + ':' + k)));
+});
+
+test('отзывы: подпись не противоречит результату пробы, процент назван «совпадением по интересам»', () => {
+  assert.match(I18.ru.noReviews, /через платформу/);
+  assert.match(I18.ru.matchLbl, /Совпадение по интересам/);
+  assert.match(I18.ru.matchNote, /не оценка способностей/);
+  assert.match(I18.ru.slotPrelim, /Предварительная дата/);
+  assert.match(I18.ru.regKrg, /Карагандинская область/);
+});

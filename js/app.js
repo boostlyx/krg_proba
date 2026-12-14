@@ -33,6 +33,11 @@
   }
   applyTheme();
   function save() { ['lang', 'picked', 'answers', 'bookings', 'myTrials'].forEach(function (k) { store.set(k, S[k]); }); }
+  function setStatus(i, to, byUser) {
+    var r = L.setBookingStatus(S.bookings[i], to, byUser);
+    if (r.error) return false;
+    S.bookings[i] = r; save(); return true;
+  }
   function bump(k) { var s = store.get('stats', {}); s[k] = (s[k] || 0) + 1; store.set('stats', s); }
 
   function t(k) { return I18N[S.lang][k] != null ? I18N[S.lang][k] : I18N.ru[k]; }
@@ -85,7 +90,8 @@
     mail: '<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/>',
     award: '<circle cx="12" cy="9" r="5.5"/><path d="M8.6 13.4 7.5 21l4.5-2.5 4.5 2.5-1.1-7.6"/>',
     repeat: '<path d="M17 2.5l3 3-3 3"/><path d="M4 11.5v-1a5 5 0 0 1 5-5h11"/><path d="M7 21.5l-3-3 3-3"/><path d="M20 12.5v1a5 5 0 0 1-5 5H4"/>',
-    compass: '<circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>'
+    compass: '<circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+    info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.4"/>'
   };
   // Иконки интересов (тот же линейный стиль, вместо эмодзи из data.js)
   var INT_ICON = {
@@ -152,14 +158,38 @@
   }
   function reviewsBlock(id) {
     var list = reviewsFor(id), sm = L.reviewSummary(list);
-    if (!sm.n) return '<h3>' + t('reviews') + '</h3><p class="muted small">' + t('noReviews') + '</p>';
+    if (!sm.n) return '<h3>' + t('platformReviews') + '</h3><p class="muted small">' + t('noReviews') + '</p>';
     var tagN = {}; D.reviewTags.forEach(function (x) { tagN[x.id] = x[S.lang]; });
-    return '<h3>' + t('reviews') + '</h3><div class="rsum"><b>' + sm.avg + '</b>' + stars(sm.avg) + '<span class="muted small">' + sm.n + ' ' + revWord(sm.n) + '</span></div>' +
+    return '<h3>' + t('platformReviews') + '</h3><div class="rsum"><b>' + sm.avg + '</b>' + stars(sm.avg) + '<span class="muted small">' + sm.n + ' ' + revWord(sm.n) + '</span></div>' +
       '<div class="why">' + Object.keys(sm.tags).map(function (k) { return '<span>' + esc(tagN[k] || k) + ' · ' + sm.tags[k] + '</span>'; }).join('') + '</div>' +
       list.slice(0, 5).map(function (r) {
         return '<div class="card rev"><div class="row"><b>' + esc(r.nick || t('anon')) + '</b>' + stars(r.stars) + '</div>' +
           (r.text ? '<p>' + esc(r.text) + '</p>' : '') + '<div class="muted tiny">' + (r.date ? fmtDate(r.date) : '') + (r.test ? ' · TEST' : '') + '</div></div>';
       }).join('') + (list.some(function (r) { return r.test; }) ? '<p class="muted tiny">' + t('revTestNote') + '</p>' : '');
+  }
+  // Статус заявки: 4 шага с цветными точками. «Подтверждена организацией» — только отметка пользователя.
+  function stepsRow(b) {
+    var lbl = { ready: 'stReady', sent: 'stSent', confirmed: 'stConfirmed', done: 'stDone' };
+    return '<ol class="ststeps" aria-label="' + t('stStepsT') + '">' + L.bookingSteps(b).map(function (x) {
+      return '<li class="s-' + x.id + (x.on ? ' on' : '') + (x.current ? ' cur' : '') + '"><i>' + (x.id === 'done' && x.on ? ico(ICON.check) : '') + '</i><span>' + t(lbl[x.id]) +
+        (x.id === 'confirmed' && x.on ? ' <small>(' + t('byUser') + ')</small>' : '') + '</span></li>';
+    }).join('') + '</ol>';
+  }
+  function doneLine(tr) {
+    var r = tr.done, y = r.date.split('-')[0];
+    return fill(t('doneLine'), { d: fmtDate(r.date) + ' ' + y, c: r.count, g: r.grade });
+  }
+  function doneMini(tr) {
+    if (!tr.done) return '';
+    return '<div class="done-mini"><b>' + ico(ICON.check) + esc(doneLine(tr)) + '</b><q>' + esc(n(tr.done, 'short')) + '</q></div>';
+  }
+  function doneBlock(tr) {
+    if (!tr.done) return '';
+    return '<div class="card done-res"><b>' + t('doneTitle') + '</b><p>' + esc(doneLine(tr)) + '</p><p class="muted tiny">' + t('doneSep') + '</p>' +
+      '<blockquote class="quote">' + esc(n(tr.done, 'quote')) + '</blockquote>' +
+      '<p class="muted tiny">' + t('doneNote') + (t('doneTr') ? ' ' + t('doneTr') : '') + '</p>' +
+      (tr.done.orgRu ? '<div class="lbl">' + t('doneOrg') + '</div><blockquote class="quote">' + esc(n(tr.done, 'org')) + '</blockquote>' +
+        '<p class="muted tiny">' + t('doneOrgNote') + (t('doneTr') ? ' ' + t('doneTr') : '') + '</p>' : '') + '</div>';
   }
   function trialCard(r) {
     var tr = r.trial || r, next = r.next;
@@ -167,7 +197,7 @@
       (next ? '<div class="date"><b>' + fmtDate(next).split(' ')[0] + '</b><span>' + fmtDate(next).split(' ')[1] + '</span></div>' : '') +
       '<div class="tbody"><div class="fmt f-' + tr.format + '">' + esc(D.formats[tr.format][S.lang]) + (tr.hours ? ' · ' + tr.hours + ' ' + t('hours') : '') + '</div>' +
       '<b class="org">' + esc(tr.org) + '</b>' +
-      '<div class="meta">' + esc(dName(tr.district)) + (tr.partner ? ' · ' + esc(t('partnerMeta')) : '') + (tr.test ? ' · TEST' : '') + '</div>' + badge(tr) + rateLine(tr.id) + '</div></a>';
+      '<div class="meta">' + esc(dName(tr.district)) + (tr.partner ? ' · ' + esc(t('partnerMeta')) : '') + (tr.test ? ' · TEST' : '') + '</div>' + badge(tr) + rateLine(tr.id) + doneMini(tr) + '</div></a>';
   }
 
   var views = {
@@ -186,8 +216,8 @@
         }).join('') + '</ol><p class="howend">' + t('howEnd') + '</p></details>' +
         '<div class="nums"><div><b>' + D.paths.length + '</b>' + t('nPaths') + '</div><div><b>4</b>' + t('nFormats') + '</div><div><b>0</b>' + t('nReg') + '</div></div>' +
         '<div class="fact"><div class="ftitle">' + t('factSal') + '</div>' +
-        '<div class="bar"><span>' + CITY.krg[S.lang] + '</span><i style="width:' + Math.round(R.krg / R.ast * 100) + '%"></i><b>' + money(R.krg) + ' ₸</b></div>' +
-        '<div class="bar"><span>' + CITY.ast[S.lang] + '</span><i class="a" style="width:100%"></i><b>' + money(R.ast) + ' ₸</b></div>' +
+        '<div class="bar reg"><span>' + t('regKrg') + '</span><i style="width:' + Math.round(R.krg / R.ast * 100) + '%"></i><b>' + money(R.krg) + ' ₸</b></div>' +
+        '<div class="bar reg"><span>' + t('regAst') + '</span><i class="a" style="width:100%"></i><b>' + money(R.ast) + ' ₸</b></div>' +
         '<div class="tiny muted">' + t('factSrc') + '</div></div>' +
         '<section class="mani"><p>' + t('manifesto') + '</p><a class="btn" href="#interests">' + t('startNow') + '</a></section>' +
         '<p class="center small"><a href="#parents">' + t('parentsMode') + '</a> · <a href="#org">' + t('orgTitle') + '</a> · <a href="#about">' + t('about') + '</a></p>';
@@ -216,11 +246,11 @@
       if (!S.picked.length) { location.hash = '#interests'; return ''; }
       var res = L.topPaths(D.paths, S.picked, answerObjs(), 3), top = res.top;
       var names = {}; D.interests.forEach(function (i) { names[i.id] = i[S.lang]; });
-      return header('interests') + stepHead('step2', 2) + '<p class="muted">' + t('pathsHint') + '</p>' +
+      return header('interests') + stepHead('step2', 2) + '<p class="muted">' + t('pathsHint') + '</p><p class="muted small mnote">' + t('matchNote') + '</p>' +
         (top.length ? top.map(function (r, idx) {
           var p = r.path;
-          return '<a class="card path" href="#path/' + p.id + '"><span class="ring" style="--p:' + r.pct + '"><b>' + r.pct + '%</b></span><div class="pbody">' + (idx === 0 ? '<span class="bestm">' + t('bestMatch') + '</span>' : '') +
-            '<b class="pname">' + esc(p[S.lang]) + '</b>' +
+          return '<a class="card path" href="#path/' + p.id + '"><span class="ring" style="--p:' + r.pct + '" title="' + t('matchLbl') + '"><b>' + r.pct + '%</b></span><div class="pbody">' + (idx === 0 ? '<span class="bestm">' + t('bestMatch') + '</span>' : '') +
+            '<b class="pname">' + esc(p[S.lang]) + '</b><div class="mlbl">' + t('matchLbl') + ' — ' + r.pct + '%</div>' +
             '<div class="sal"><b>' + (p.hh && p.hh.est ? '≈' : '') + money(p.krg[0]) + '</b> ' + t('perMonth') + ' <span class="muted">· ' + t('startSalary') + (p.hh && p.hh.est ? ' · ' + t('salApprox') : '') + '</span></div>' +
             '<div class="whyl">' + fill(t('whyFit'), { a: r.hits, b: S.picked.length }) + '</div>' +
             '<div class="why">' + r.why.map(function (w) { return '<span class="hit">' + ico(ICON.check) + esc(names[w]) + '</span>'; }).join('') + '</div>' +
@@ -281,11 +311,11 @@
         (tr.whenRu ? '<p><b>' + t('when') + '</b><br>' + esc(n(tr, 'when')) + '</p>' : '') +
         '<p><b>' + t('supervisor') + '</b><br>' + esc(n(tr, 'supervisor')) + '</p></div>' +
         '<div class="card safe"><b>' + t('safety') + '</b><ul><li>' + t('safe1') + '</li><li>' + t('safe2') + '</li><li>' + t('safe3') + '</li><li>' + t('safe4') + '</li></ul></div>' +
-        reviewsBlock(tr.id) +
+        doneBlock(tr) + reviewsBlock(tr.id) +
         stepHead('step3', 3) + '<p class="hint">' + t('step3Hint') + '</p>' +
         '<form id="bk"><div class="lbl">' + t('chooseDate') + '</div><div class="chips">' + slots.map(function (s) {
           return '<label class="chip"><input type="radio" name="slot" value="' + s + '">' + fmtDate(s) + '</label>';
-        }).join('') + '</div>' +
+        }).join('') + '</div>' + (slots[0] !== 'tbd' ? '<p class="prelim">' + ico(ICON.info) + t('slotPrelim') + '</p>' : '') +
         '<label class="lbl">' + t('grade') + '<select name="grade"><option value="">—</option>' + [7, 8, 9, 10, 11, 12].map(function (g) { return '<option' + (profile() && profile().grade === g ? ' selected' : '') + '>' + g + '</option>'; }).join('') + '</select></label>' +
         '<label class="lbl">' + t('nick') + '<input name="nick" maxlength="20" autocomplete="off" value="' + (profile() && profile().type !== 'org' ? esc(profile().nick) : '') + '"></label>' +
         '<label class="check"><input type="checkbox" name="consent"> ' + t('consent') + '</label>' +
@@ -304,11 +334,13 @@
       var top = topPaths();
       return header('my') + '<div class="ticket"><div class="tk-top">' + t('bookedTitle') + '</div><div class="code">' + b.code + '</div>' +
         '<div class="tk-bot"><b>' + esc(tr.org) + '</b><br>' + fmtDate(b.slot) + ' · ' + esc(o.f) + '</div></div>' +
+        (b.slot !== 'tbd' && !b.confirmedBy ? '<p class="prelim">' + ico(ICON.info) + t('slotPrelim') + '</p>' : '') +
+        stepsRow(b) +
         '<p>' + t('bookedHint') + '</p>' +
         '<div class="card send"><b>' + t('sendOrgTitle') + '</b><pre class="copy" id="reqTxt">' + esc(req) + '</pre>' +
         (lk.hasContact && tr.contactRole ? '<p class="to">' + t('sendTo') + ': <b>' + t('role_' + tr.contactRole) + '</b></p>' : '') +
-        '<div class="sendrow"><a class="btn tg" target="_blank" rel="noopener" data-stat="sentOrg"' + (lk.tgDirect ? ' data-precopy="reqTxt"' : '') + ' href="' + esc(lk.tg) + '">Telegram</a>' +
-        '<a class="btn wa" target="_blank" rel="noopener" data-stat="sentOrg" href="' + esc(lk.wa) + '">WhatsApp</a></div>' +
+        '<div class="sendrow"><a class="btn tg" target="_blank" rel="noopener" data-stat="sentOrg" data-sentcode="' + b.code + '"' + (lk.tgDirect ? ' data-precopy="reqTxt"' : '') + ' href="' + esc(lk.tg) + '">Telegram</a>' +
+        '<a class="btn wa" target="_blank" rel="noopener" data-stat="sentOrg" data-sentcode="' + b.code + '" href="' + esc(lk.wa) + '">WhatsApp</a></div>' +
         '<button class="btn ghost" type="button" data-copy="reqTxt" data-stat="copiedOrg">' + t('copyReq') + '</button>' +
         '<p class="muted tiny">' + t('reqPrivacy') + (lk.hasContact ? '' : ' ' + t('orgNoContact')) + (lk.tgDirect ? ' ' + t('tgPaste') : '') + '</p></div>' +
         (tr.test ? '<p class="muted tiny">' + t('orgTestNote') + '</p>' : '') +
@@ -321,16 +353,20 @@
     },
 
     my: function () {
-      var st = { sent: t('statusSent'), done: t('statusDone'), fail: t('statusFail') };
       return header('') + '<h2>' + t('myTrials') + '</h2>' + (S.bookings.length ? '<p class="hint">' + t('myHint') + '</p>' : '') + badgesRow() + (S.bookings.length ? S.bookings.map(function (b, i) {
-        var tr = trialById(b.trialId) || { org: '?' };
+        var tr = trialById(b.trialId) || { org: '?' }, st = b.status;
         var report = 'https://wa.me/?text=' + encodeURIComponent(fill(t('reportMsg'), { o: tr.org, c: b.code }));
+        var live = st === 'sent' || st === 'confirmed';
         return '<div class="card"><div class="row"><b>' + esc(tr.org) + '</b><a class="pill" href="#booked/' + b.code + '">' + b.code + '</a></div>' +
-          '<div class="muted small">' + fmtDate(b.slot) + ' · <span class="st-' + b.status + '">' + st[b.status] + '</span></div>' +
-          (b.status === 'sent' ? '<div class="lbl">' + t('afterTitle') + '</div><div class="row"><button class="btn sm" data-done="' + i + '">' + t('happened') + '</button><button class="btn sm ghost" data-fail="' + i + '">' + t('notHappened') + '</button></div>' : '') +
-          (b.status === 'done' && !b.rated ? '<a class="btn sm yellow" href="#review/' + b.code + '">★ ' + t('writeReview') + '</a>' : '') +
+          '<div class="muted small">' + fmtDate(b.slot) + (st === 'fail' ? ' · <span class="st-fail">' + t('statusFail') + '</span>' : '') + '</div>' +
+          (b.slot !== 'tbd' && !b.confirmedBy && st !== 'done' && st !== 'fail' ? '<p class="prelim">' + ico(ICON.info) + t('slotPrelim') + '</p>' : '') +
+          (st !== 'fail' ? stepsRow(b) : '') +
+          (st === 'ready' ? '<div class="row"><a class="btn sm" href="#booked/' + b.code + '">' + t('sendNow') + '</a><button class="btn sm ghost" data-sent="' + i + '">' + t('iSent') + '</button></div>' : '') +
+          (st === 'sent' ? '<div class="row"><button class="btn sm ghost" data-conf="' + i + '">' + ico(ICON.check) + t('orgConfirmed') + '</button></div><p class="muted tiny">' + t('confirmHint') + '</p>' : '') +
+          (live ? '<div class="lbl">' + t('afterTitle') + '</div><div class="row"><button class="btn sm" data-done="' + i + '">' + t('happened') + '</button><button class="btn sm ghost" data-fail="' + i + '">' + t('notHappened') + '</button></div>' : '') +
+          (st === 'done' && !b.rated ? '<a class="btn sm yellow" href="#review/' + b.code + '">★ ' + t('writeReview') + '</a>' : '') +
           (b.rated ? '<div class="ok small">★ ' + b.rated + '/5' + (b.again ? ' · ↻' : '') + '</div>' : '') +
-          (b.status === 'done' ? '<a class="btn sm" href="#next/' + b.code + '">' + t('nextTitle') + '</a>' : '') +
+          (st === 'done' ? '<a class="btn sm" href="#next/' + b.code + '">' + t('nextTitle') + '</a>' : '') +
           '<a class="report" target="_blank" rel="noopener" href="' + report + '">' + t('report') + '</a></div>';
       }).join('') : '<p class="muted">' + t('myEmpty') + '</p><a class="btn big" href="#interests">' + t('imStudent') + '</a>');
     },
@@ -460,8 +496,8 @@
     return header('') + '<div class="kicker">' + t('forParents') + '</div><h2>' + t('parTitle') + '</h2><p>' + t('parIntro') + '</p>' +
       '<div class="card safe"><b>' + t('parSafeTitle') + '</b><ul><li>' + t('safe1') + '</li><li>' + t('safe2') + '</li><li>' + t('safe3') + '</li><li>' + t('parConsent') + '</li><li>' + t('safe4') + '</li></ul></div>' +
       '<div class="fact"><div class="ftitle">' + t('factSal') + '</div>' +
-      '<div class="bar"><span>' + CITY.krg[S.lang] + '</span><i style="width:' + Math.round(R.krg / R.ast * 100) + '%"></i><b>' + money(R.krg) + ' ₸</b></div>' +
-      '<div class="bar"><span>' + CITY.ast[S.lang] + '</span><i class="a" style="width:100%"></i><b>' + money(R.ast) + ' ₸</b></div>' +
+      '<div class="bar reg"><span>' + t('regKrg') + '</span><i style="width:' + Math.round(R.krg / R.ast * 100) + '%"></i><b>' + money(R.krg) + ' ₸</b></div>' +
+      '<div class="bar reg"><span>' + t('regAst') + '</span><i class="a" style="width:100%"></i><b>' + money(R.ast) + ' ₸</b></div>' +
       '<div class="tiny muted">' + t('factSrc') + '</div></div>' +
       (top.length ? '<h3>' + t('parChild') + '</h3>' + top.map(function (r) {
         var c = L.compareCities(r.path, D.regional, { liveWithParents: true });
@@ -641,7 +677,7 @@
 
   // Обработка кликов (один обработчик на всё приложение)
   app.addEventListener('click', function (e) {
-    var el = e.target.closest('[data-show],#theme,[data-acc],#logout,#delProf,#delYes,[data-dist],[data-os],[data-share],#copyBtn,#clearTeam,[data-lang],[data-pick],[data-q],[data-lvl],[data-done],[data-fail],[data-rate],[data-stat],[data-copy],#go,#reset,[data-pdel]');
+    var el = e.target.closest('[data-show],#theme,[data-acc],#logout,#delProf,#delYes,[data-dist],[data-os],[data-share],#copyBtn,#clearTeam,[data-lang],[data-pick],[data-q],[data-lvl],[data-done],[data-fail],[data-sent],[data-conf],[data-rate],[data-stat],[data-copy],#go,#reset,[data-pdel]');
     if (!el) return;
     var d = el.dataset;
     if (el.id === 'theme') { rawSet('theme', theme() === 'dark' ? 'light' : 'dark'); var de = document.documentElement; if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { de.classList.add('tsw'); clearTimeout(S.tswT); S.tswT = setTimeout(function () { de.classList.remove('tsw'); }, 1600); } applyTheme(); var y = window.scrollY; render(); window.scrollTo(0, y); return; }
@@ -662,6 +698,7 @@
       loadUser(); render(); return;
     }
     if (d.share != null && navigator.share) { e.preventDefault(); navigator.share({ text: d.share }).catch(function () {}); if (d.stat) bump(d.stat); return; }
+    if (d.sentcode) { S.bookings.forEach(function (x, j) { if (x.code === d.sentcode && x.status === 'ready') setStatus(j, 'sent'); }); }
     if (d.precopy) { try { navigator.clipboard.writeText(document.getElementById(d.precopy).textContent).catch(function () {}); } catch (er) {} }
     if (d.copy) { copyText(document.getElementById(d.copy).textContent, el); if (d.stat) bump(d.stat); return; }
     if (el.id === 'copyBtn') { try { navigator.clipboard.writeText(document.getElementById('copyTxt').textContent); el.textContent = '✓'; } catch (er) {} return; }
@@ -673,8 +710,10 @@
       save(); var y2 = window.scrollY; render(); window.scrollTo(0, y2);
     } else if (d.q != null) { S.answers[+d.q] = S.answers[+d.q] === +d.o ? null : +d.o; save(); var y = window.scrollY; render(); window.scrollTo(0, y); }
     else if (d.lvl != null) { S.cmp.level = +d.lvl; render(); }
-    else if (d.done != null) { S.bookings[+d.done].status = 'done'; bump('done'); save(); render(); }
-    else if (d.fail != null) { S.bookings[+d.fail].status = 'fail'; save(); render(); }
+    else if (d.done != null) { if (setStatus(+d.done, 'done')) bump('done'); render(); }
+    else if (d.fail != null) { setStatus(+d.fail, 'fail'); render(); }
+    else if (d.sent != null) { setStatus(+d.sent, 'sent'); render(); }
+    else if (d.conf != null) { setStatus(+d.conf, 'confirmed', true); render(); }
     else if (d.rate) { var p = d.rate.split(':'); S.bookings[+p[0]].rated = +p[1]; save(); render(); }
     else if (d.stat) { bump(d.stat); }
     else if (el.id === 'go') {
