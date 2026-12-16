@@ -253,7 +253,7 @@
           return '<a class="card path" href="#path/' + p.id + '"><span class="ring" style="--p:' + r.pct + '" title="' + t('matchLbl') + '"><b>' + r.pct + '%</b></span><div class="pbody">' + (idx === 0 ? '<span class="bestm">' + t('bestMatch') + '</span>' : '') +
             '<b class="pname">' + esc(p[S.lang]) + '</b><div class="mlbl">' + t('matchLbl') + ' — ' + r.pct + '%</div>' +
             '<div class="sal"><b>' + (p.hh && p.hh.est ? '≈' : '') + money(p.krg[0]) + '</b> ' + t('perMonth') + ' <span class="muted">· ' + t('startSalary') + (p.hh && p.hh.est ? ' · ' + t('salApprox') : '') + '</span></div>' +
-            '<div class="whyl">' + fill(t('whyFit'), { a: r.hits, b: S.picked.length }) + '</div>' +
+            '<div class="whyl">' + (r.extra ? t('whyAlso') : fill(t('whyFit'), { a: r.hits, b: S.picked.length })) + '</div>' +
             '<div class="why">' + r.why.map(function (w) { return '<span class="hit">' + ico(ICON.check) + esc(names[w]) + '</span>'; }).join('') + '</div>' +
             '</div><span class="go">›</span></a>';
         }).join('') : '<p>' + t('nothing') + '</p>') +

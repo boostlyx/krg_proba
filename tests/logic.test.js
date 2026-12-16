@@ -345,3 +345,26 @@ test('отзывы: подпись не противоречит результ�
   assert.match(I18.ru.slotPrelim, /Предварительная дата/);
   assert.match(I18.ru.regKrg, /Карагандинская область/);
 });
+
+test('один интерес: всегда 3 профессии, смежные (also) ниже основных', () => {
+  for (const it of D.interests) {
+    const r = L.topPaths(D.paths, [it.id], [], 3).top;
+    assert.strictEqual(r.length, 3, it.id);
+    const main = r.filter(x => !x.extra), extra = r.filter(x => x.extra);
+    assert.ok(main.length >= 1, it.id);
+    extra.forEach(e => main.forEach(m => assert.ok(e.pct < m.pct, it.id)));
+  }
+  const sport = L.topPaths(D.paths, ['sport'], [], 3).top;
+  assert.strictEqual(sport[0].path.id, 'coach');
+  assert.ok(sport.every(x => x.why.includes('sport')));
+});
+
+test('смежные профессии не вытесняют основные', () => {
+  const r = L.topPaths(D.paths, ['people'], [], 3).top;
+  assert.ok(r.every(x => !x.extra));
+  assert.strictEqual(r[0].path.id, 'teacher');
+});
+
+test('все пробы в каталоге не длиннее 4 часов', () => {
+  D.trials.forEach(t => assert.ok(!t.hours || t.hours <= 4, t.id + ': ' + t.hours));
+});

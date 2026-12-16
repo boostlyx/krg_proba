@@ -56,6 +56,21 @@
       if (!next) break;
       take(next);
     }
+    // Если по основным интересам меньше n профессий (например, выбран один «Спорт»),
+    // добираем профессии, где этот интерес смежный (поле also). Процент у них ниже,
+    // чем у любой основной: это честно «тоже связано», а не лучшее совпадение.
+    if (top.length < n) {
+      var floor = top.reduce(function (m, r) { return Math.min(m, r.pct); }, 100);
+      paths.filter(function (p) {
+        return top.every(function (r) { return r.path !== p; }) &&
+          (p.also || []).some(function (t) { return picked.indexOf(t) !== -1; });
+      }).map(function (p) {
+        var why = picked.filter(function (t) { return p.also.indexOf(t) !== -1; });
+        var pct = Math.max(5, Math.min(floor - 1, Math.round(60 * why.length / picked.length)));
+        return { path: p, why: why, hits: 0, ans: 0, first: picked.indexOf(why[0]), score: 0, pct: pct, extra: true };
+      }).sort(function (a, b) { return b.why.length - a.why.length || a.first - b.first || a.path.id.localeCompare(b.path.id); })
+        .slice(0, n - top.length).forEach(function (r) { top.push(r); });
+    }
     // на экране — по убыванию процента (лучшее совпадение остаётся первым)
     top.sort(function (a, b) { return b.pct - a.pct || all.indexOf(a) - all.indexOf(b); });
     var more = all.filter(function (r) { return top.indexOf(r) === -1; });
