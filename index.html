@@ -504,6 +504,34 @@ h1,h2{letter-spacing:-.02em}
 .ststeps .s-done .ico{width:11px;height:11px;stroke-width:3}
 .done-res{border-left:3px solid var(--ok)}
 .btn .ico{display:inline-block;vertical-align:-4px;margin-right:6px;width:16px;height:16px}
+/* ===== Ноутбук и ПК (от 900 px): меню слева, контент на всю ширину, карточки сеткой.
+   На телефоне (до 900 px) ничего не меняется. ===== */
+@media (min-width:900px){
+  .tabs{top:0;bottom:0;left:0;right:auto;width:210px;flex-direction:column;justify-content:flex-start;gap:4px;padding:84px 12px 24px;box-shadow:1px 0 0 var(--line)}
+  .tabs a{flex:none;max-width:none;flex-direction:row;justify-content:flex-start;gap:12px;padding:10px 14px;font-size:15px;min-height:46px}
+  .tabs a span{font-size:0;line-height:0}
+  main{max-width:1180px;margin:0 auto 0 calc(210px + max(0px, (100vw - 210px - 1180px) / 2));padding:0 40px 56px;
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:20px;align-content:start}
+  main>*{grid-column:1/-1}
+  main>a.card{grid-column:auto;margin:10px 0}
+  .sticky{bottom:0}
+  .top{padding:20px 0 14px}
+  /* Главная: текст слева, иллюстрация справа */
+  .hero{margin:0;border-radius:var(--r);padding:36px 44px 36px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);column-gap:48px;align-items:start}
+  .hero>*{grid-column:1}
+  .hero .art{grid-column:2;grid-row:1/span 9;align-self:center;width:100%;max-height:360px;margin:0}
+  .hero h1{font-size:54px}
+  .hero p{font-size:18px}
+  .nums,.fact,.mani{max-width:none}
+  /* Интересы: больше плиток в ряд */
+  .tiles{grid-template-columns:repeat(6,minmax(0,1fr))}
+  h2{font-size:34px}
+}
+@media (min-width:900px) and (max-width:1199px){
+  main{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 28px 56px}
+  .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .hero h1{font-size:44px}
+}
 </style>
 </head>
 <body>
