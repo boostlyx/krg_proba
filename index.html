@@ -651,6 +651,8 @@ h1,h2{letter-spacing:-.02em}
     // Профессии. tags = интересы из списка выше, к которым профессия ПРЯМО относится
     // (именно по ним идёт подбор; первым стоит главный). krg/ast: [старт, через 3–5 лет], тенге/мес до вычетов.
     // Старт = нижний квартиль (25%) зарплат в вакансиях, через 3–5 лет = верхний квартиль (75%).
+    // tags — основные интересы профессии. also — смежные интересы: такие профессии показываются
+    // только если по основным интересам набралось меньше 3 (например, «Спорт» → тренер + учитель физкультуры).
     paths: [
       { id: 'dev', tags: ['it'], study: 'uni', ru: 'Программист', kk: 'Бағдарламашы',
         krg: [290000, 640000], ast: [390000, 860000], hh: { krg: 3, ast: 18, est: 'ratio' },
@@ -658,34 +660,34 @@ h1,h2{letter-spacing:-.02em}
       { id: 'design', tags: ['creative', 'it', 'media'], study: 'college', ru: 'Дизайнер (графика, интерфейсы)', kk: 'Дизайнер (графика, интерфейс)',
         krg: [240000, 390000], ast: [320000, 530000], hh: { krg: 3, ast: 21, est: 'ratio' },
         whereRu: 'Колледжи дизайна, курсы, портфолио', whereKk: 'Дизайн колледждері, курстар, портфолио' },
-      { id: 'mining', tags: ['tech', 'build'], study: 'uni', ru: 'Горный инженер', kk: 'Тау-кен инженері',
+      { id: 'mining', tags: ['tech', 'build'], also: ['science'], study: 'uni', ru: 'Горный инженер', kk: 'Тау-кен инженері',
         krg: [490000, 760000], ast: [880000, 1890000], hh: { krg: 7, ast: 7 },
         whereRu: 'КарТУ (горный факультет)', whereKk: 'ҚарТУ (тау-кен факультеті)' },
       { id: 'electric', tags: ['tech', 'hands'], study: 'college', ru: 'Электрик / электромонтёр', kk: 'Электрик / электромонтёр',
         krg: [310000, 500000], ast: [390000, 500000], hh: { krg: 10, ast: 14 },
         whereRu: 'Политехнический и горно-технический колледжи', whereKk: 'Политехникалық және тау-кен техникалық колледждер' },
-      { id: 'doctor', tags: ['bio', 'people'], study: 'uni', ru: 'Врач', kk: 'Дәрігер',
+      { id: 'doctor', tags: ['bio', 'people'], also: ['sport'], study: 'uni', ru: 'Врач', kk: 'Дәрігер',
         krg: [270000, 760000], ast: [400000, 820000], hh: { krg: 10, ast: 77 },
         whereRu: 'Медицинский университет Караганды', whereKk: 'Қарағанды медицина университеті' },
       { id: 'nurse', tags: ['bio', 'people'], study: 'college', ru: 'Медсестра / медбрат', kk: 'Мейірбике',
         krg: [190000, 330000], ast: [250000, 440000], hh: { krg: 3, ast: 35, est: 'ratio' },
         whereRu: 'Медицинский колледж', whereKk: 'Медициналық колледж' },
-      { id: 'teacher', tags: ['people'], study: 'uni', ru: 'Учитель', kk: 'Мұғалім',
+      { id: 'teacher', tags: ['people'], also: ['sport', 'music'], study: 'uni', ru: 'Учитель', kk: 'Мұғалім',
         krg: [170000, 390000], ast: [280000, 450000], hh: { krg: 12, ast: 84 },
         whereRu: 'Карагандинский университет им. Букетова', whereKk: 'Е. Бөкетов атындағы Қарағанды университеті' },
       { id: 'smm', tags: ['business', 'media', 'it', 'creative'], study: 'any', ru: 'SMM и маркетинг', kk: 'SMM және маркетинг',
         krg: [360000, 510000], ast: [320000, 510000], hh: { krg: 8, ast: 89 },
         whereRu: 'Курсы, вуз (маркетинг), практика в местном бизнесе', whereKk: 'Курстар, ЖОО (маркетинг), жергілікті бизнесте тәжірибе' },
-      { id: 'account', tags: ['business'], study: 'college', ru: 'Бухгалтер', kk: 'Бухгалтер',
+      { id: 'account', tags: ['business'], also: ['law'], study: 'college', ru: 'Бухгалтер', kk: 'Бухгалтер',
         krg: [350000, 580000], ast: [450000, 630000], hh: { krg: 59, ast: 100 },
         whereRu: 'Экономический колледж, Карагандинский университет Казпотребсоюза', whereKk: 'Экономикалық колледж, Қазтұтынуодағы Қарағанды университеті' },
-      { id: 'mechanic', tags: ['hands', 'tech'], study: 'college', ru: 'Автомеханик', kk: 'Автомеханик',
+      { id: 'mechanic', tags: ['hands', 'tech'], also: ['transport'], study: 'college', ru: 'Автомеханик', kk: 'Автомеханик',
         krg: [370000, 620000], ast: [590000, 880000], hh: { krg: 5, ast: 10 },
         whereRu: 'Автотранспортный колледж', whereKk: 'Автокөлік колледжі' },
-      { id: 'cook', tags: ['food', 'hands'], study: 'college', ru: 'Повар', kk: 'Аспаз',
+      { id: 'cook', tags: ['food', 'hands'], also: ['tourism'], study: 'college', ru: 'Повар', kk: 'Аспаз',
         krg: [230000, 420000], ast: [230000, 500000], hh: { krg: 10, ast: 82 },
         whereRu: 'Колледж питания и сервиса', whereKk: 'Тамақтану және сервис колледжі' },
-      { id: 'eco', tags: ['eco', 'bio', 'science'], study: 'uni', ru: 'Эколог / лаборант', kk: 'Эколог / зертханашы',
+      { id: 'eco', tags: ['eco', 'bio', 'science'], also: ['agro'], study: 'uni', ru: 'Эколог / лаборант', kk: 'Эколог / зертханашы',
         krg: [150000, 300000], ast: [200000, 400000], hh: { krg: 3, ast: 5, est: 'ratio' },
         whereRu: 'КарТУ, Карагандинский университет им. Букетова', whereKk: 'ҚарТУ, Е. Бөкетов атындағы университет' },
       { id: 'coach', tags: ['sport', 'people'], study: 'college', ru: 'Тренер / фитнес-инструктор', kk: 'Жаттықтырушы / фитнес-нұсқаушы',
@@ -712,13 +714,13 @@ h1,h2{letter-spacing:-.02em}
       { id: 'rail', tags: ['transport', 'tech'], study: 'college', ru: 'Машинист / работник железной дороги', kk: 'Машинист / темір жол қызметкері',
         krg: [250000, 500000], ast: [280000, 550000], hh: { krg: 2, ast: 0, est: 'team' },
         whereRu: 'Колледж транспорта и коммуникаций', whereKk: 'Көлік және коммуникация колледжі' },
-      { id: 'logist', tags: ['transport', 'business'], study: 'college', ru: 'Логист', kk: 'Логист',
+      { id: 'logist', tags: ['transport', 'business'], also: ['law', 'tourism'], study: 'college', ru: 'Логист', kk: 'Логист',
         krg: [360000, 580000], ast: [400000, 570000], hh: { krg: 9, ast: 15 },
         whereRu: 'Экономические колледжи, КарУ Казпотребсоюза', whereKk: 'Экономикалық колледждер, Қазтұтынуодағы ҚарУ' },
-      { id: 'journalist', tags: ['media', 'creative'], study: 'uni', ru: 'Журналист / видеомейкер', kk: 'Журналист / бейнемейкер',
+      { id: 'journalist', tags: ['media', 'creative'], also: ['music'], study: 'uni', ru: 'Журналист / видеомейкер', kk: 'Журналист / бейнемейкер',
         krg: [270000, 420000], ast: [370000, 570000], hh: { krg: 1, ast: 9, est: 'ratio' },
         whereRu: 'Журфак КарУ им. Букетова, практика в местных СМИ', whereKk: 'Бөкетов атындағы ҚарУ журфагы, жергілікті БАҚ-та тәжірибе' },
-      { id: 'chemist', tags: ['science', 'tech', 'eco'], study: 'uni', ru: 'Химик-технолог', kk: 'Химик-технолог',
+      { id: 'chemist', tags: ['science', 'tech', 'eco'], also: ['food'], study: 'uni', ru: 'Химик-технолог', kk: 'Химик-технолог',
         krg: [380000, 600000], ast: [620000, 870000], hh: { krg: 5, ast: 14 },
         whereRu: 'Химфак КарУ им. Букетова, КарТУ', whereKk: 'Бөкетов атындағы ҚарУ химия факультеті, ҚарТУ' },
       { id: 'guide', tags: ['tourism', 'people'], study: 'college', ru: 'Гид / менеджер по туризму', kk: 'Гид / туризм менеджері',
@@ -808,7 +810,7 @@ h1,h2{letter-spacing:-.02em}
         district: 'yv', place: 'школа', verified: true, supervisorRu: 'завуч', supervisorKk: 'оқу ісінің меңгерушісі',
         doRu: 'Поможешь провести урок-игру для младших классов вместе с учителем.', doKk: 'Мұғаліммен бірге кіші сыныптарға ойын-сабақ өткізуге көмектесесің.',
         slots: ['2026-12-23', '2027-01-06'] },
-      { id: 't5', test: true, org: 'Кофейня «Тест-Бариста»', paths: ['smm', 'cook', 'account'], format: 'task', hours: 5, group: 2, ageMin: 14,
+      { id: 't5', test: true, org: 'Кофейня «Тест-Бариста»', paths: ['smm', 'cook', 'account'], format: 'task', hours: 4, group: 2, ageMin: 14,
         district: 'center', place: 'кофейня (публичное место)', verified: false, supervisorRu: 'владелец', supervisorKk: 'иесі',
         doRu: 'Учебная задача: придумать 3 поста для Instagram кофейни и посчитать себестоимость напитка.', doKk: 'Оқу тапсырмасы: кофеханаға 3 пост ойлап, сусынның өзіндік құнын есептеу.',
         slots: ['2026-12-21', '2026-12-28'] },
@@ -816,7 +818,7 @@ h1,h2{letter-spacing:-.02em}
         district: 'maik', place: 'автосервис', verified: true, supervisorRu: 'мастер-приёмщик', supervisorKk: 'қабылдаушы шебер',
         doRu: 'Покажут диагностику машины на компьютере, расскажут, как прийти учеником.', doKk: 'Көлікті компьютермен диагностикалауды көрсетеді.',
         slots: ['2026-12-20', '2026-12-27'] },
-      { id: 't7', test: true, org: 'Эко-лаборатория «Тест-Эко»', paths: ['eco'], format: 'task', hours: 6, group: 4, ageMin: 14,
+      { id: 't7', test: true, org: 'Эко-лаборатория «Тест-Эко»', paths: ['eco'], format: 'task', hours: 4, group: 4, ageMin: 14,
         district: 'bok', place: 'лаборатория университета', verified: true, supervisorRu: 'лаборант', supervisorKk: 'зертханашы',
         doRu: 'Возьмёте пробу воды и снега и проверите её в лаборатории.', doKk: 'Су мен қар сынамасын алып, зертханада тексересіңдер.',
         slots: ['2026-12-22', '2027-01-04'] },
@@ -824,9 +826,9 @@ h1,h2{letter-spacing:-.02em}
         district: 'yv', place: 'офис / онлайн-звонок', verified: true, supervisorRu: 'главный бухгалтер', supervisorKk: 'бас бухгалтер',
         doRu: 'Разговор с бухгалтером: сколько получают, где учиться, как выглядит рабочий день.', doKk: 'Бухгалтермен әңгіме: қанша алады, қайда оқу керек.',
         slots: ['2026-12-19', '2026-12-26'] },
-      { id: 't9', test: true, org: 'Дизайн-бюро «Тест-Арт»', paths: ['design', 'smm'], format: 'task', hours: 8, group: 3, ageMin: 14,
+      { id: 't9', test: true, org: 'Дизайн-бюро «Тест-Арт»', paths: ['design', 'smm'], format: 'task', hours: 4, group: 3, ageMin: 14,
         district: 'center', place: 'студия', verified: true, supervisorRu: 'арт-директор', supervisorKk: 'арт-директор',
-        doRu: 'За 2 встречи по 4 часа сделаешь логотип для настоящего местного магазина.', doKk: 'Әрқайсысы 4 сағаттық 2 кездесуде жергілікті дүкенге логотип жасайсың.',
+        doRu: 'За 4 часа сделаешь эскиз логотипа для настоящего местного магазина.', doKk: '4 сағатта жергілікті дүкенге логотип эскизін жасайсың.',
         slots: ['2026-12-21', '2027-01-05'] },
       { id: 't10', test: true, org: 'Электросети «Тест-Энерго»', paths: ['electric', 'mining'], format: 'mentor', hours: 2, group: 6, ageMin: 14,
         district: 'bok', place: 'учебный класс', verified: true, supervisorRu: 'мастер участка', supervisorKk: 'учаске шебері',
@@ -856,7 +858,7 @@ h1,h2{letter-spacing:-.02em}
         district: 'bok', place: 'учебный класс депо', verified: true, supervisorRu: 'машинист-инструктор', supervisorKk: 'нұсқаушы-машинист',
         doRu: 'Посидишь в тренажёре кабины машиниста и узнаешь, как работает станция.', doKk: 'Машинист кабинасының тренажерында отырып, станцияның жұмысын білесің.',
         slots: ['2026-12-20', '2027-01-04'] },
-      { id: 't17', test: true, org: 'Городской медиацентр «Тест-Медиа»', paths: ['journalist', 'smm'], format: 'task', hours: 6, group: 4, ageMin: 14,
+      { id: 't17', test: true, org: 'Городской медиацентр «Тест-Медиа»', paths: ['journalist', 'smm'], format: 'task', hours: 4, group: 4, ageMin: 14,
         district: 'center', place: 'редакция', verified: true, supervisorRu: 'редактор', supervisorKk: 'редактор',
         doRu: 'Снимешь короткий сюжет о своём районе с оператором и редактором.', doKk: 'Оператор мен редактормен бірге ауданың туралы қысқа сюжет түсіресің.',
         slots: ['2026-12-23', '2027-01-06'] },
@@ -1071,8 +1073,9 @@ var I18N = {
     step3Hint: 'Выбери дату, свой класс и отметь, что родитель согласен. Имя и телефон не нужны.',
     myHint: 'Здесь твои записи. После пробы нажми «Сходил(а)» — и сможешь оставить отзыв.',
     whyFit: 'Совпало {a} из {b} твоих интересов:',
+    whyAlso: 'Смежная профессия: связана с интересом',
     morePaths: 'Ещё подходят: {n}',
-    pathsHow: 'Как считаем: главное — твои интересы. Профессия попадает в список, только если совпал хотя бы один. Ответы на вопросы уточняют порядок.',
+    pathsHow: 'Как считаем: главное — твои интересы. Профессия попадает в список, только если совпал хотя бы один. Если таких меньше трёх, добавляем смежные профессии с меньшим процентом. Ответы на вопросы уточняют порядок.',
     pathsHint: 'Нажми на профессию: увидишь зарплату, где учиться, сравнение с Астаной и пробы, куда можно записаться.',
     whyFits: 'Подходит, потому что ты выбрал:',
     startSalary: 'Старт в Караганде',
@@ -1351,8 +1354,9 @@ var I18N = {
     step3Hint: 'Күнді, сыныбыңды таңда және ата-анаң келісетінін белгіле. Аты-жөнің мен телефоның керек емес.',
     myHint: 'Мұнда сенің жазылуларың. Сынақтан кейін «Барып келдім» батырмасын бас — сонда пікір қалдыра аласың.',
     whyFit: 'Қызығушылықтарыңның {b}-нің {a}-і сәйкес келді:',
+    whyAlso: 'Сабақтас мамандық: мына қызығушылықпен байланысты',
     morePaths: 'Тағы сай келетіндер: {n}',
-    pathsHow: 'Қалай есептейміз: ең бастысы — сенің қызығушылықтарың. Мамандық тізімге кем дегенде біреуі сәйкес келсе ғана түседі. Сұрақтарға жауаптар ретін нақтылайды.',
+    pathsHow: 'Қалай есептейміз: ең бастысы — сенің қызығушылықтарың. Мамандық тізімге кем дегенде біреуі сәйкес келсе ғана түседі. Ондай мамандық үшеуден аз болса, пайызы төменірек сабақтас мамандықтарды қосамыз. Сұрақтарға жауаптар ретін нақтылайды.',
     pathsHint: 'Мамандықты бас: жалақыны, қайда оқуды, Астанамен салыстыруды және жазылуға болатын сынақтарды көресің.',
     whyFits: 'Сәйкес келеді, себебі сен таңдадың:',
     startSalary: 'Қарағандыда бастапқы',
@@ -1526,6 +1530,21 @@ var I18N = {
       })[0] || all.filter(function (r) { return top.indexOf(r) === -1; })[0];
       if (!next) break;
       take(next);
+    }
+    // Если по основным интересам меньше n профессий (например, выбран один «Спорт»),
+    // добираем профессии, где этот интерес смежный (поле also). Процент у них ниже,
+    // чем у любой основной: это честно «тоже связано», а не лучшее совпадение.
+    if (top.length < n) {
+      var floor = top.reduce(function (m, r) { return Math.min(m, r.pct); }, 100);
+      paths.filter(function (p) {
+        return top.every(function (r) { return r.path !== p; }) &&
+          (p.also || []).some(function (t) { return picked.indexOf(t) !== -1; });
+      }).map(function (p) {
+        var why = picked.filter(function (t) { return p.also.indexOf(t) !== -1; });
+        var pct = Math.max(5, Math.min(floor - 1, Math.round(60 * why.length / picked.length)));
+        return { path: p, why: why, hits: 0, ans: 0, first: picked.indexOf(why[0]), score: 0, pct: pct, extra: true };
+      }).sort(function (a, b) { return b.why.length - a.why.length || a.first - b.first || a.path.id.localeCompare(b.path.id); })
+        .slice(0, n - top.length).forEach(function (r) { top.push(r); });
     }
     // на экране — по убыванию процента (лучшее совпадение остаётся первым)
     top.sort(function (a, b) { return b.pct - a.pct || all.indexOf(a) - all.indexOf(b); });
@@ -2088,7 +2107,7 @@ var I18N = {
           return '<a class="card path" href="#path/' + p.id + '"><span class="ring" style="--p:' + r.pct + '" title="' + t('matchLbl') + '"><b>' + r.pct + '%</b></span><div class="pbody">' + (idx === 0 ? '<span class="bestm">' + t('bestMatch') + '</span>' : '') +
             '<b class="pname">' + esc(p[S.lang]) + '</b><div class="mlbl">' + t('matchLbl') + ' — ' + r.pct + '%</div>' +
             '<div class="sal"><b>' + (p.hh && p.hh.est ? '≈' : '') + money(p.krg[0]) + '</b> ' + t('perMonth') + ' <span class="muted">· ' + t('startSalary') + (p.hh && p.hh.est ? ' · ' + t('salApprox') : '') + '</span></div>' +
-            '<div class="whyl">' + fill(t('whyFit'), { a: r.hits, b: S.picked.length }) + '</div>' +
+            '<div class="whyl">' + (r.extra ? t('whyAlso') : fill(t('whyFit'), { a: r.hits, b: S.picked.length })) + '</div>' +
             '<div class="why">' + r.why.map(function (w) { return '<span class="hit">' + ico(ICON.check) + esc(names[w]) + '</span>'; }).join('') + '</div>' +
             '</div><span class="go">›</span></a>';
         }).join('') : '<p>' + t('nothing') + '</p>') +
