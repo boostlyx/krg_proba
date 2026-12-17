@@ -210,11 +210,11 @@
           '<ol class="quick">' + [1, 2, 3].map(function (i) { return '<li><b>' + i + '</b>' + t('q' + i) + '</li>'; }).join('') + '</ol>' +
         '<a class="btn big yellow go" href="#interests">' + t('startBtn') + '</a>' +
         '<p class="note">' + t('noReg') + '</p>' +
-        '<a class="emp" href="#pilot">' + t('imEmployer') + '</a></section>' +
-        (b ? '<a class="btn ghost" href="#my">' + t('myTrials') + ' · ' + b + '</a>' : '') +
+        '<a class="emp" href="#pilot">' + t('imEmployer') + '</a>' +
         '<details class="more howbox"><summary>' + t('howMore') + '</summary><p class="what">' + t('whatIs') + '</p><ol class="how">' + [1, 2, 3].map(function (i) {
           return '<li><b>' + i + '</b><span><strong>' + t('how' + i) + '</strong><small>' + t('how' + i + 's') + '</small></span></li>';
-        }).join('') + '</ol><p class="howend">' + t('howEnd') + '</p></details>' +
+        }).join('') + '</ol><p class="howend">' + t('howEnd') + '</p></details></section>' +
+        (b ? '<a class="btn ghost" href="#my">' + t('myTrials') + ' · ' + b + '</a>' : '') +
         '<div class="nums"><div><b>' + D.paths.length + '</b>' + t('nPaths') + '</div><div><b>4</b>' + t('nFormats') + '</div><div><b>0</b>' + t('nReg') + '</div></div>' +
         '<div class="fact"><div class="ftitle">' + t('factSal') + '</div>' +
         '<div class="bar reg"><span>' + t('regKrg') + '</span><i style="width:' + Math.round(R.krg / R.ast * 100) + '%"></i><b>' + money(R.krg) + ' ₸</b></div>' +
@@ -283,6 +283,7 @@
         (hh.est ? '. ' + t('salApprox').charAt(0).toUpperCase() + t('salApprox').slice(1) + ': ' + t(hh.est === 'ratio' ? 'salApproxRatio' : 'salApproxTeam') : '') + '.';
       return header('paths') + '<div class="kicker">' + t('startSalary') + ': ' + (hh.est ? '≈' : '') + money(p.krg[0]) + ' ' + t('perMonth') + (hh.est ? ' · ' + t('salApprox') : '') + '</div><h2>' + esc(p[S.lang]) + '</h2>' +
         '<div class="card soft"><div class="muted small">' + t('study') + '</div>' + esc(n(p, 'where')) + '</div>' +
+        '<h3>' + t('trialsFor') + '</h3>' + (trials.length ? trials.map(trialCard).join('') : '<p class="muted">—</p>') +
         '<h3>' + t('compareTitle') + '</h3>' +
         '<div class="seg"><button data-lvl="0" class="' + (S.cmp.level ? '' : 'on') + '">' + t('start') + '</button><button data-lvl="1" class="' + (S.cmp.level ? 'on' : '') + '">' + t('after') + '</button></div>' +
         '<label class="check"><input type="checkbox" id="lwp" ' + (S.cmp.liveWithParents ? 'checked' : '') + '> ' + t('liveParents') + '</label>' +
@@ -290,8 +291,7 @@
         '<p class="verdict">' + verdict + '</p>' +
         '<a class="btn" href="#card/' + p.id + '">' + t('makeCard') + '</a>' +
         '<table class="cmp"><tr><th></th><th>' + CITY.krg[S.lang] + '</th><th>' + CITY.ast[S.lang] + '</th></tr>' + rows + '</table>' +
-        '<p class="muted small">' + t('leaveOk') + '</p><p class="muted tiny">' + esc(salNote) + '</p><p class="muted tiny">' + t('calcNote') + '</p>' +
-        '<h3>' + t('trialsFor') + '</h3>' + (trials.length ? trials.map(trialCard).join('') : '<p class="muted">—</p>');
+        '<p class="muted small">' + t('leaveOk') + '</p><p class="muted tiny">' + esc(salNote) + '</p><p class="muted tiny">' + t('calcNote') + '</p>';
     },
 
     trials: function () {
@@ -347,10 +347,10 @@
         (tr.test ? '<p class="muted tiny">' + t('orgTestNote') + '</p>' : '') +
         (tr.partner ? '<p class="muted tiny">' + t(lk.hasContact ? 'partnerNoteDirect' : 'partnerNote') + '</p>' : '') +
         '<a class="btn ghost" target="_blank" rel="noopener" data-stat="sentParent" href="' + wp + '">' + t('sendParent') + '</a>' +
+        '<a class="btn ghost" href="#my">' + t('myTrials') + '</a>' +
         (top.length ? '<div class="card soft"><b>' + t('threePaths') + '</b><ol class="list">' + top.map(function (r) {
           return '<li><span>' + esc(r.path[S.lang]) + '</span><b>' + money(r.path.krg[0]) + ' ₸</b></li>';
-        }).join('') + '</ol></div>' : '') +
-        '<a class="btn ghost" href="#my">' + t('myTrials') + '</a>';
+        }).join('') + '</ol></div>' : '');
     },
 
     my: function () {
@@ -362,7 +362,7 @@
           '<div class="muted small">' + fmtDate(b.slot) + (st === 'fail' ? ' · <span class="st-fail">' + t('statusFail') + '</span>' : '') + '</div>' +
           (b.slot !== 'tbd' && !b.confirmedBy && st !== 'done' && st !== 'fail' ? '<p class="prelim">' + ico(ICON.info) + t('slotPrelim') + '</p>' : '') +
           (st !== 'fail' ? stepsRow(b) : '') +
-          (st === 'ready' ? '<div class="row"><a class="btn sm" href="#booked/' + b.code + '">' + t('sendNow') + '</a><button class="btn sm ghost" data-sent="' + i + '">' + t('iSent') + '</button></div>' : '') +
+          (st === 'ready' ? '<div class="row"><button class="btn sm ghost" data-sent="' + i + '">' + t('iSent') + '</button><a class="btn sm" href="#booked/' + b.code + '">' + t('sendNow') + '</a></div>' : '') +
           (st === 'sent' ? '<div class="row"><button class="btn sm ghost" data-conf="' + i + '">' + ico(ICON.check) + t('orgConfirmed') + '</button></div><p class="muted tiny">' + t('confirmHint') + '</p>' : '') +
           (live ? '<div class="lbl">' + t('afterTitle') + '</div><div class="row"><button class="btn sm" data-done="' + i + '">' + t('happened') + '</button><button class="btn sm ghost" data-fail="' + i + '">' + t('notHappened') + '</button></div>' : '') +
           (st === 'done' && !b.rated ? '<a class="btn sm yellow" href="#review/' + b.code + '">★ ' + t('writeReview') + '</a>' : '') +
