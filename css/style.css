@@ -525,3 +525,8 @@ h1,h2{letter-spacing:-.02em}
 .hero details.howbox .how li{background:#fff;color:var(--ink);box-shadow:none}
 .hero details.howbox .howend{color:#fff;font-size:15px}
 [data-theme=dark] .hero details.howbox .how li{background:var(--card);color:var(--ink)}
+/* «Мои записи» сразу видно: на главной в синем блоке, после заявки — под билетом */
+.emp.mine{display:flex;align-items:center;justify-content:center;gap:8px;background:rgba(255,255,255,.16)}
+.emp.mine .ico{width:18px;height:18px}
+.btn.mytop{display:flex;align-items:center;justify-content:center;margin:12px 0 4px}
+.hero .emp.mine{margin:12px 0 0}

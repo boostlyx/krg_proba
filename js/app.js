@@ -209,12 +209,12 @@
         '<h1>' + t('heroQ1') + '<br><span id="rot" class="rot">' + esc(t('rot')[0]) + '</span><br>' + t('heroQ2') + '</h1><p>' + t('tagline') + '</p>' +
           '<ol class="quick">' + [1, 2, 3].map(function (i) { return '<li><b>' + i + '</b>' + t('q' + i) + '</li>'; }).join('') + '</ol>' +
         '<a class="btn big yellow go" href="#interests">' + t('startBtn') + '</a>' +
+        (b ? '<a class="emp mine" href="#my">' + ico(ICON.star) + t('myTrials') + ' · ' + b + '</a>' : '') +
         '<p class="note">' + t('noReg') + '</p>' +
         '<a class="emp" href="#pilot">' + t('imEmployer') + '</a>' +
         '<details class="more howbox"><summary>' + t('howMore') + '</summary><p class="what">' + t('whatIs') + '</p><ol class="how">' + [1, 2, 3].map(function (i) {
           return '<li><b>' + i + '</b><span><strong>' + t('how' + i) + '</strong><small>' + t('how' + i + 's') + '</small></span></li>';
         }).join('') + '</ol><p class="howend">' + t('howEnd') + '</p></details></section>' +
-        (b ? '<a class="btn ghost" href="#my">' + t('myTrials') + ' · ' + b + '</a>' : '') +
         '<div class="nums"><div><b>' + D.paths.length + '</b>' + t('nPaths') + '</div><div><b>4</b>' + t('nFormats') + '</div><div><b>0</b>' + t('nReg') + '</div></div>' +
         '<div class="fact"><div class="ftitle">' + t('factSal') + '</div>' +
         '<div class="bar reg"><span>' + t('regKrg') + '</span><i style="width:' + Math.round(R.krg / R.ast * 100) + '%"></i><b>' + money(R.krg) + ' ₸</b></div>' +
@@ -335,6 +335,7 @@
       var top = topPaths();
       return header('my') + '<div class="ticket"><div class="tk-top">' + t('bookedTitle') + '</div><div class="code">' + b.code + '</div>' +
         '<div class="tk-bot"><b>' + esc(tr.org) + '</b><br>' + fmtDate(b.slot) + ' · ' + esc(o.f) + '</div></div>' +
+        '<a class="btn mytop" href="#my">' + ico(ICON.star) + t('myTrials') + ' · ' + S.bookings.length + '</a>' +
         (b.slot !== 'tbd' && !b.confirmedBy ? '<p class="prelim">' + ico(ICON.info) + t('slotPrelim') + '</p>' : '') +
         stepsRow(b) +
         '<p>' + t('bookedHint') + '</p>' +
@@ -347,7 +348,6 @@
         (tr.test ? '<p class="muted tiny">' + t('orgTestNote') + '</p>' : '') +
         (tr.partner ? '<p class="muted tiny">' + t(lk.hasContact ? 'partnerNoteDirect' : 'partnerNote') + '</p>' : '') +
         '<a class="btn ghost" target="_blank" rel="noopener" data-stat="sentParent" href="' + wp + '">' + t('sendParent') + '</a>' +
-        '<a class="btn ghost" href="#my">' + t('myTrials') + '</a>' +
         (top.length ? '<div class="card soft"><b>' + t('threePaths') + '</b><ol class="list">' + top.map(function (r) {
           return '<li><span>' + esc(r.path[S.lang]) + '</span><b>' + money(r.path.krg[0]) + ' ₸</b></li>';
         }).join('') + '</ol></div>' : '');
