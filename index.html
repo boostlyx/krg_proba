@@ -2255,7 +2255,7 @@ var I18N = {
           '<div class="muted small">' + fmtDate(b.slot) + (st === 'fail' ? ' · <span class="st-fail">' + t('statusFail') + '</span>' : '') + '</div>' +
           (b.slot !== 'tbd' && !b.confirmedBy && st !== 'done' && st !== 'fail' ? '<p class="prelim">' + ico(ICON.info) + t('slotPrelim') + '</p>' : '') +
           (st !== 'fail' ? stepsRow(b) : '') +
-          (st === 'ready' ? '<div class="row"><button class="btn sm ghost" data-sent="' + i + '">' + t('iSent') + '</button><a class="btn sm" href="#booked/' + b.code + '">' + t('sendNow') + '</a></div>' : '') +
+          (st === 'ready' ? '<div class="row"><button class="btn sm" data-sent="' + i + '">' + t('iSent') + '</button><a class="btn sm ghost" href="#booked/' + b.code + '">' + t('sendNow') + '</a></div>' : '') +
           (st === 'sent' ? '<div class="row"><button class="btn sm ghost" data-conf="' + i + '">' + ico(ICON.check) + t('orgConfirmed') + '</button></div><p class="muted tiny">' + t('confirmHint') + '</p>' : '') +
           (live ? '<div class="lbl">' + t('afterTitle') + '</div><div class="row"><button class="btn sm" data-done="' + i + '">' + t('happened') + '</button><button class="btn sm ghost" data-fail="' + i + '">' + t('notHappened') + '</button></div>' : '') +
           (st === 'done' && !b.rated ? '<a class="btn sm yellow" href="#review/' + b.code + '">★ ' + t('writeReview') + '</a>' : '') +

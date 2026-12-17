@@ -1,6 +1,6 @@
 // Кэш для работы при медленном/пропадающем интернете.
 // index.html — однофайловая сборка (CSS и JS внутри), поэтому кэшируем только файлы, которые грузит сайт.
-var C = 'proba-v14', FILES = ['./', 'index.html', 'manifest.json', 'icon.svg'];
+var C = 'proba-v15', FILES = ['./', 'index.html', 'manifest.json', 'icon.svg'];
 self.addEventListener('install', function (e) {
   // каждый файл отдельно: если одного нет, остальные всё равно попадут в кэш
   e.waitUntil(caches.open(C).then(function (c) { return Promise.all(FILES.map(function (f) { return c.add(f).catch(function () {}); })); }));
